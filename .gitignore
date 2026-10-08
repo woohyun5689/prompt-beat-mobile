@@ -120,3 +120,6 @@ InitTestScene*.unity*
 /artifacts/
 **/__pycache__/
 *.py[cod]
+
+# UI Toolkit auto generated files
+/UIElementsSchema/
