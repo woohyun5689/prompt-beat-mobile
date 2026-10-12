@@ -9,6 +9,7 @@ public sealed class TitleLoadingSceneController : MonoBehaviour
     private const int LoadingEffectSortingOrder = 120;
 
     [SerializeField] private string nextSceneName = "SampleScene";
+    [Tooltip("Minimum display time. Loading continues until the next scene is ready.")]
     [SerializeField] private float holdSeconds = 2.5f;
 
     private SkeletonAnimation loadingCharacter;
@@ -23,8 +24,21 @@ public sealed class TitleLoadingSceneController : MonoBehaviour
     private IEnumerator Start()
     {
         BuildLoadingVisual();
-        yield return new WaitForSecondsRealtime(holdSeconds);
-        SceneManager.LoadScene(nextSceneName);
+        float shownAt = Time.realtimeSinceStartup;
+        // Render the loading screen before starting work on the next scene.
+        yield return null;
+
+        AsyncOperation sceneLoad = SceneManager.LoadSceneAsync(nextSceneName);
+        sceneLoad.allowSceneActivation = false;
+
+        // Keep updating both animations while loading, even after the minimum hold.
+        while (sceneLoad.progress < 0.9f || Time.realtimeSinceStartup - shownAt < holdSeconds)
+        {
+            yield return null;
+        }
+
+        sceneLoad.allowSceneActivation = true;
+        yield return sceneLoad;
     }
 
     private void Update()
@@ -70,6 +84,7 @@ public sealed class TitleLoadingSceneController : MonoBehaviour
         loadingCharacter.name = "Loading Screen Character";
         loadingCharacter.transform.SetParent(camera.transform, false);
         loadingCharacter.Initialize(false);
+        loadingCharacter.UnscaledTime = true;
 
         Skeleton skeleton = loadingCharacter.Skeleton;
         if (skeleton != null)

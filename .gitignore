@@ -121,5 +121,10 @@ InitTestScene*.unity*
 **/__pycache__/
 *.py[cod]
 
+# Local account confirmation screenshot and duplicate download bundle.
+# The source MIDI exports and game chart data are versioned separately.
+/MusicData/Mureka/mureka-export-confirmation.png
+/MusicData/Mureka_10_songs_2026-10-12.zip
+
 # UI Toolkit auto generated files
 /UIElementsSchema/

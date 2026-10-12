@@ -1,0 +1,45 @@
+{
+  "date": "2026-10-12",
+  "songs": 10,
+  "difficultyCharts": 30,
+  "sourceEvents": 24916,
+  "unityChecksPassed": 36422,
+  "notesPerDifficulty": {
+    "Easy": 1762,
+    "Normal": 2632,
+    "Hard": 3785
+  },
+  "sampleRatesVerified": [
+    44100,
+    48000
+  ],
+  "maximumResamplingErrorTargetSamples": 0.5,
+  "pcmVerification": "Waveform cross-correlation at 10%, 50%, 85% of each imported Unity clip; same 2257-sample offset in all windows",
+  "pcmCorrelationMinimum": 0.9955851435661316,
+  "timingPolicy": "Original variable-tempo MIDI event times + 2257/44100 seconds. No beat, stem, or note snapping.",
+  "mapping": {
+    "red": "Bass, kick/toms, and pitched notes below MIDI 60",
+    "blue": "Other percussion and pitched notes at MIDI 60 or above",
+    "swipe": "Pitched notes lasting at least 0.4 seconds with strong waveform support; difficulty cooldown and visual clearance still apply"
+  },
+  "selection": "Audio-supported MIDI events, nested Hard -> Normal -> Easy selection. Simultaneous chords compete for one playable slot. All selected notes retain source event IDs.",
+  "preserved": [
+    "Original MIDI exports and JSON/CSV",
+    "Per-device user latency calibration",
+    "Existing input and swipe semantics",
+    "Audio-analysis fallback for unregistered or mismatched songs"
+  ],
+  "limits": [
+    "Automatic MIDI transcription is not a manually corrected score.",
+    "Mixed-audio per-stem onset estimates are diagnostics, not applied corrections.",
+    "Android hardware output/Bluetooth latency was not measured."
+  ],
+  "apk": {
+    "path": "gmaejam2026\\My project (1)\\Builds\\Android\\PromptBeat-Mureka-MIDI-Synced.apk",
+    "sha256": "4bae3db30c5f72087be151c244995f2e23b08da0f8d0670e3658ff9dab82ff97",
+    "bytes": 556172843,
+    "version": "1.6.0",
+    "versionCode": 9,
+    "allTenChartFilesByteVerifiedInApk": true
+  }
+}

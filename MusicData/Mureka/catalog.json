@@ -1,0 +1,484 @@
+{
+  "retrieved_date": "2026-10-12",
+  "source_url": "https://www.mureka.ai/ko/",
+  "stem_extraction_gold_spent": 1000,
+  "score_gold_spent": 10,
+  "songs": [
+    {
+      "name": "검은 파도",
+      "chart_key": "mureka_006",
+      "mureka_display_duration": "02:45",
+      "generation_prompt_instrument": "Electric Guitar",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\검은 파도.mp3",
+      "original_sha256": "417867683836e57e1abbab5776b73b5fff9970a335a81a5e3be074182bf18d16",
+      "original_duration_seconds": 164.43,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 91.99931,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "aa8f439bc4e2b52a9fcf09b22600d5f520ba2f4aa66dee6f834dc4c16c098cca",
+      "note_count": 1309,
+      "pitched_notes": 798,
+      "drum_hits": 511,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 67
+        },
+        {
+          "name": "drums",
+          "note_count": 511
+        },
+        {
+          "name": "guitar",
+          "note_count": 483
+        },
+        {
+          "name": "vocal",
+          "note_count": 248
+        }
+      ],
+      "notes_extending_past_audio": 2,
+      "last_note_seconds": 168.047625
+    },
+    {
+      "name": "나쁜 예감",
+      "chart_key": "mureka_018",
+      "mureka_display_duration": "03:12",
+      "generation_prompt_instrument": "Analog Monophonic Synth",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\나쁜 예감.mp3",
+      "original_sha256": "8cc732f86d3593a0caa6d43fcee9e4543c6a68679e3fe95c67d00185e4f8d7f9",
+      "original_duration_seconds": 191.27,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 97.005629,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "85f5ae2c7a5edae2bc79e3a1c578e273480cdb79ef4445458d12923650a2bca1",
+      "note_count": 2412,
+      "pitched_notes": 1546,
+      "drum_hits": 866,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 188
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 46
+        },
+        {
+          "name": "drums",
+          "note_count": 866
+        },
+        {
+          "name": "guitar",
+          "note_count": 919
+        },
+        {
+          "name": "synth",
+          "note_count": 62
+        },
+        {
+          "name": "vocal",
+          "note_count": 331
+        }
+      ],
+      "notes_extending_past_audio": 2,
+      "last_note_seconds": 192.526667
+    },
+    {
+      "name": "네온 심장",
+      "chart_key": "mureka_022",
+      "mureka_display_duration": "02:55",
+      "generation_prompt_instrument": "Analog Monophonic Synth",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\네온 심장.mp3",
+      "original_sha256": "7c5f2732b7bd55d75acc88e53f239212a461628be4a7d8799425f5fa1b81ed57",
+      "original_duration_seconds": 174.67,
+      "original_sample_rate": 44100,
+      "source_version_matching": "Downloaded MP3 and game MP3 decode to exactly identical samples; first 02:55 version",
+      "game_manifest_bpm": 118.002585,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "63a7969f11d0c631eeefc6d41bcabde63a9e2bd7338778479b77d19d6ecc375c",
+      "note_count": 2772,
+      "pitched_notes": 1769,
+      "drum_hits": 1003,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 232
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 125
+        },
+        {
+          "name": "drums",
+          "note_count": 1003
+        },
+        {
+          "name": "guitar",
+          "note_count": 224
+        },
+        {
+          "name": "other",
+          "note_count": 5
+        },
+        {
+          "name": "synth",
+          "note_count": 685
+        },
+        {
+          "name": "vocal",
+          "note_count": 498
+        }
+      ],
+      "notes_extending_past_audio": 0,
+      "last_note_seconds": 172.805
+    },
+    {
+      "name": "눈꽃 왈츠",
+      "chart_key": "mureka_023",
+      "mureka_display_duration": "03:42",
+      "generation_prompt_instrument": "Grand Piano",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\눈꽃 왈츠.mp3",
+      "original_sha256": "ea215f97ba3ba4702a33409575c749a90f3732b4cdcc73e9ba085106c9241442",
+      "original_duration_seconds": 221.27,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 172.03906,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "bb0b711e51b07d8f76282628a6464f544b121bae5d075445b8cb50c55bbe47bd",
+      "note_count": 3038,
+      "pitched_notes": 3035,
+      "drum_hits": 3,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 121
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 79
+        },
+        {
+          "name": "drums",
+          "note_count": 3
+        },
+        {
+          "name": "flutes",
+          "note_count": 294
+        },
+        {
+          "name": "guitar",
+          "note_count": 115
+        },
+        {
+          "name": "other",
+          "note_count": 80
+        },
+        {
+          "name": "piano",
+          "note_count": 501
+        },
+        {
+          "name": "strings",
+          "note_count": 1787
+        },
+        {
+          "name": "synth",
+          "note_count": 58
+        }
+      ],
+      "notes_extending_past_audio": 0,
+      "last_note_seconds": 218.168
+    },
+    {
+      "name": "다도 명상",
+      "chart_key": "mureka_025",
+      "mureka_display_duration": "03:45",
+      "generation_prompt_instrument": "Gayageum",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\다도 명상.mp3",
+      "original_sha256": "3e2b527e17cc89520b1b9228e302bc31c3c850f7a699b496a3efbdb476deee3a",
+      "original_duration_seconds": 224.79,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 112.992207,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "1ff86ea2b7d2f07306cc49857aae9ca79bdc90055eaf5ae2d7d446b6da0afb86",
+      "note_count": 623,
+      "pitched_notes": 505,
+      "drum_hits": 118,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 156
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 9
+        },
+        {
+          "name": "drums",
+          "note_count": 118
+        },
+        {
+          "name": "flutes",
+          "note_count": 117
+        },
+        {
+          "name": "guitar",
+          "note_count": 12
+        },
+        {
+          "name": "other",
+          "note_count": 69
+        },
+        {
+          "name": "vocal",
+          "note_count": 142
+        }
+      ],
+      "notes_extending_past_audio": 0,
+      "last_note_seconds": 221.178583
+    },
+    {
+      "name": "달빛 탱고",
+      "chart_key": "mureka_026",
+      "mureka_display_duration": "02:35",
+      "generation_prompt_instrument": "Nylon Guitar",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\달빛 탱고.mp3",
+      "original_sha256": "13b93d4437fb1c03690955385c15ab176d0a65c5fa56c85d1c753c70417f2552",
+      "original_duration_seconds": 154.23,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 108.024728,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "9bb94b10835733d69188a35a2d0b2c0ebf3e4d8bed148201e85e38237fe0aea7",
+      "note_count": 3280,
+      "pitched_notes": 2765,
+      "drum_hits": 515,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 181
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 915
+        },
+        {
+          "name": "drums",
+          "note_count": 515
+        },
+        {
+          "name": "guitar",
+          "note_count": 940
+        },
+        {
+          "name": "piano",
+          "note_count": 275
+        },
+        {
+          "name": "strings",
+          "note_count": 18
+        },
+        {
+          "name": "synth",
+          "note_count": 245
+        },
+        {
+          "name": "vocal",
+          "note_count": 191
+        }
+      ],
+      "notes_extending_past_audio": 2,
+      "last_note_seconds": 155.574167
+    },
+    {
+      "name": "달의 정원",
+      "chart_key": "mureka_027",
+      "mureka_display_duration": "02:51",
+      "generation_prompt_instrument": "Electric Guitar",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\달의 정원.mp3",
+      "original_sha256": "c4eb2d92f43b68caf6f1aa2a32911eb65f6b06954b3e17910f4afd1230f7ab1a",
+      "original_duration_seconds": 170.07,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 149.993328,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "936fdb584db6bcb4c3237c11766192c2a3395d8111d2431010949b1a461f283f",
+      "note_count": 2794,
+      "pitched_notes": 1976,
+      "drum_hits": 818,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 263
+        },
+        {
+          "name": "drums",
+          "note_count": 818
+        },
+        {
+          "name": "guitar",
+          "note_count": 1326
+        },
+        {
+          "name": "synth",
+          "note_count": 387
+        }
+      ],
+      "notes_extending_past_audio": 0,
+      "last_note_seconds": 166.593333
+    },
+    {
+      "name": "불협화음",
+      "chart_key": "mureka_042",
+      "mureka_display_duration": "02:37",
+      "generation_prompt_instrument": "Grand Piano",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\불협화음.mp3",
+      "original_sha256": "987af84d0cf4b7921f62b2f0f4d8cfcc2be07ca785ac6d4bd0f4ae98631d742c",
+      "original_duration_seconds": 156.75,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 124.995911,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "dbcfc0331ef4ac786594bb3fc1a805166a4de2e4f01b9e8db402f66be2ffa7fa",
+      "note_count": 1624,
+      "pitched_notes": 1108,
+      "drum_hits": 516,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 193
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 43
+        },
+        {
+          "name": "drums",
+          "note_count": 516
+        },
+        {
+          "name": "guitar",
+          "note_count": 495
+        },
+        {
+          "name": "other",
+          "note_count": 78
+        },
+        {
+          "name": "synth",
+          "note_count": 40
+        },
+        {
+          "name": "vocal",
+          "note_count": 259
+        }
+      ],
+      "notes_extending_past_audio": 1,
+      "last_note_seconds": 158.742
+    },
+    {
+      "name": "안테나",
+      "chart_key": "mureka_060",
+      "mureka_display_duration": "02:31",
+      "generation_prompt_instrument": "Analog Monophonic Synthesizer",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\안테나.mp3",
+      "original_sha256": "389ad1a0d8d36a6cdeb8dff66bff5a6e2cc6570e56f1121e8c7096c2ce020549",
+      "original_duration_seconds": 150.99,
+      "original_sample_rate": 44100,
+      "source_version_matching": "unique title/duration match within displayed Mureka variants",
+      "game_manifest_bpm": 109.989985,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "3d23edb182c7cc17f90579cc0def07b90c02d67394f25929013f72575c93fec8",
+      "note_count": 3753,
+      "pitched_notes": 2622,
+      "drum_hits": 1131,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 258
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 9
+        },
+        {
+          "name": "drums",
+          "note_count": 1131
+        },
+        {
+          "name": "guitar",
+          "note_count": 1934
+        },
+        {
+          "name": "synth",
+          "note_count": 283
+        },
+        {
+          "name": "vocal",
+          "note_count": 138
+        }
+      ],
+      "notes_extending_past_audio": 0,
+      "last_note_seconds": 148.858125
+    },
+    {
+      "name": "프롬프트 비트 메인곡",
+      "chart_key": "prompt_beat_main",
+      "mureka_display_duration": "02:34 (second K-Pop version)",
+      "generation_prompt_instrument": "Electric Guitar",
+      "prompt_is_not_verified_instrumentation": true,
+      "original_audio": "gmaejam2026\\My project (1)\\Assets\\Resources\\Music\\프롬프트 비트 메인곡.mp3",
+      "original_sha256": "27f2cd5d3d34f79771862fd9bba32cfe2d9a472f3495122c3913b6ac29a4a537",
+      "original_duration_seconds": 153.4374603174603,
+      "original_sample_rate": 44100,
+      "source_version_matching": "Second K-Pop 02:34 version; zero-offset decoded waveform correlation 0.993598; duration difference <0.008 seconds",
+      "game_manifest_bpm": 121.997213,
+      "status": "downloaded_and_converted",
+      "midi_archive_sha256": "59796fb541f68d8b66d085d63625004ba814eda812af1107453487a7504461e4",
+      "note_count": 3311,
+      "pitched_notes": 2312,
+      "drum_hits": 999,
+      "stems": [
+        {
+          "name": "bass",
+          "note_count": 355
+        },
+        {
+          "name": "brass_and_winds",
+          "note_count": 56
+        },
+        {
+          "name": "drums",
+          "note_count": 999
+        },
+        {
+          "name": "guitar",
+          "note_count": 166
+        },
+        {
+          "name": "synth",
+          "note_count": 1321
+        },
+        {
+          "name": "vocal",
+          "note_count": 414
+        }
+      ],
+      "notes_extending_past_audio": 0,
+      "last_note_seconds": 151.511
+    }
+  ]
+}

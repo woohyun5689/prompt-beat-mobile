@@ -1,0 +1,78 @@
+{
+  "validation": "independent mido event timing vs pretty-midi conversion, <=1 microsecond rounding; note ranges, audio-boundary flags, archive hashes and CSV counts",
+  "songs": [
+    {
+      "song": "검은 파도",
+      "midi_files_checked": 4,
+      "notes_checked": 1309,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 2
+    },
+    {
+      "song": "나쁜 예감",
+      "midi_files_checked": 6,
+      "notes_checked": 2412,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 2
+    },
+    {
+      "song": "네온 심장",
+      "midi_files_checked": 7,
+      "notes_checked": 2772,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 0
+    },
+    {
+      "song": "눈꽃 왈츠",
+      "midi_files_checked": 9,
+      "notes_checked": 3038,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 0
+    },
+    {
+      "song": "다도 명상",
+      "midi_files_checked": 7,
+      "notes_checked": 623,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 0
+    },
+    {
+      "song": "달빛 탱고",
+      "midi_files_checked": 8,
+      "notes_checked": 3280,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 2
+    },
+    {
+      "song": "달의 정원",
+      "midi_files_checked": 4,
+      "notes_checked": 2794,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 0
+    },
+    {
+      "song": "불협화음",
+      "midi_files_checked": 7,
+      "notes_checked": 1624,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 1
+    },
+    {
+      "song": "안테나",
+      "midi_files_checked": 6,
+      "notes_checked": 3753,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 0
+    },
+    {
+      "song": "프롬프트 비트 메인곡",
+      "midi_files_checked": 6,
+      "notes_checked": 3311,
+      "result": "conversion_pass",
+      "notes_extending_past_audio": 0
+    }
+  ],
+  "total_notes": 24916,
+  "total_midi_files": 64,
+  "audio_sync_listening_verified": false
+}

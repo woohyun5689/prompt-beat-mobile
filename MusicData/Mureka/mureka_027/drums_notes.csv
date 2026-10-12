@@ -1,0 +1,819 @@
+﻿id,stem,track_index,event_type,start_seconds,end_seconds,duration_seconds,midi_pitch,pitch_name,gm_drum_name,velocity,midi_program_zero_based,midi_is_drum,source_midi,audio_boundary_status
+0,drums,0,drum_hit,0.143667,0.153667,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1,drums,0,drum_hit,0.146667,0.156667,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+3,drums,0,drum_hit,0.534563,0.544313,0.00975,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+5,drums,0,drum_hit,0.934313,0.944271,0.009958,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+6,drums,0,drum_hit,0.94,0.949396,0.009396,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+8,drums,0,drum_hit,1.335479,1.344875,0.009396,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+9,drums,0,drum_hit,1.338896,1.348292,0.009396,42,,Closed Hi Hat,95,0,True,drums.mid,within_audio
+11,drums,0,drum_hit,1.733521,1.743771,0.01025,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+13,drums,0,drum_hit,2.139167,2.149167,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+15,drums,0,drum_hit,2.5325,2.5425,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+16,drums,0,drum_hit,2.533333,2.543333,0.01,46,,Open Hi Hat,81,0,True,drums.mid,within_audio
+18,drums,0,drum_hit,2.938625,2.948375,0.00975,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+20,drums,0,drum_hit,3.329438,3.339188,0.00975,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+21,drums,0,drum_hit,3.34,3.35025,0.01025,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+23,drums,0,drum_hit,3.732917,3.743167,0.01025,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+25,drums,0,drum_hit,4.134375,4.143771,0.009396,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+26,drums,0,drum_hit,4.1395,4.148896,0.009396,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+27,drums,0,drum_hit,4.542688,4.55325,0.010562,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+28,drums,0,drum_hit,4.549188,4.55975,0.010562,42,,Closed Hi Hat,88,0,True,drums.mid,within_audio
+30,drums,0,drum_hit,4.934313,4.944271,0.009958,42,,Closed Hi Hat,106,0,True,drums.mid,within_audio
+31,drums,0,drum_hit,5.338896,5.349146,0.01025,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+33,drums,0,drum_hit,5.350854,5.361104,0.01025,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+34,drums,0,drum_hit,5.734375,5.743771,0.009396,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+35,drums,0,drum_hit,5.738646,5.748042,0.009396,46,,Open Hi Hat,86,0,True,drums.mid,within_audio
+36,drums,0,drum_hit,5.741208,5.750604,0.009396,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+38,drums,0,drum_hit,6.137813,6.147563,0.00975,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+40,drums,0,drum_hit,6.535938,6.545833,0.009896,35,,Acoustic Bass Drum,111,0,True,drums.mid,within_audio
+41,drums,0,drum_hit,6.540833,6.550833,0.01,42,,Closed Hi Hat,95,0,True,drums.mid,within_audio
+42,drums,0,drum_hit,6.931667,6.941667,0.01,35,,Acoustic Bass Drum,40,0,True,drums.mid,within_audio
+43,drums,0,drum_hit,6.934167,6.944167,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+45,drums,0,drum_hit,7.334167,7.344167,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+47,drums,0,drum_hit,7.340833,7.350833,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+49,drums,0,drum_hit,7.740833,7.750833,0.01,42,,Closed Hi Hat,96,0,True,drums.mid,within_audio
+50,drums,0,drum_hit,7.744167,7.754167,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+52,drums,0,drum_hit,8.136667,8.146833,0.010167,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+54,drums,0,drum_hit,8.535479,8.545729,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+56,drums,0,drum_hit,8.934375,8.944625,0.01025,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+57,drums,0,drum_hit,8.941208,8.951458,0.01025,42,,Closed Hi Hat,111,0,True,drums.mid,within_audio
+59,drums,0,drum_hit,9.345125,9.354875,0.00975,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+61,drums,0,drum_hit,9.735938,9.745833,0.009896,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+62,drums,0,drum_hit,9.735938,9.745833,0.009896,42,,Closed Hi Hat,80,0,True,drums.mid,within_audio
+64,drums,0,drum_hit,10.135,10.145,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+67,drums,0,drum_hit,10.535,10.545,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+68,drums,0,drum_hit,10.536667,10.546667,0.01,46,,Open Hi Hat,81,0,True,drums.mid,within_audio
+71,drums,0,drum_hit,10.934167,10.944167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+73,drums,0,drum_hit,10.943333,10.953333,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+77,drums,0,drum_hit,11.335,11.345,0.01,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+79,drums,0,drum_hit,11.741667,11.751667,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+81,drums,0,drum_hit,11.750833,11.760833,0.01,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+86,drums,0,drum_hit,12.135,12.145,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+87,drums,0,drum_hit,12.140833,12.150833,0.01,46,,Open Hi Hat,86,0,True,drums.mid,within_audio
+94,drums,0,drum_hit,12.545,12.555,0.01,46,,Open Hi Hat,109,0,True,drums.mid,within_audio
+103,drums,0,drum_hit,12.951958,12.962208,0.01025,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+104,drums,0,drum_hit,12.953667,12.963917,0.01025,42,,Closed Hi Hat,95,0,True,drums.mid,within_audio
+105,drums,0,drum_hit,13.126208,13.136458,0.01025,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+110,drums,0,drum_hit,13.333771,13.344021,0.01025,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+115,drums,0,drum_hit,13.736083,13.745479,0.009396,46,,Open Hi Hat,78,0,True,drums.mid,within_audio
+116,drums,0,drum_hit,13.736938,13.746333,0.009396,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+120,drums,0,drum_hit,13.936667,13.946667,0.01,42,,Closed Hi Hat,90,0,True,drums.mid,within_audio
+123,drums,0,drum_hit,14.139167,14.149167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+124,drums,0,drum_hit,14.140833,14.150833,0.01,42,,Closed Hi Hat,89,0,True,drums.mid,within_audio
+129,drums,0,drum_hit,14.330833,14.340833,0.01,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+133,drums,0,drum_hit,14.541667,14.551667,0.01,42,,Closed Hi Hat,107,0,True,drums.mid,within_audio
+140,drums,0,drum_hit,14.937813,14.947563,0.00975,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+146,drums,0,drum_hit,15.335938,15.346667,0.010729,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+147,drums,0,drum_hit,15.345833,15.355833,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+151,drums,0,drum_hit,15.535,15.545,0.01,42,,Closed Hi Hat,87,0,True,drums.mid,within_audio
+155,drums,0,drum_hit,15.739167,15.749167,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+162,drums,0,drum_hit,16.138333,16.148333,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+164,drums,0,drum_hit,16.145,16.155,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+173,drums,0,drum_hit,16.536667,16.546667,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+184,drums,0,drum_hit,16.940833,16.950833,0.01,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+185,drums,0,drum_hit,16.9425,16.9525,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+189,drums,0,drum_hit,17.133333,17.143333,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+190,drums,0,drum_hit,17.33,17.34,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+191,drums,0,drum_hit,17.334167,17.344167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+197,drums,0,drum_hit,17.5425,17.5525,0.01,42,,Closed Hi Hat,85,0,True,drums.mid,within_audio
+198,drums,0,drum_hit,17.741667,17.751667,0.01,42,,Closed Hi Hat,107,0,True,drums.mid,within_audio
+205,drums,0,drum_hit,18.139167,18.149167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+206,drums,0,drum_hit,18.14,18.15,0.01,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+209,drums,0,drum_hit,18.333333,18.343333,0.01,42,,Closed Hi Hat,93,0,True,drums.mid,within_audio
+214,drums,0,drum_hit,18.54,18.55,0.01,42,,Closed Hi Hat,109,0,True,drums.mid,within_audio
+216,drums,0,drum_hit,18.543333,18.553333,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+221,drums,0,drum_hit,18.726667,18.736667,0.01,42,,Closed Hi Hat,87,0,True,drums.mid,within_audio
+227,drums,0,drum_hit,18.95,18.96,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+234,drums,0,drum_hit,19.33,19.34,0.01,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+235,drums,0,drum_hit,19.33,19.34,0.01,42,,Closed Hi Hat,95,0,True,drums.mid,within_audio
+240,drums,0,drum_hit,19.53475,19.545,0.01025,42,,Closed Hi Hat,86,0,True,drums.mid,within_audio
+244,drums,0,drum_hit,19.740604,19.750854,0.01025,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+252,drums,0,drum_hit,20.136938,20.146333,0.009396,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+253,drums,0,drum_hit,20.136938,20.146333,0.009396,46,,Open Hi Hat,84,0,True,drums.mid,within_audio
+259,drums,0,drum_hit,20.3325,20.3425,0.01,42,,Closed Hi Hat,95,0,True,drums.mid,within_audio
+263,drums,0,drum_hit,20.54,20.55,0.01,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+264,drums,0,drum_hit,20.541667,20.551667,0.01,35,,Acoustic Bass Drum,112,0,True,drums.mid,within_audio
+269,drums,0,drum_hit,20.736667,20.746667,0.01,42,,Closed Hi Hat,90,0,True,drums.mid,within_audio
+273,drums,0,drum_hit,20.934167,20.944167,0.01,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+280,drums,0,drum_hit,21.3435,21.35325,0.00975,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+286,drums,0,drum_hit,21.7335,21.743333,0.009833,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+287,drums,0,drum_hit,21.738375,21.748333,0.009958,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+293,drums,0,drum_hit,22.148333,22.158333,0.01,46,,Open Hi Hat,111,0,True,drums.mid,within_audio
+299,drums,0,drum_hit,22.540854,22.551104,0.01025,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+300,drums,0,drum_hit,22.548542,22.558792,0.01025,46,,Open Hi Hat,108,0,True,drums.mid,within_audio
+305,drums,0,drum_hit,22.934625,22.944875,0.01025,35,,Acoustic Bass Drum,120,0,True,drums.mid,within_audio
+306,drums,0,drum_hit,22.952563,22.962813,0.01025,46,,Open Hi Hat,111,0,True,drums.mid,within_audio
+313,drums,0,drum_hit,23.336083,23.346333,0.01025,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+314,drums,0,drum_hit,23.3395,23.34975,0.01025,46,,Open Hi Hat,112,0,True,drums.mid,within_audio
+317,drums,0,drum_hit,23.739167,23.749167,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+318,drums,0,drum_hit,23.74,23.75,0.01,46,,Open Hi Hat,111,0,True,drums.mid,within_audio
+325,drums,0,drum_hit,24.135,24.145,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+326,drums,0,drum_hit,24.14,24.15,0.01,46,,Open Hi Hat,116,0,True,drums.mid,within_audio
+339,drums,0,drum_hit,25.73,25.74,0.01,49,,Crash Cymbal 1,112,0,True,drums.mid,within_audio
+345,drums,0,drum_hit,25.734167,25.744167,0.01,35,,Acoustic Bass Drum,121,0,True,drums.mid,within_audio
+346,drums,0,drum_hit,25.738333,25.748333,0.01,46,,Open Hi Hat,90,0,True,drums.mid,within_audio
+354,drums,0,drum_hit,26.14,26.15,0.01,51,,Ride Cymbal 1,78,0,True,drums.mid,within_audio
+358,drums,0,drum_hit,26.34,26.35,0.01,51,,Ride Cymbal 1,73,0,True,drums.mid,within_audio
+371,drums,0,drum_hit,26.53,26.54,0.01,51,,Ride Cymbal 1,76,0,True,drums.mid,within_audio
+372,drums,0,drum_hit,26.535,26.545125,0.010125,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+380,drums,0,drum_hit,26.739875,26.750125,0.01025,51,,Ride Cymbal 1,69,0,True,drums.mid,within_audio
+393,drums,0,drum_hit,26.930354,26.93975,0.009396,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+394,drums,0,drum_hit,26.938896,26.948292,0.009396,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+400,drums,0,drum_hit,27.139625,27.149875,0.01025,51,,Ride Cymbal 1,74,0,True,drums.mid,within_audio
+404,drums,0,drum_hit,27.330104,27.340354,0.01025,51,,Ride Cymbal 1,82,0,True,drums.mid,within_audio
+429,drums,0,drum_hit,27.738625,27.749188,0.010562,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+430,drums,0,drum_hit,27.74025,27.750813,0.010562,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+443,drums,0,drum_hit,27.940938,27.950688,0.00975,51,,Ride Cymbal 1,76,0,True,drums.mid,within_audio
+446,drums,0,drum_hit,28.128625,28.138375,0.00975,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+447,drums,0,drum_hit,28.13025,28.14,0.00975,51,,Ride Cymbal 1,102,0,True,drums.mid,within_audio
+453,drums,0,drum_hit,28.35,28.36,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+467,drums,0,drum_hit,28.54,28.55,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+470,drums,0,drum_hit,28.74,28.75,0.01,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+483,drums,0,drum_hit,28.93,28.94,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+484,drums,0,drum_hit,28.938333,28.948333,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+491,drums,0,drum_hit,29.14,29.15,0.01,49,,Crash Cymbal 1,67,0,True,drums.mid,within_audio
+492,drums,0,drum_hit,29.33,29.34,0.01,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+499,drums,0,drum_hit,29.53,29.54,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+506,drums,0,drum_hit,29.73,29.74,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+507,drums,0,drum_hit,29.735,29.745125,0.010125,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+514,drums,0,drum_hit,29.939875,29.950125,0.01025,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+517,drums,0,drum_hit,30.130354,30.140604,0.01025,51,,Ride Cymbal 1,78,0,True,drums.mid,within_audio
+518,drums,0,drum_hit,30.135479,30.145729,0.01025,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+525,drums,0,drum_hit,30.340479,30.350729,0.01025,51,,Ride Cymbal 1,75,0,True,drums.mid,within_audio
+530,drums,0,drum_hit,30.540354,30.550604,0.01025,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+536,drums,0,drum_hit,30.750833,30.760833,0.01,51,,Ride Cymbal 1,79,0,True,drums.mid,within_audio
+537,drums,0,drum_hit,30.753333,30.763333,0.01,38,,Acoustic Snare,100,0,True,drums.mid,within_audio
+543,drums,0,drum_hit,30.930833,30.940833,0.01,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+544,drums,0,drum_hit,30.936667,30.946667,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+554,drums,0,drum_hit,31.140833,31.150833,0.01,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+560,drums,0,drum_hit,31.330833,31.340833,0.01,51,,Ride Cymbal 1,99,0,True,drums.mid,within_audio
+561,drums,0,drum_hit,31.335833,31.345833,0.01,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+566,drums,0,drum_hit,31.540833,31.550833,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+578,drums,0,drum_hit,31.740833,31.750833,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+582,drums,0,drum_hit,31.940833,31.950833,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+590,drums,0,drum_hit,32.130833,32.140833,0.01,51,,Ride Cymbal 1,76,0,True,drums.mid,within_audio
+591,drums,0,drum_hit,32.14,32.15,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+596,drums,0,drum_hit,32.340833,32.350833,0.01,51,,Ride Cymbal 1,78,0,True,drums.mid,within_audio
+597,drums,0,drum_hit,32.530833,32.540833,0.01,51,,Ride Cymbal 1,76,0,True,drums.mid,within_audio
+604,drums,0,drum_hit,32.930833,32.940833,0.01,51,,Ride Cymbal 1,101,0,True,drums.mid,within_audio
+605,drums,0,drum_hit,32.934167,32.944167,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+609,drums,0,drum_hit,33.130833,33.140833,0.01,51,,Ride Cymbal 1,71,0,True,drums.mid,within_audio
+614,drums,0,drum_hit,33.330833,33.340833,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+615,drums,0,drum_hit,33.335833,33.345833,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+621,drums,0,drum_hit,33.730833,33.740833,0.01,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+632,drums,0,drum_hit,34.130833,34.140833,0.01,51,,Ride Cymbal 1,78,0,True,drums.mid,within_audio
+633,drums,0,drum_hit,34.136667,34.146667,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+644,drums,0,drum_hit,34.530833,34.540833,0.01,51,,Ride Cymbal 1,102,0,True,drums.mid,within_audio
+645,drums,0,drum_hit,34.536667,34.546667,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+658,drums,0,drum_hit,34.940833,34.950833,0.01,51,,Ride Cymbal 1,82,0,True,drums.mid,within_audio
+661,drums,0,drum_hit,35.140833,35.150833,0.01,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+667,drums,0,drum_hit,35.330833,35.340833,0.01,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+668,drums,0,drum_hit,35.335833,35.345833,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+674,drums,0,drum_hit,35.540833,35.550833,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+680,drums,0,drum_hit,35.740833,35.750833,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+681,drums,0,drum_hit,35.750833,35.760833,0.01,35,,Acoustic Bass Drum,97,0,True,drums.mid,within_audio
+685,drums,0,drum_hit,35.960833,35.970833,0.01,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+691,drums,0,drum_hit,36.130833,36.140833,0.01,49,,Crash Cymbal 1,85,0,True,drums.mid,within_audio
+692,drums,0,drum_hit,36.140833,36.150833,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+696,drums,0,drum_hit,36.330833,36.340833,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+701,drums,0,drum_hit,36.530833,36.540833,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+702,drums,0,drum_hit,36.5375,36.5475,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+707,drums,0,drum_hit,36.740833,36.750833,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+709,drums,0,drum_hit,36.930833,36.940833,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+712,drums,0,drum_hit,37.120833,37.130833,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+713,drums,0,drum_hit,37.120833,37.130833,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+719,drums,0,drum_hit,37.330833,37.340833,0.01,51,,Ride Cymbal 1,100,0,True,drums.mid,within_audio
+720,drums,0,drum_hit,37.336667,37.346667,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+724,drums,0,drum_hit,37.730833,37.740833,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+725,drums,0,drum_hit,37.730833,37.740833,0.01,49,,Crash Cymbal 1,80,0,True,drums.mid,within_audio
+729,drums,0,drum_hit,37.950833,37.960833,0.01,49,,Crash Cymbal 1,57,0,True,drums.mid,within_audio
+733,drums,0,drum_hit,38.130833,38.140833,0.01,51,,Ride Cymbal 1,101,0,True,drums.mid,within_audio
+737,drums,0,drum_hit,38.330833,38.340833,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+738,drums,0,drum_hit,38.3375,38.3475,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+741,drums,0,drum_hit,38.530833,38.540833,0.01,51,,Ride Cymbal 1,80,0,True,drums.mid,within_audio
+742,drums,0,drum_hit,38.545833,38.555833,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+746,drums,0,drum_hit,38.730833,38.740833,0.01,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+747,drums,0,drum_hit,38.930833,38.940833,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+751,drums,0,drum_hit,39.140833,39.150833,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+755,drums,0,drum_hit,39.330833,39.340833,0.01,51,,Ride Cymbal 1,82,0,True,drums.mid,within_audio
+756,drums,0,drum_hit,39.339167,39.349167,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+760,drums,0,drum_hit,39.540833,39.550833,0.01,51,,Ride Cymbal 1,75,0,True,drums.mid,within_audio
+761,drums,0,drum_hit,39.730833,39.740833,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+762,drums,0,drum_hit,39.730833,39.740833,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+767,drums,0,drum_hit,39.930833,39.940833,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+773,drums,0,drum_hit,40.140833,40.150833,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+775,drums,0,drum_hit,40.330833,40.340833,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+780,drums,0,drum_hit,40.530833,40.540833,0.01,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+781,drums,0,drum_hit,40.539167,40.549167,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+789,drums,0,drum_hit,40.740833,40.750833,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+790,drums,0,drum_hit,40.930833,40.940833,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+791,drums,0,drum_hit,40.936667,40.946667,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+804,drums,0,drum_hit,41.341063,41.350813,0.00975,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+809,drums,0,drum_hit,41.540938,41.550688,0.00975,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+820,drums,0,drum_hit,41.731063,41.741708,0.010646,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+821,drums,0,drum_hit,41.740854,41.751104,0.01025,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+829,drums,0,drum_hit,41.931333,41.941583,0.01025,51,,Ride Cymbal 1,80,0,True,drums.mid,within_audio
+832,drums,0,drum_hit,42.131208,42.141458,0.01025,51,,Ride Cymbal 1,95,0,True,drums.mid,within_audio
+843,drums,0,drum_hit,42.531813,42.542063,0.01025,51,,Ride Cymbal 1,101,0,True,drums.mid,within_audio
+844,drums,0,drum_hit,42.538646,42.548896,0.01025,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+854,drums,0,drum_hit,42.9425,42.9525,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+855,drums,0,drum_hit,42.945833,42.955833,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+867,drums,0,drum_hit,43.3425,43.3525,0.01,49,,Crash Cymbal 1,72,0,True,drums.mid,within_audio
+873,drums,0,drum_hit,43.7325,43.7425,0.01,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+874,drums,0,drum_hit,43.738333,43.748333,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+884,drums,0,drum_hit,44.1325,44.1425,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+886,drums,0,drum_hit,44.1425,44.1525,0.01,46,,Open Hi Hat,102,0,True,drums.mid,within_audio
+887,drums,0,drum_hit,44.144167,44.154167,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+902,drums,0,drum_hit,44.5425,44.5525,0.01,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+905,drums,0,drum_hit,44.5525,44.5625,0.01,35,,Acoustic Bass Drum,97,0,True,drums.mid,within_audio
+916,drums,0,drum_hit,44.9325,44.9425,0.01,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+917,drums,0,drum_hit,44.9375,44.946667,0.009167,46,,Open Hi Hat,100,0,True,drums.mid,within_audio
+918,drums,0,drum_hit,44.9425,44.9525,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+924,drums,0,drum_hit,45.1425,45.1525,0.01,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+926,drums,0,drum_hit,45.3325,45.3425,0.01,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+934,drums,0,drum_hit,45.5525,45.5625,0.01,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+939,drums,0,drum_hit,45.7325,45.7425,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+940,drums,0,drum_hit,45.7375,45.7475,0.01,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+950,drums,0,drum_hit,46.1325,46.1425,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+952,drums,0,drum_hit,46.1375,46.1475,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+959,drums,0,drum_hit,46.5325,46.5425,0.01,51,,Ride Cymbal 1,75,0,True,drums.mid,within_audio
+961,drums,0,drum_hit,46.7425,46.7525,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+968,drums,0,drum_hit,46.9325,46.9425,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+969,drums,0,drum_hit,46.940833,46.950833,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+970,drums,0,drum_hit,47.3325,47.3425,0.01,51,,Ride Cymbal 1,82,0,True,drums.mid,within_audio
+972,drums,0,drum_hit,47.3375,47.3475,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+973,drums,0,drum_hit,47.3425,47.3525,0.01,46,,Open Hi Hat,111,0,True,drums.mid,within_audio
+978,drums,0,drum_hit,47.7325,47.7425,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+981,drums,0,drum_hit,48.1325,48.1425,0.01,51,,Ride Cymbal 1,100,0,True,drums.mid,within_audio
+982,drums,0,drum_hit,48.138333,48.1475,0.009167,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+983,drums,0,drum_hit,48.1425,48.1525,0.01,42,,Closed Hi Hat,90,0,True,drums.mid,within_audio
+986,drums,0,drum_hit,48.5325,48.5425,0.01,51,,Ride Cymbal 1,95,0,True,drums.mid,within_audio
+988,drums,0,drum_hit,48.536667,48.546667,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+989,drums,0,drum_hit,48.536667,48.546667,0.01,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+995,drums,0,drum_hit,48.936667,48.946667,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+996,drums,0,drum_hit,48.946667,48.956667,0.01,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+997,drums,0,drum_hit,49.338333,49.348333,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+998,drums,0,drum_hit,49.343333,49.353333,0.01,42,,Closed Hi Hat,89,0,True,drums.mid,within_audio
+1002,drums,0,drum_hit,49.745,49.755,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+1003,drums,0,drum_hit,49.7525,49.762438,0.009937,46,,Open Hi Hat,79,0,True,drums.mid,within_audio
+1005,drums,0,drum_hit,51.338333,51.348333,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1007,drums,0,drum_hit,51.3425,51.3525,0.01,46,,Open Hi Hat,107,0,True,drums.mid,within_audio
+1011,drums,0,drum_hit,52.141708,52.151958,0.01025,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1012,drums,0,drum_hit,52.142563,52.152813,0.01025,46,,Open Hi Hat,104,0,True,drums.mid,within_audio
+1014,drums,0,drum_hit,52.542313,52.552563,0.01025,35,,Acoustic Bass Drum,120,0,True,drums.mid,within_audio
+1015,drums,0,drum_hit,52.552563,52.562813,0.01025,46,,Open Hi Hat,100,0,True,drums.mid,within_audio
+1019,drums,0,drum_hit,52.946333,52.956583,0.01025,42,,Closed Hi Hat,110,0,True,drums.mid,within_audio
+1022,drums,0,drum_hit,53.341063,53.350813,0.00975,42,,Closed Hi Hat,107,0,True,drums.mid,within_audio
+1024,drums,0,drum_hit,53.73675,53.7475,0.01075,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1025,drums,0,drum_hit,53.748333,53.758333,0.01,42,,Closed Hi Hat,90,0,True,drums.mid,within_audio
+1028,drums,0,drum_hit,54.145,54.155,0.01,42,,Closed Hi Hat,106,0,True,drums.mid,within_audio
+1029,drums,0,drum_hit,54.539167,54.549167,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+1030,drums,0,drum_hit,54.543333,54.553333,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1032,drums,0,drum_hit,54.74,54.75,0.01,42,,Closed Hi Hat,96,0,True,drums.mid,within_audio
+1033,drums,0,drum_hit,54.940833,54.950833,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1035,drums,0,drum_hit,55.135833,55.145833,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1036,drums,0,drum_hit,55.331667,55.341708,0.010042,46,,Open Hi Hat,81,0,True,drums.mid,within_audio
+1037,drums,0,drum_hit,55.338333,55.348542,0.010208,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1038,drums,0,drum_hit,55.738896,55.749146,0.01025,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+1040,drums,0,drum_hit,55.752563,55.762813,0.01025,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1043,drums,0,drum_hit,55.939625,55.949875,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1046,drums,0,drum_hit,56.141208,56.151458,0.01025,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+1047,drums,0,drum_hit,56.338333,56.348333,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1049,drums,0,drum_hit,56.545,56.555,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1050,drums,0,drum_hit,56.548333,56.558333,0.01,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+1052,drums,0,drum_hit,56.7375,56.7475,0.01,42,,Closed Hi Hat,96,0,True,drums.mid,within_audio
+1054,drums,0,drum_hit,56.9425,56.9525,0.01,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1055,drums,0,drum_hit,56.945,56.955,0.01,46,,Open Hi Hat,78,0,True,drums.mid,within_audio
+1057,drums,0,drum_hit,57.139167,57.149167,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1058,drums,0,drum_hit,57.3475,57.3575,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1059,drums,0,drum_hit,57.539167,57.549167,0.01,42,,Closed Hi Hat,96,0,True,drums.mid,within_audio
+1063,drums,0,drum_hit,57.7475,57.7575,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1064,drums,0,drum_hit,57.754167,57.764063,0.009896,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1065,drums,0,drum_hit,57.93875,57.9485,0.00975,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+1067,drums,0,drum_hit,58.147563,58.157313,0.00975,38,,Acoustic Snare,99,0,True,drums.mid,within_audio
+1068,drums,0,drum_hit,58.147563,58.157313,0.00975,42,,Closed Hi Hat,71,0,True,drums.mid,within_audio
+1069,drums,0,drum_hit,58.337688,58.347438,0.00975,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1070,drums,0,drum_hit,58.535938,58.545979,0.010042,46,,Open Hi Hat,77,0,True,drums.mid,within_audio
+1071,drums,0,drum_hit,58.545125,58.555375,0.01025,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1072,drums,0,drum_hit,58.940604,58.950854,0.01025,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+1073,drums,0,drum_hit,58.943167,58.953417,0.01025,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+1075,drums,0,drum_hit,59.337792,59.347188,0.009396,38,,Acoustic Snare,89,0,True,drums.mid,within_audio
+1076,drums,0,drum_hit,59.340354,59.34975,0.009396,42,,Closed Hi Hat,109,0,True,drums.mid,within_audio
+1079,drums,0,drum_hit,59.7375,59.7475,0.01,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+1081,drums,0,drum_hit,60.135833,60.145833,0.01,46,,Open Hi Hat,77,0,True,drums.mid,within_audio
+1082,drums,0,drum_hit,60.136667,60.146667,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1084,drums,0,drum_hit,60.541063,60.550813,0.00975,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+1086,drums,0,drum_hit,60.93675,60.946833,0.010083,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+1087,drums,0,drum_hit,60.941708,60.951958,0.01025,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1089,drums,0,drum_hit,61.135604,61.145854,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1091,drums,0,drum_hit,61.338042,61.348292,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1093,drums,0,drum_hit,61.352563,61.362813,0.01025,35,,Acoustic Bass Drum,76,0,True,drums.mid,within_audio
+1094,drums,0,drum_hit,61.536208,61.546458,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1095,drums,0,drum_hit,61.737792,61.748042,0.01025,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+1096,drums,0,drum_hit,61.743771,61.754021,0.01025,46,,Open Hi Hat,109,0,True,drums.mid,within_audio
+1098,drums,0,drum_hit,61.933333,61.943333,0.01,46,,Open Hi Hat,97,0,True,drums.mid,within_audio
+1100,drums,0,drum_hit,62.14,62.15,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1101,drums,0,drum_hit,62.144167,62.154167,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1103,drums,0,drum_hit,62.339167,62.349167,0.01,42,,Closed Hi Hat,95,0,True,drums.mid,within_audio
+1105,drums,0,drum_hit,62.538333,62.548333,0.01,46,,Open Hi Hat,82,0,True,drums.mid,within_audio
+1106,drums,0,drum_hit,62.541667,62.551667,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1108,drums,0,drum_hit,64.138375,64.148333,0.009958,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1109,drums,0,drum_hit,64.144167,64.154167,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1110,drums,0,drum_hit,64.339167,64.349167,0.01,42,,Closed Hi Hat,96,0,True,drums.mid,within_audio
+1111,drums,0,drum_hit,64.543333,64.553333,0.01,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+1114,drums,0,drum_hit,64.7375,64.7475,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1116,drums,0,drum_hit,64.938333,64.947688,0.009354,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1117,drums,0,drum_hit,64.943417,64.952813,0.009396,42,,Closed Hi Hat,112,0,True,drums.mid,within_audio
+1119,drums,0,drum_hit,65.136458,65.146708,0.01025,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1121,drums,0,drum_hit,65.338042,65.348292,0.01025,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1122,drums,0,drum_hit,65.343167,65.353417,0.01025,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1124,drums,0,drum_hit,65.538771,65.549021,0.01025,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+1127,drums,0,drum_hit,65.743771,65.754021,0.01025,42,,Closed Hi Hat,109,0,True,drums.mid,within_audio
+1128,drums,0,drum_hit,65.94,65.95,0.01,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+1130,drums,0,drum_hit,66.138333,66.148333,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1132,drums,0,drum_hit,66.338333,66.348333,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1133,drums,0,drum_hit,66.54,66.55,0.01,38,,Acoustic Snare,121,0,True,drums.mid,within_audio
+1134,drums,0,drum_hit,66.543333,66.553333,0.01,42,,Closed Hi Hat,110,0,True,drums.mid,within_audio
+1136,drums,0,drum_hit,66.7375,66.7475,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1138,drums,0,drum_hit,66.943333,66.953333,0.01,42,,Closed Hi Hat,106,0,True,drums.mid,within_audio
+1139,drums,0,drum_hit,67.135833,67.145833,0.01,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+1141,drums,0,drum_hit,67.339167,67.349167,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1142,drums,0,drum_hit,67.343333,67.353333,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1144,drums,0,drum_hit,67.537125,67.546875,0.00975,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+1146,drums,0,drum_hit,67.742688,67.752438,0.00975,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1150,drums,0,drum_hit,67.936875,67.946625,0.00975,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+1151,drums,0,drum_hit,68.14,68.15,0.01,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1152,drums,0,drum_hit,68.1425,68.1525,0.01,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+1154,drums,0,drum_hit,68.335833,68.345833,0.01,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+1156,drums,0,drum_hit,68.5375,68.5475,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1157,drums,0,drum_hit,68.5425,68.5525,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1158,drums,0,drum_hit,68.7375,68.7475,0.01,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+1160,drums,0,drum_hit,68.946667,68.956667,0.01,38,,Acoustic Snare,71,0,True,drums.mid,within_audio
+1161,drums,0,drum_hit,68.9475,68.9575,0.01,42,,Closed Hi Hat,109,0,True,drums.mid,within_audio
+1162,drums,0,drum_hit,69.1375,69.1475,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1163,drums,0,drum_hit,69.338333,69.348333,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1164,drums,0,drum_hit,69.343333,69.353333,0.01,46,,Open Hi Hat,106,0,True,drums.mid,within_audio
+1165,drums,0,drum_hit,69.5375,69.5475,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1166,drums,0,drum_hit,69.738333,69.748333,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1167,drums,0,drum_hit,69.740833,69.750833,0.01,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+1168,drums,0,drum_hit,69.945833,69.955833,0.01,46,,Open Hi Hat,99,0,True,drums.mid,within_audio
+1169,drums,0,drum_hit,70.1375,70.1475,0.01,46,,Open Hi Hat,105,0,True,drums.mid,within_audio
+1170,drums,0,drum_hit,70.341667,70.351667,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1171,drums,0,drum_hit,70.5375,70.5475,0.01,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+1172,drums,0,drum_hit,70.539167,70.549167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1175,drums,0,drum_hit,70.736667,70.746667,0.01,42,,Closed Hi Hat,86,0,True,drums.mid,within_audio
+1178,drums,0,drum_hit,70.9525,70.9625,0.01,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+1180,drums,0,drum_hit,71.1525,71.1625,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+1183,drums,0,drum_hit,71.336667,71.346833,0.010167,46,,Open Hi Hat,78,0,True,drums.mid,within_audio
+1184,drums,0,drum_hit,71.34,71.35025,0.01025,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1186,drums,0,drum_hit,71.536458,71.546708,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1188,drums,0,drum_hit,71.738042,71.748292,0.01025,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+1189,drums,0,drum_hit,71.743167,71.753417,0.01025,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1190,drums,0,drum_hit,71.937063,71.947313,0.01025,42,,Closed Hi Hat,94,0,True,drums.mid,within_audio
+1192,drums,0,drum_hit,72.138646,72.148896,0.01025,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+1193,drums,0,drum_hit,72.158292,72.1675,0.009208,38,,Acoustic Snare,98,0,True,drums.mid,within_audio
+1194,drums,0,drum_hit,72.353333,72.363333,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+1196,drums,0,drum_hit,72.540833,72.550833,0.01,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+1198,drums,0,drum_hit,72.7375,72.7475,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1199,drums,0,drum_hit,72.935833,72.945833,0.01,46,,Open Hi Hat,81,0,True,drums.mid,within_audio
+1200,drums,0,drum_hit,72.938333,72.948333,0.01,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1202,drums,0,drum_hit,73.137938,73.147688,0.00975,46,,Open Hi Hat,100,0,True,drums.mid,within_audio
+1204,drums,0,drum_hit,73.3565,73.36625,0.00975,46,,Open Hi Hat,113,0,True,drums.mid,within_audio
+1206,drums,0,drum_hit,73.73675,73.746667,0.009917,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1207,drums,0,drum_hit,73.7425,73.7525,0.01,46,,Open Hi Hat,110,0,True,drums.mid,within_audio
+1210,drums,0,drum_hit,74.141667,74.151667,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1211,drums,0,drum_hit,74.1525,74.1625,0.01,46,,Open Hi Hat,112,0,True,drums.mid,within_audio
+1214,drums,0,drum_hit,74.5375,74.5475,0.01,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1215,drums,0,drum_hit,74.544167,74.554167,0.01,46,,Open Hi Hat,113,0,True,drums.mid,within_audio
+1220,drums,0,drum_hit,74.9375,74.9475,0.01,35,,Acoustic Bass Drum,112,0,True,drums.mid,within_audio
+1221,drums,0,drum_hit,74.9525,74.9625,0.01,46,,Open Hi Hat,112,0,True,drums.mid,within_audio
+1222,drums,0,drum_hit,75.3225,75.3325,0.01,46,,Open Hi Hat,105,0,True,drums.mid,within_audio
+1223,drums,0,drum_hit,75.345,75.355,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1227,drums,0,drum_hit,75.945833,75.955833,0.01,42,,Closed Hi Hat,78,0,True,drums.mid,within_audio
+1235,drums,0,drum_hit,76.933333,76.943333,0.01,49,,Crash Cymbal 1,108,0,True,drums.mid,within_audio
+1236,drums,0,drum_hit,76.935833,76.945833,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1237,drums,0,drum_hit,76.936667,76.946667,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1241,drums,0,drum_hit,77.333333,77.343333,0.01,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+1242,drums,0,drum_hit,77.339167,77.349167,0.01,42,,Closed Hi Hat,112,0,True,drums.mid,within_audio
+1244,drums,0,drum_hit,77.34,77.35,0.01,38,,Acoustic Snare,69,0,True,drums.mid,within_audio
+1253,drums,0,drum_hit,77.733333,77.743417,0.010083,51,,Ride Cymbal 1,79,0,True,drums.mid,within_audio
+1254,drums,0,drum_hit,77.7375,77.747688,0.010188,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1255,drums,0,drum_hit,77.743417,77.752813,0.009396,46,,Open Hi Hat,112,0,True,drums.mid,within_audio
+1257,drums,0,drum_hit,77.938167,77.948417,0.01025,46,,Open Hi Hat,101,0,True,drums.mid,within_audio
+1259,drums,0,drum_hit,78.141458,78.150854,0.009396,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+1260,drums,0,drum_hit,78.143167,78.152563,0.009396,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+1261,drums,0,drum_hit,78.156833,78.167083,0.01025,46,,Open Hi Hat,96,0,True,drums.mid,within_audio
+1267,drums,0,drum_hit,78.532667,78.542917,0.01025,51,,Ride Cymbal 1,106,0,True,drums.mid,within_audio
+1268,drums,0,drum_hit,78.537792,78.548042,0.01025,46,,Open Hi Hat,104,0,True,drums.mid,within_audio
+1274,drums,0,drum_hit,78.941063,78.950812,0.00975,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1275,drums,0,drum_hit,78.942688,78.952438,0.00975,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+1276,drums,0,drum_hit,78.957313,78.967062,0.00975,46,,Open Hi Hat,101,0,True,drums.mid,within_audio
+1281,drums,0,drum_hit,79.331875,79.341667,0.009792,51,,Ride Cymbal 1,103,0,True,drums.mid,within_audio
+1282,drums,0,drum_hit,79.33675,79.346667,0.009917,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+1283,drums,0,drum_hit,79.341667,79.351667,0.01,46,,Open Hi Hat,100,0,True,drums.mid,within_audio
+1291,drums,0,drum_hit,79.731667,79.741667,0.01,51,,Ride Cymbal 1,107,0,True,drums.mid,within_audio
+1297,drums,0,drum_hit,80.131667,80.141667,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+1298,drums,0,drum_hit,80.135,80.145,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1299,drums,0,drum_hit,80.136667,80.146667,0.01,35,,Acoustic Bass Drum,111,0,True,drums.mid,within_audio
+1314,drums,0,drum_hit,80.531667,80.541667,0.01,51,,Ride Cymbal 1,100,0,True,drums.mid,within_audio
+1319,drums,0,drum_hit,80.741667,80.751667,0.01,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+1325,drums,0,drum_hit,80.931667,80.941708,0.010042,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+1326,drums,0,drum_hit,80.935833,80.945979,0.010146,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1327,drums,0,drum_hit,80.941708,80.951958,0.01025,46,,Open Hi Hat,102,0,True,drums.mid,within_audio
+1338,drums,0,drum_hit,81.332062,81.342312,0.01025,49,,Crash Cymbal 1,71,0,True,drums.mid,within_audio
+1339,drums,0,drum_hit,81.345729,81.355979,0.01025,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+1349,drums,0,drum_hit,81.732667,81.742917,0.01025,51,,Ride Cymbal 1,102,0,True,drums.mid,within_audio
+1358,drums,0,drum_hit,82.132125,82.141875,0.00975,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+1359,drums,0,drum_hit,82.136187,82.145937,0.00975,46,,Open Hi Hat,108,0,True,drums.mid,within_audio
+1360,drums,0,drum_hit,82.137,82.14675,0.00975,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1362,drums,0,drum_hit,82.332,82.34175,0.00975,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+1368,drums,0,drum_hit,82.531875,82.541667,0.009792,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+1369,drums,0,drum_hit,82.538375,82.548333,0.009958,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1375,drums,0,drum_hit,82.741667,82.751667,0.01,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+1380,drums,0,drum_hit,82.931667,82.941667,0.01,51,,Ride Cymbal 1,105,0,True,drums.mid,within_audio
+1388,drums,0,drum_hit,83.131667,83.141667,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+1389,drums,0,drum_hit,83.145,83.155,0.01,38,,Acoustic Snare,102,0,True,drums.mid,within_audio
+1391,drums,0,drum_hit,83.331667,83.341667,0.01,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+1393,drums,0,drum_hit,83.335833,83.345833,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1399,drums,0,drum_hit,83.531667,83.541667,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+1403,drums,0,drum_hit,83.731667,83.741667,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+1408,drums,0,drum_hit,83.941667,83.951667,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+1414,drums,0,drum_hit,84.131667,84.141708,0.010042,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+1415,drums,0,drum_hit,84.136667,84.146833,0.010167,38,,Acoustic Snare,118,0,True,drums.mid,within_audio
+1426,drums,0,drum_hit,84.531208,84.541458,0.01025,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+1427,drums,0,drum_hit,84.541458,84.551708,0.01025,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+1440,drums,0,drum_hit,84.931812,84.942062,0.01025,51,,Ride Cymbal 1,105,0,True,drums.mid,within_audio
+1446,drums,0,drum_hit,85.142,85.15175,0.00975,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+1452,drums,0,drum_hit,85.332125,85.341875,0.00975,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+1453,drums,0,drum_hit,85.341875,85.351625,0.00975,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1454,drums,0,drum_hit,85.531187,85.540937,0.00975,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+1461,drums,0,drum_hit,85.731062,85.741667,0.010604,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+1462,drums,0,drum_hit,85.738375,85.748333,0.009958,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+1470,drums,0,drum_hit,85.941667,85.951667,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+1477,drums,0,drum_hit,86.141667,86.151667,0.01,51,,Ride Cymbal 1,109,0,True,drums.mid,within_audio
+1486,drums,0,drum_hit,86.531667,86.541667,0.01,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+1489,drums,0,drum_hit,86.544167,86.554167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1493,drums,0,drum_hit,86.741667,86.751667,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+1496,drums,0,drum_hit,86.931667,86.941667,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+1503,drums,0,drum_hit,87.331667,87.341667,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+1504,drums,0,drum_hit,87.3375,87.3475,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1511,drums,0,drum_hit,87.731667,87.741667,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+1512,drums,0,drum_hit,87.735833,87.745833,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1519,drums,0,drum_hit,87.941667,87.951667,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+1525,drums,0,drum_hit,88.131667,88.141667,0.01,51,,Ride Cymbal 1,106,0,True,drums.mid,within_audio
+1526,drums,0,drum_hit,88.331667,88.341667,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+1527,drums,0,drum_hit,88.344167,88.354167,0.01,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+1534,drums,0,drum_hit,88.531667,88.541667,0.01,51,,Ride Cymbal 1,95,0,True,drums.mid,within_audio
+1535,drums,0,drum_hit,88.54,88.55,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1537,drums,0,drum_hit,88.731667,88.741667,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+1539,drums,0,drum_hit,88.931667,88.941667,0.01,49,,Crash Cymbal 1,80,0,True,drums.mid,within_audio
+1540,drums,0,drum_hit,88.938333,88.948333,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1551,drums,0,drum_hit,89.331667,89.341667,0.01,51,,Ride Cymbal 1,104,0,True,drums.mid,within_audio
+1552,drums,0,drum_hit,89.534167,89.544167,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1557,drums,0,drum_hit,89.731667,89.741708,0.010042,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+1558,drums,0,drum_hit,89.735,89.745125,0.010125,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1570,drums,0,drum_hit,90.132062,90.142312,0.01025,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+1587,drums,0,drum_hit,90.532667,90.542062,0.009396,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+1588,drums,0,drum_hit,90.533521,90.542917,0.009396,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1604,drums,0,drum_hit,90.931667,90.941667,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+1605,drums,0,drum_hit,90.9375,90.9475,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1615,drums,0,drum_hit,91.341667,91.351667,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+1627,drums,0,drum_hit,91.731667,91.741667,0.01,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+1628,drums,0,drum_hit,91.736667,91.746667,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1638,drums,0,drum_hit,92.131667,92.141667,0.01,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+1639,drums,0,drum_hit,92.136667,92.146667,0.01,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+1647,drums,0,drum_hit,92.531312,92.541062,0.00975,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+1660,drums,0,drum_hit,92.931062,92.940854,0.009792,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+1661,drums,0,drum_hit,92.935937,92.945979,0.010042,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+1669,drums,0,drum_hit,93.331208,93.341458,0.01025,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+1682,drums,0,drum_hit,93.731812,93.742062,0.01025,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+1683,drums,0,drum_hit,93.734375,93.744625,0.01025,38,,Acoustic Snare,121,0,True,drums.mid,within_audio
+1684,drums,0,drum_hit,93.742062,93.752312,0.01025,46,,Open Hi Hat,96,0,True,drums.mid,within_audio
+1694,drums,0,drum_hit,94.1325,94.141667,0.009167,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+1695,drums,0,drum_hit,94.136667,94.145833,0.009167,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1696,drums,0,drum_hit,94.14,94.149167,0.009167,46,,Open Hi Hat,90,0,True,drums.mid,within_audio
+1705,drums,0,drum_hit,94.530833,94.540833,0.01,51,,Ride Cymbal 1,103,0,True,drums.mid,within_audio
+1716,drums,0,drum_hit,94.930833,94.94,0.009167,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+1717,drums,0,drum_hit,94.934167,94.943333,0.009167,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1718,drums,0,drum_hit,94.935833,94.945,0.009167,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+1730,drums,0,drum_hit,95.329167,95.339167,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+1731,drums,0,drum_hit,95.333333,95.343333,0.01,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1733,drums,0,drum_hit,95.341667,95.351667,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+1740,drums,0,drum_hit,95.728875,95.738625,0.00975,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+1749,drums,0,drum_hit,96.128625,96.138375,0.00975,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+1750,drums,0,drum_hit,96.131875,96.141667,0.009792,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1769,drums,0,drum_hit,96.528333,96.538333,0.01,51,,Ride Cymbal 1,103,0,True,drums.mid,within_audio
+1779,drums,0,drum_hit,96.928333,96.938333,0.01,51,,Ride Cymbal 1,105,0,True,drums.mid,within_audio
+1782,drums,0,drum_hit,96.934167,96.944167,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1791,drums,0,drum_hit,97.328333,97.338333,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+1792,drums,0,drum_hit,97.335,97.345,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1805,drums,0,drum_hit,97.728333,97.738333,0.01,49,,Crash Cymbal 1,71,0,True,drums.mid,within_audio
+1811,drums,0,drum_hit,98.128333,98.1375,0.009167,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+1812,drums,0,drum_hit,98.1375,98.146667,0.009167,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1813,drums,0,drum_hit,98.1375,98.146667,0.009167,42,,Closed Hi Hat,81,0,True,drums.mid,within_audio
+1815,drums,0,drum_hit,98.526667,98.536667,0.01,51,,Ride Cymbal 1,103,0,True,drums.mid,within_audio
+1816,drums,0,drum_hit,98.53,98.54,0.01,38,,Acoustic Snare,120,0,True,drums.mid,within_audio
+1817,drums,0,drum_hit,98.530833,98.540833,0.01,46,,Open Hi Hat,75,0,True,drums.mid,within_audio
+1823,drums,0,drum_hit,98.926667,98.936667,0.01,51,,Ride Cymbal 1,104,0,True,drums.mid,within_audio
+1833,drums,0,drum_hit,99.3225,99.3325,0.01,42,,Closed Hi Hat,87,0,True,drums.mid,within_audio
+1834,drums,0,drum_hit,99.326667,99.336667,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+1835,drums,0,drum_hit,99.329167,99.339167,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+1837,drums,0,drum_hit,99.726083,99.735479,0.009396,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+1838,drums,0,drum_hit,99.730354,99.73975,0.009396,46,,Open Hi Hat,85,0,True,drums.mid,within_audio
+1839,drums,0,drum_hit,99.731208,99.740604,0.009396,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1840,drums,0,drum_hit,100.12925,100.1395,0.01025,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+1841,drums,0,drum_hit,100.135229,100.145479,0.01025,42,,Closed Hi Hat,107,0,True,drums.mid,within_audio
+1842,drums,0,drum_hit,100.525833,100.535833,0.01,42,,Closed Hi Hat,89,0,True,drums.mid,within_audio
+1843,drums,0,drum_hit,100.536667,100.546667,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1846,drums,0,drum_hit,100.93,100.94,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1847,drums,0,drum_hit,100.935833,100.945833,0.01,42,,Closed Hi Hat,86,0,True,drums.mid,within_audio
+1852,drums,0,drum_hit,102.535833,102.545833,0.01,42,,Closed Hi Hat,83,0,True,drums.mid,within_audio
+1853,drums,0,drum_hit,102.538333,102.548333,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+1856,drums,0,drum_hit,102.930833,102.940833,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1858,drums,0,drum_hit,103.130833,103.140833,0.01,42,,Closed Hi Hat,96,0,True,drums.mid,within_audio
+1859,drums,0,drum_hit,103.333333,103.343417,0.010083,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1860,drums,0,drum_hit,103.335833,103.345979,0.010146,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1861,drums,0,drum_hit,103.538167,103.548417,0.01025,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+1862,drums,0,drum_hit,103.731208,103.741458,0.01025,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+1863,drums,0,drum_hit,103.736333,103.746583,0.01025,42,,Closed Hi Hat,106,0,True,drums.mid,within_audio
+1865,drums,0,drum_hit,103.931937,103.942187,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1866,drums,0,drum_hit,104.138646,104.148896,0.01025,42,,Closed Hi Hat,112,0,True,drums.mid,within_audio
+1867,drums,0,drum_hit,104.3355,104.34525,0.00975,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1868,drums,0,drum_hit,104.534562,104.545125,0.010563,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1869,drums,0,drum_hit,104.541875,104.552437,0.010563,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1871,drums,0,drum_hit,104.737687,104.747437,0.00975,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1872,drums,0,drum_hit,104.931875,104.941667,0.009792,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+1873,drums,0,drum_hit,104.938375,104.9475,0.009125,38,,Acoustic Snare,123,0,True,drums.mid,within_audio
+1876,drums,0,drum_hit,105.139167,105.149167,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1877,drums,0,drum_hit,105.344167,105.354167,0.01,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+1880,drums,0,drum_hit,105.535833,105.545833,0.01,35,,Acoustic Bass Drum,101,0,True,drums.mid,within_audio
+1881,drums,0,drum_hit,105.544167,105.554167,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1882,drums,0,drum_hit,105.7325,105.7425,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+1883,drums,0,drum_hit,105.743333,105.753333,0.01,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1886,drums,0,drum_hit,105.9375,105.9475,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1887,drums,0,drum_hit,106.1425,106.1525,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1888,drums,0,drum_hit,106.335,106.345,0.01,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1890,drums,0,drum_hit,106.5325,106.541708,0.009208,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1891,drums,0,drum_hit,106.538333,106.547687,0.009354,42,,Closed Hi Hat,111,0,True,drums.mid,within_audio
+1892,drums,0,drum_hit,106.739021,106.749271,0.01025,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1893,drums,0,drum_hit,106.932062,106.942312,0.01025,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1894,drums,0,drum_hit,106.938042,106.948292,0.01025,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1896,drums,0,drum_hit,107.139625,107.149875,0.01025,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1897,drums,0,drum_hit,107.348896,107.358292,0.009396,42,,Closed Hi Hat,110,0,True,drums.mid,within_audio
+1898,drums,0,drum_hit,107.53875,107.5485,0.00975,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1899,drums,0,drum_hit,107.732125,107.741875,0.00975,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1900,drums,0,drum_hit,107.737,107.74675,0.00975,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1901,drums,0,drum_hit,107.933625,107.943375,0.00975,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1902,drums,0,drum_hit,108.134312,108.144167,0.009854,38,,Acoustic Snare,127,0,True,drums.mid,within_audio
+1903,drums,0,drum_hit,108.13675,108.146667,0.009917,42,,Closed Hi Hat,84,0,True,drums.mid,within_audio
+1905,drums,0,drum_hit,108.333333,108.343333,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1907,drums,0,drum_hit,108.544167,108.554167,0.01,42,,Closed Hi Hat,108,0,True,drums.mid,within_audio
+1909,drums,0,drum_hit,108.731667,108.741667,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1912,drums,0,drum_hit,108.931667,108.941667,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1913,drums,0,drum_hit,108.9375,108.9475,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1916,drums,0,drum_hit,109.136667,109.146667,0.01,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1919,drums,0,drum_hit,109.3425,109.3525,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1921,drums,0,drum_hit,109.533333,109.543333,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1922,drums,0,drum_hit,109.738333,109.748542,0.010208,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+1923,drums,0,drum_hit,109.740854,109.751104,0.01025,46,,Open Hi Hat,81,0,True,drums.mid,within_audio
+1924,drums,0,drum_hit,109.939021,109.949271,0.01025,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1925,drums,0,drum_hit,110.137187,110.147437,0.01025,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+1926,drums,0,drum_hit,110.138896,110.149146,0.01025,42,,Closed Hi Hat,103,0,True,drums.mid,within_audio
+1928,drums,0,drum_hit,110.333646,110.343896,0.01025,42,,Closed Hi Hat,102,0,True,drums.mid,within_audio
+1929,drums,0,drum_hit,110.540354,110.550604,0.01025,42,,Closed Hi Hat,112,0,True,drums.mid,within_audio
+1931,drums,0,drum_hit,110.736312,110.746062,0.00975,42,,Closed Hi Hat,101,0,True,drums.mid,within_audio
+1932,drums,0,drum_hit,110.94025,110.95,0.00975,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+1933,drums,0,drum_hit,110.949187,110.958937,0.00975,42,,Closed Hi Hat,105,0,True,drums.mid,within_audio
+1936,drums,0,drum_hit,111.133625,111.143375,0.00975,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+1937,drums,0,drum_hit,111.3335,111.343333,0.009833,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1938,drums,0,drum_hit,111.338375,111.348333,0.009958,46,,Open Hi Hat,94,0,True,drums.mid,within_audio
+1940,drums,0,drum_hit,111.54,111.55,0.01,42,,Closed Hi Hat,104,0,True,drums.mid,within_audio
+1941,drums,0,drum_hit,111.7425,111.7525,0.01,46,,Open Hi Hat,115,0,True,drums.mid,within_audio
+1943,drums,0,drum_hit,112.131667,112.141708,0.010042,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1944,drums,0,drum_hit,112.138333,112.148542,0.010208,46,,Open Hi Hat,109,0,True,drums.mid,within_audio
+1947,drums,0,drum_hit,112.532062,112.541458,0.009396,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+1948,drums,0,drum_hit,112.538042,112.547437,0.009396,46,,Open Hi Hat,112,0,True,drums.mid,within_audio
+1950,drums,0,drum_hit,112.931812,112.942062,0.01025,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+1951,drums,0,drum_hit,112.947187,112.957437,0.01025,46,,Open Hi Hat,117,0,True,drums.mid,within_audio
+1953,drums,0,drum_hit,113.331667,113.341667,0.01,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+1954,drums,0,drum_hit,113.3375,113.3475,0.01,46,,Open Hi Hat,111,0,True,drums.mid,within_audio
+1958,drums,0,drum_hit,113.7175,113.7275,0.01,42,,Closed Hi Hat,99,0,True,drums.mid,within_audio
+1959,drums,0,drum_hit,113.7425,113.7525,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+1965,drums,0,drum_hit,115.3325,115.3425,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1966,drums,0,drum_hit,115.3375,115.3475,0.01,46,,Open Hi Hat,94,0,True,drums.mid,within_audio
+1967,drums,0,drum_hit,115.3375,115.3475,0.01,49,,Crash Cymbal 1,118,0,True,drums.mid,within_audio
+1973,drums,0,drum_hit,115.7375,115.7475,0.01,51,,Ride Cymbal 1,83,0,True,drums.mid,within_audio
+1978,drums,0,drum_hit,116.1375,116.146833,0.009333,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+1979,drums,0,drum_hit,116.141708,116.151104,0.009396,38,,Acoustic Snare,121,0,True,drums.mid,within_audio
+1985,drums,0,drum_hit,116.526937,116.537187,0.01025,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+1986,drums,0,drum_hit,116.532062,116.542312,0.01025,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+1990,drums,0,drum_hit,116.727667,116.737917,0.01025,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+1993,drums,0,drum_hit,116.927542,116.937792,0.01025,51,,Ride Cymbal 1,99,0,True,drums.mid,within_audio
+1997,drums,0,drum_hit,117.1275,117.1375,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+2001,drums,0,drum_hit,117.3375,117.3475,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2002,drums,0,drum_hit,117.34,117.35,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+2006,drums,0,drum_hit,117.5275,117.5375,0.01,51,,Ride Cymbal 1,75,0,True,drums.mid,within_audio
+2010,drums,0,drum_hit,117.7275,117.7375,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+2011,drums,0,drum_hit,117.731667,117.741667,0.01,38,,Acoustic Snare,116,0,True,drums.mid,within_audio
+2017,drums,0,drum_hit,117.937937,117.947687,0.00975,51,,Ride Cymbal 1,79,0,True,drums.mid,within_audio
+2021,drums,0,drum_hit,118.137812,118.147562,0.00975,51,,Ride Cymbal 1,103,0,True,drums.mid,within_audio
+2027,drums,0,drum_hit,118.532687,118.542562,0.009875,35,,Acoustic Bass Drum,111,0,True,drums.mid,within_audio
+2028,drums,0,drum_hit,118.537562,118.547687,0.010125,51,,Ride Cymbal 1,100,0,True,drums.mid,within_audio
+2033,drums,0,drum_hit,118.737312,118.747562,0.01025,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+2035,drums,0,drum_hit,118.937187,118.947437,0.01025,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+2041,drums,0,drum_hit,119.127667,119.137917,0.01025,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2046,drums,0,drum_hit,119.327542,119.337792,0.01025,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+2047,drums,0,drum_hit,119.336083,119.346333,0.01025,38,,Acoustic Snare,120,0,True,drums.mid,within_audio
+2053,drums,0,drum_hit,119.728333,119.738333,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+2054,drums,0,drum_hit,119.735,119.745,0.01,35,,Acoustic Bass Drum,112,0,True,drums.mid,within_audio
+2059,drums,0,drum_hit,120.128333,120.138333,0.01,49,,Crash Cymbal 1,69,0,True,drums.mid,within_audio
+2064,drums,0,drum_hit,120.528333,120.538333,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+2065,drums,0,drum_hit,120.533333,120.543333,0.01,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+2070,drums,0,drum_hit,120.738333,120.748333,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2072,drums,0,drum_hit,120.928333,120.938333,0.01,38,,Acoustic Snare,121,0,True,drums.mid,within_audio
+2073,drums,0,drum_hit,120.928333,120.938333,0.01,51,,Ride Cymbal 1,102,0,True,drums.mid,within_audio
+2079,drums,0,drum_hit,121.138333,121.148333,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+2082,drums,0,drum_hit,121.338333,121.348333,0.01,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+2084,drums,0,drum_hit,121.538333,121.548333,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2088,drums,0,drum_hit,121.728333,121.738333,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+2089,drums,0,drum_hit,121.729167,121.739167,0.01,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+2104,drums,0,drum_hit,122.138333,122.148333,0.01,49,,Crash Cymbal 1,63,0,True,drums.mid,within_audio
+2118,drums,0,drum_hit,122.528333,122.538333,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+2119,drums,0,drum_hit,122.535833,122.545833,0.01,38,,Acoustic Snare,120,0,True,drums.mid,within_audio
+2127,drums,0,drum_hit,122.738333,122.748333,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+2132,drums,0,drum_hit,122.928333,122.938333,0.01,51,,Ride Cymbal 1,97,0,True,drums.mid,within_audio
+2133,drums,0,drum_hit,122.9325,122.9425,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+2140,drums,0,drum_hit,123.138333,123.148333,0.01,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+2145,drums,0,drum_hit,123.328333,123.338333,0.01,51,,Ride Cymbal 1,104,0,True,drums.mid,within_audio
+2151,drums,0,drum_hit,123.538333,123.548333,0.01,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+2157,drums,0,drum_hit,123.728333,123.738333,0.01,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+2158,drums,0,drum_hit,123.738333,123.748333,0.01,35,,Acoustic Bass Drum,112,0,True,drums.mid,within_audio
+2165,drums,0,drum_hit,123.938333,123.948333,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+2167,drums,0,drum_hit,124.128333,124.138333,0.01,51,,Ride Cymbal 1,102,0,True,drums.mid,within_audio
+2168,drums,0,drum_hit,124.135,124.145,0.01,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+2175,drums,0,drum_hit,124.33875,124.3485,0.00975,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+2181,drums,0,drum_hit,124.538625,124.548375,0.00975,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+2187,drums,0,drum_hit,124.7385,124.74825,0.00975,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2188,drums,0,drum_hit,124.744187,124.753937,0.00975,38,,Acoustic Snare,102,0,True,drums.mid,within_audio
+2195,drums,0,drum_hit,124.927812,124.937562,0.00975,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+2196,drums,0,drum_hit,124.934312,124.944167,0.009854,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+2200,drums,0,drum_hit,125.1275,125.1375,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+2208,drums,0,drum_hit,125.3275,125.3375,0.01,51,,Ride Cymbal 1,95,0,True,drums.mid,within_audio
+2209,drums,0,drum_hit,125.334167,125.344167,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+2215,drums,0,drum_hit,125.5275,125.5375,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2221,drums,0,drum_hit,125.7275,125.7375,0.01,51,,Ride Cymbal 1,92,0,True,drums.mid,within_audio
+2222,drums,0,drum_hit,125.735,125.745125,0.010125,38,,Acoustic Snare,121,0,True,drums.mid,within_audio
+2229,drums,0,drum_hit,125.937312,125.947562,0.01025,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+2232,drums,0,drum_hit,126.127792,126.138042,0.01025,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+2233,drums,0,drum_hit,126.132917,126.143167,0.01025,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+2239,drums,0,drum_hit,126.337917,126.348167,0.01025,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2244,drums,0,drum_hit,126.537792,126.548042,0.01025,51,,Ride Cymbal 1,95,0,True,drums.mid,within_audio
+2247,drums,0,drum_hit,126.728333,126.738333,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2248,drums,0,drum_hit,126.739167,126.749167,0.01,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+2249,drums,0,drum_hit,126.928333,126.938333,0.01,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+2251,drums,0,drum_hit,126.941667,126.951667,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2253,drums,0,drum_hit,127.128333,127.138333,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+2254,drums,0,drum_hit,127.328333,127.338333,0.01,51,,Ride Cymbal 1,101,0,True,drums.mid,within_audio
+2255,drums,0,drum_hit,127.3325,127.3425,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2257,drums,0,drum_hit,127.538333,127.548333,0.01,49,,Crash Cymbal 1,62,0,True,drums.mid,within_audio
+2258,drums,0,drum_hit,127.738333,127.748333,0.01,51,,Ride Cymbal 1,82,0,True,drums.mid,within_audio
+2261,drums,0,drum_hit,127.9325,127.9425,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+2263,drums,0,drum_hit,128.128333,128.138333,0.01,51,,Ride Cymbal 1,80,0,True,drums.mid,within_audio
+2264,drums,0,drum_hit,128.139167,128.149167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2269,drums,0,drum_hit,128.538333,128.548333,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2270,drums,0,drum_hit,128.55,128.56,0.01,38,,Acoustic Snare,109,0,True,drums.mid,within_audio
+2273,drums,0,drum_hit,128.738333,128.748333,0.01,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+2275,drums,0,drum_hit,128.928333,128.938333,0.01,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+2276,drums,0,drum_hit,128.936667,128.946667,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2279,drums,0,drum_hit,129.138333,129.148333,0.01,51,,Ride Cymbal 1,74,0,True,drums.mid,within_audio
+2281,drums,0,drum_hit,129.328333,129.338333,0.01,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+2282,drums,0,drum_hit,129.34,129.35,0.01,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+2286,drums,0,drum_hit,129.538333,129.548333,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+2288,drums,0,drum_hit,129.738333,129.748333,0.01,51,,Ride Cymbal 1,96,0,True,drums.mid,within_audio
+2292,drums,0,drum_hit,129.928187,129.937937,0.00975,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2294,drums,0,drum_hit,130.128062,130.137812,0.00975,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2295,drums,0,drum_hit,130.13375,130.1435,0.00975,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+2300,drums,0,drum_hit,130.327125,130.336875,0.00975,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2302,drums,0,drum_hit,130.527,130.53675,0.00975,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2303,drums,0,drum_hit,130.531875,130.541667,0.009792,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+2306,drums,0,drum_hit,130.726667,130.736667,0.01,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+2308,drums,0,drum_hit,130.936667,130.946667,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2311,drums,0,drum_hit,131.136667,131.146667,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2314,drums,0,drum_hit,131.326667,131.336667,0.01,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+2315,drums,0,drum_hit,131.33,131.34,0.01,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+2320,drums,0,drum_hit,131.726667,131.736667,0.01,51,,Ride Cymbal 1,88,0,True,drums.mid,within_audio
+2323,drums,0,drum_hit,131.936667,131.946667,0.01,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2326,drums,0,drum_hit,132.126667,132.136667,0.01,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+2327,drums,0,drum_hit,132.136667,132.146833,0.010167,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2330,drums,0,drum_hit,132.336458,132.346708,0.01025,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2332,drums,0,drum_hit,132.526937,132.537187,0.01025,51,,Ride Cymbal 1,93,0,True,drums.mid,within_audio
+2333,drums,0,drum_hit,132.532917,132.543167,0.01025,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+2335,drums,0,drum_hit,132.737062,132.747312,0.01025,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+2338,drums,0,drum_hit,132.927542,132.937792,0.01025,49,,Crash Cymbal 1,68,0,True,drums.mid,within_audio
+2340,drums,0,drum_hit,133.1375,133.1475,0.01,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+2344,drums,0,drum_hit,133.3275,133.3375,0.01,51,,Ride Cymbal 1,100,0,True,drums.mid,within_audio
+2345,drums,0,drum_hit,133.339167,133.349167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2348,drums,0,drum_hit,133.5275,133.5375,0.01,51,,Ride Cymbal 1,90,0,True,drums.mid,within_audio
+2351,drums,0,drum_hit,133.7275,133.7375,0.01,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+2352,drums,0,drum_hit,133.7275,133.7375,0.01,51,,Ride Cymbal 1,100,0,True,drums.mid,within_audio
+2356,drums,0,drum_hit,133.937937,133.947687,0.00975,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+2359,drums,0,drum_hit,134.128062,134.137812,0.00975,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+2360,drums,0,drum_hit,134.327937,134.337687,0.00975,51,,Ride Cymbal 1,82,0,True,drums.mid,within_audio
+2364,drums,0,drum_hit,134.527812,134.538375,0.010563,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2365,drums,0,drum_hit,134.531875,134.541708,0.009833,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+2370,drums,0,drum_hit,134.727917,134.738167,0.01025,51,,Ride Cymbal 1,87,0,True,drums.mid,within_audio
+2373,drums,0,drum_hit,134.938042,134.948292,0.01025,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2380,drums,0,drum_hit,135.328396,135.338646,0.01025,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2381,drums,0,drum_hit,135.338646,135.348896,0.01025,38,,Acoustic Snare,120,0,True,drums.mid,within_audio
+2390,drums,0,drum_hit,135.729167,135.739167,0.01,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+2391,drums,0,drum_hit,135.729167,135.739167,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+2400,drums,0,drum_hit,136.129167,136.139167,0.01,51,,Ride Cymbal 1,103,0,True,drums.mid,within_audio
+2406,drums,0,drum_hit,136.529167,136.539167,0.01,51,,Ride Cymbal 1,89,0,True,drums.mid,within_audio
+2407,drums,0,drum_hit,136.540833,136.550833,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+2414,drums,0,drum_hit,136.929167,136.939167,0.01,51,,Ride Cymbal 1,84,0,True,drums.mid,within_audio
+2415,drums,0,drum_hit,136.934167,136.944167,0.01,38,,Acoustic Snare,122,0,True,drums.mid,within_audio
+2421,drums,0,drum_hit,137.339167,137.349167,0.01,51,,Ride Cymbal 1,101,0,True,drums.mid,within_audio
+2423,drums,0,drum_hit,137.503333,137.513333,0.01,38,,Acoustic Snare,92,0,True,drums.mid,within_audio
+2426,drums,0,drum_hit,137.729167,137.739167,0.01,35,,Acoustic Bass Drum,109,0,True,drums.mid,within_audio
+2427,drums,0,drum_hit,137.729167,137.739167,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+2429,drums,0,drum_hit,138.129167,138.139167,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+2430,drums,0,drum_hit,138.141667,138.151667,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+2436,drums,0,drum_hit,138.539167,138.549167,0.01,51,,Ride Cymbal 1,98,0,True,drums.mid,within_audio
+2437,drums,0,drum_hit,138.541667,138.551667,0.01,38,,Acoustic Snare,117,0,True,drums.mid,within_audio
+2441,drums,0,drum_hit,138.929167,138.939167,0.01,51,,Ride Cymbal 1,94,0,True,drums.mid,within_audio
+2442,drums,0,drum_hit,138.941667,138.951667,0.01,35,,Acoustic Bass Drum,110,0,True,drums.mid,within_audio
+2447,drums,0,drum_hit,139.329167,139.339167,0.01,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2448,drums,0,drum_hit,139.334167,139.344167,0.01,38,,Acoustic Snare,118,0,True,drums.mid,within_audio
+2556,drums,0,drum_hit,153.729167,153.739167,0.01,35,,Acoustic Bass Drum,115,0,True,drums.mid,within_audio
+2557,drums,0,drum_hit,153.729167,153.739167,0.01,49,,Crash Cymbal 1,95,0,True,drums.mid,within_audio
+2558,drums,0,drum_hit,153.733333,153.743333,0.01,42,,Closed Hi Hat,100,0,True,drums.mid,within_audio
+2566,drums,0,drum_hit,154.129167,154.139167,0.01,51,,Ride Cymbal 1,76,0,True,drums.mid,within_audio
+2572,drums,0,drum_hit,154.339167,154.349167,0.01,51,,Ride Cymbal 1,77,0,True,drums.mid,within_audio
+2578,drums,0,drum_hit,154.529167,154.539167,0.01,51,,Ride Cymbal 1,85,0,True,drums.mid,within_audio
+2579,drums,0,drum_hit,154.543417,154.553667,0.01025,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+2583,drums,0,drum_hit,154.739021,154.749271,0.01025,51,,Ride Cymbal 1,75,0,True,drums.mid,within_audio
+2586,drums,0,drum_hit,154.9295,154.93975,0.01025,51,,Ride Cymbal 1,91,0,True,drums.mid,within_audio
+2587,drums,0,drum_hit,154.935479,154.945729,0.01025,35,,Acoustic Bass Drum,113,0,True,drums.mid,within_audio
+2596,drums,0,drum_hit,155.340354,155.350604,0.01025,51,,Ride Cymbal 1,81,0,True,drums.mid,within_audio
+2607,drums,0,drum_hit,155.7305,155.74025,0.00975,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2608,drums,0,drum_hit,155.7305,155.74025,0.00975,46,,Open Hi Hat,92,0,True,drums.mid,within_audio
+2609,drums,0,drum_hit,155.7305,155.74025,0.00975,51,,Ride Cymbal 1,101,0,True,drums.mid,within_audio
+2623,drums,0,drum_hit,156.13025,156.140833,0.010583,51,,Ride Cymbal 1,86,0,True,drums.mid,within_audio
+2624,drums,0,drum_hit,156.13675,156.1475,0.01075,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2625,drums,0,drum_hit,156.144167,156.154167,0.01,42,,Closed Hi Hat,88,0,True,drums.mid,within_audio
+2636,drums,0,drum_hit,156.539167,156.549167,0.01,46,,Open Hi Hat,99,0,True,drums.mid,within_audio
+2643,drums,0,drum_hit,156.935,156.945,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2644,drums,0,drum_hit,156.935833,156.945833,0.01,46,,Open Hi Hat,99,0,True,drums.mid,within_audio
+2653,drums,0,drum_hit,157.135833,157.145833,0.01,42,,Closed Hi Hat,89,0,True,drums.mid,within_audio
+2662,drums,0,drum_hit,157.3375,157.3475,0.01,46,,Open Hi Hat,107,0,True,drums.mid,within_audio
+2684,drums,0,drum_hit,157.730833,157.740854,0.010021,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2685,drums,0,drum_hit,157.735,157.745125,0.010125,46,,Open Hi Hat,96,0,True,drums.mid,within_audio
+2688,drums,0,drum_hit,158.133771,158.144021,0.01025,46,,Open Hi Hat,88,0,True,drums.mid,within_audio
+2689,drums,0,drum_hit,158.136333,158.146583,0.01025,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+2698,drums,0,drum_hit,158.543771,158.554021,0.01025,46,,Open Hi Hat,105,0,True,drums.mid,within_audio
+2703,drums,0,drum_hit,158.941667,158.951667,0.01,46,,Open Hi Hat,91,0,True,drums.mid,within_audio
+2704,drums,0,drum_hit,158.943333,158.953333,0.01,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+2706,drums,0,drum_hit,159.144167,159.154167,0.01,42,,Closed Hi Hat,89,0,True,drums.mid,within_audio
+2707,drums,0,drum_hit,159.3425,159.3525,0.01,46,,Open Hi Hat,87,0,True,drums.mid,within_audio
+2708,drums,0,drum_hit,159.345833,159.355833,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+2712,drums,0,drum_hit,159.53875,159.5485,0.00975,46,,Open Hi Hat,85,0,True,drums.mid,within_audio
+2715,drums,0,drum_hit,159.738625,159.748375,0.00975,46,,Open Hi Hat,102,0,True,drums.mid,within_audio
+2721,drums,0,drum_hit,160.135937,160.145833,0.009896,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+2722,drums,0,drum_hit,160.135937,160.145833,0.009896,46,,Open Hi Hat,85,0,True,drums.mid,within_audio
+2726,drums,0,drum_hit,160.535833,160.545833,0.01,46,,Open Hi Hat,87,0,True,drums.mid,within_audio
+2732,drums,0,drum_hit,160.936667,160.945979,0.009313,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2733,drums,0,drum_hit,160.94,160.949396,0.009396,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+2736,drums,0,drum_hit,161.144146,161.154396,0.01025,46,,Open Hi Hat,92,0,True,drums.mid,within_audio
+2738,drums,0,drum_hit,161.335479,161.345729,0.01025,46,,Open Hi Hat,96,0,True,drums.mid,within_audio
+2739,drums,0,drum_hit,161.336333,161.346583,0.01025,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+2747,drums,0,drum_hit,161.732667,161.742917,0.01025,46,,Open Hi Hat,106,0,True,drums.mid,within_audio
+2752,drums,0,drum_hit,162.136187,162.145937,0.00975,46,,Open Hi Hat,96,0,True,drums.mid,within_audio
+2753,drums,0,drum_hit,162.14025,162.15,0.00975,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2755,drums,0,drum_hit,162.336875,162.346625,0.00975,42,,Closed Hi Hat,92,0,True,drums.mid,within_audio
+2756,drums,0,drum_hit,162.53675,162.546667,0.009917,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+2757,drums,0,drum_hit,162.544167,162.554167,0.01,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+2759,drums,0,drum_hit,162.745,162.755,0.01,46,,Open Hi Hat,87,0,True,drums.mid,within_audio
+2760,drums,0,drum_hit,162.94,162.95,0.01,46,,Open Hi Hat,107,0,True,drums.mid,within_audio
+2762,drums,0,drum_hit,163.134167,163.144167,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+2764,drums,0,drum_hit,163.335833,163.345833,0.01,35,,Acoustic Bass Drum,112,0,True,drums.mid,within_audio
+2765,drums,0,drum_hit,163.3375,163.3475,0.01,46,,Open Hi Hat,98,0,True,drums.mid,within_audio
+2767,drums,0,drum_hit,163.536667,163.546667,0.01,42,,Closed Hi Hat,90,0,True,drums.mid,within_audio
+2768,drums,0,drum_hit,163.731667,163.741667,0.01,46,,Open Hi Hat,109,0,True,drums.mid,within_audio
+2770,drums,0,drum_hit,163.935833,163.945833,0.01,42,,Closed Hi Hat,87,0,True,drums.mid,within_audio
+2771,drums,0,drum_hit,164.135833,164.145833,0.01,42,,Closed Hi Hat,97,0,True,drums.mid,within_audio
+2772,drums,0,drum_hit,164.145,164.155,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+2774,drums,0,drum_hit,164.343333,164.353333,0.01,46,,Open Hi Hat,96,0,True,drums.mid,within_audio
+2775,drums,0,drum_hit,164.533333,164.543333,0.01,46,,Open Hi Hat,99,0,True,drums.mid,within_audio
+2776,drums,0,drum_hit,164.535833,164.545833,0.01,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+2778,drums,0,drum_hit,164.744167,164.754167,0.01,42,,Closed Hi Hat,91,0,True,drums.mid,within_audio
+2779,drums,0,drum_hit,164.939167,164.949167,0.01,46,,Open Hi Hat,104,0,True,drums.mid,within_audio
+2780,drums,0,drum_hit,165.121667,165.131667,0.01,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+2782,drums,0,drum_hit,165.144167,165.154167,0.01,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+2783,drums,0,drum_hit,165.335,165.345,0.01,46,,Open Hi Hat,100,0,True,drums.mid,within_audio
+2784,drums,0,drum_hit,165.344167,165.354167,0.01,35,,Acoustic Bass Drum,116,0,True,drums.mid,within_audio
+2786,drums,0,drum_hit,165.531667,165.541667,0.01,46,,Open Hi Hat,88,0,True,drums.mid,within_audio
+2787,drums,0,drum_hit,165.74,165.75,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+2788,drums,0,drum_hit,165.74,165.75,0.01,46,,Open Hi Hat,85,0,True,drums.mid,within_audio
+2790,drums,0,drum_hit,166.133333,166.143333,0.01,42,,Closed Hi Hat,98,0,True,drums.mid,within_audio
+2791,drums,0,drum_hit,166.3275,166.3375,0.01,42,,Closed Hi Hat,79,0,True,drums.mid,within_audio
+2792,drums,0,drum_hit,166.334167,166.344167,0.01,38,,Acoustic Snare,126,0,True,drums.mid,within_audio

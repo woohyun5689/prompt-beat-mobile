@@ -1,0 +1,10 @@
+﻿id,stem,track_index,event_type,start_seconds,end_seconds,duration_seconds,midi_pitch,pitch_name,gm_drum_name,velocity,midi_program_zero_based,midi_is_drum,source_midi,audio_boundary_status
+1778,brass_and_winds,0,pitched_note,69.73,69.839125,0.109125,78,F#5,,100,61,False,brass_and_winds.mid,within_audio
+1783,brass_and_winds,0,pitched_note,69.84925,69.9685,0.11925,74,D5,,100,61,False,brass_and_winds.mid,within_audio
+1788,brass_and_winds,0,pitched_note,69.978625,70.20925,0.230625,74,D5,,100,61,False,brass_and_winds.mid,within_audio
+1968,brass_and_winds,0,pitched_note,73.838667,74.079,0.240333,76,E5,,100,61,False,brass_and_winds.mid,within_audio
+1969,brass_and_winds,0,pitched_note,73.838667,74.079,0.240333,88,E6,,100,61,False,brass_and_winds.mid,within_audio
+1978,brass_and_winds,0,pitched_note,74.079,74.318167,0.239167,74,D5,,100,61,False,brass_and_winds.mid,within_audio
+1979,brass_and_winds,0,pitched_note,74.079,74.318167,0.239167,86,D6,,100,61,False,brass_and_winds.mid,within_audio
+1993,brass_and_winds,0,pitched_note,74.359,74.6095,0.2505,78,F#5,,100,61,False,brass_and_winds.mid,within_audio
+1994,brass_and_winds,0,pitched_note,74.359,74.6095,0.2505,90,F#6,,100,61,False,brass_and_winds.mid,within_audio

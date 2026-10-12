@@ -1,0 +1,9 @@
+{
+  "source": "Mureka score export",
+  "parts": [
+    "Vocal melody",
+    "Chord symbols (not a transcribed piano performance)"
+  ],
+  "timing": "Quantized score timing; use MIDI event export for variable-tempo seconds",
+  "gold_spent": 10
+}

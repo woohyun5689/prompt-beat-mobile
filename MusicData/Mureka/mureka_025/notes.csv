@@ -1,0 +1,624 @@
+﻿id,stem,track_index,event_type,start_seconds,end_seconds,duration_seconds,midi_pitch,pitch_name,gm_drum_name,velocity,midi_program_zero_based,midi_is_drum,source_midi,audio_boundary_status
+0,vocal,0,pitched_note,0.2395,2.048667,1.809167,65,F4,,100,65,False,vocal.mid,within_audio
+1,vocal,0,pitched_note,4.160167,8.1925,4.032333,62,D4,,100,65,False,vocal.mid,within_audio
+2,vocal,0,pitched_note,8.910333,9.361,0.450667,60,C4,,100,65,False,vocal.mid,within_audio
+3,vocal,0,pitched_note,9.369667,10.2395,0.869833,62,D4,,100,65,False,vocal.mid,within_audio
+4,vocal,0,pitched_note,10.8605,11.531,0.6705,62,D4,,100,65,False,vocal.mid,within_audio
+5,vocal,0,pitched_note,11.531,11.882,0.351,69,A4,,100,65,False,vocal.mid,within_audio
+6,vocal,0,pitched_note,11.882,12.289792,0.407792,67,G4,,100,65,False,vocal.mid,within_audio
+7,vocal,0,pitched_note,12.621042,13.10025,0.479208,72,C5,,100,65,False,vocal.mid,within_audio
+8,vocal,0,pitched_note,13.10025,14.969375,1.869125,69,A4,,100,65,False,vocal.mid,within_audio
+9,vocal,0,pitched_note,17.34,18.531167,1.191167,72,C5,,100,65,False,vocal.mid,within_audio
+10,bass,0,pitched_note,17.513125,18.018833,0.505708,38,D2,,112,33,False,bass.mid,within_audio
+11,bass,0,pitched_note,18.032083,19.6585,1.626417,38,D2,,108,33,False,bass.mid,within_audio
+12,vocal,0,pitched_note,18.54,20.1395,1.5995,74,D5,,100,65,False,vocal.mid,within_audio
+13,drums,0,drum_hit,19.604333,19.614083,0.00975,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+14,bass,0,pitched_note,19.662833,20.1265,0.463667,38,D2,,110,33,False,bass.mid,within_audio
+15,bass,0,pitched_note,20.135167,21.724417,1.58925,38,D2,,107,33,False,bass.mid,within_audio
+16,vocal,0,pitched_note,20.150333,20.479667,0.329333,72,C5,,100,65,False,vocal.mid,within_audio
+17,vocal,0,pitched_note,20.6895,20.88975,0.20025,69,A4,,100,65,False,vocal.mid,within_audio
+18,vocal,0,pitched_note,21.189,21.47025,0.28125,67,G4,,100,65,False,vocal.mid,within_audio
+19,vocal,0,pitched_note,21.4815,21.73325,0.25175,67,G4,,100,65,False,vocal.mid,within_audio
+20,drums,0,drum_hit,21.724417,21.734354,0.009937,47,,Low-Mid Tom,81,0,True,drums.mid,within_audio
+21,drums,0,drum_hit,21.729938,21.739875,0.009937,35,,Acoustic Bass Drum,121,0,True,drums.mid,within_audio
+22,bass,0,pitched_note,21.739875,22.526042,0.786167,38,D2,,110,33,False,bass.mid,within_audio
+23,vocal,0,pitched_note,21.742083,22.530458,0.788375,65,F4,,100,65,False,vocal.mid,within_audio
+24,bass,0,pitched_note,22.532667,23.866375,1.333708,38,D2,,109,33,False,bass.mid,within_audio
+25,drums,0,drum_hit,22.785625,22.79575,0.010125,47,,Low-Mid Tom,109,0,True,drums.mid,within_audio
+26,drums,0,drum_hit,23.85325,23.863187,0.009937,47,,Low-Mid Tom,112,0,True,drums.mid,within_audio
+27,drums,0,drum_hit,23.858875,23.869563,0.010687,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+28,bass,0,pitched_note,23.877,24.384875,0.507875,38,D2,,112,33,False,bass.mid,within_audio
+29,bass,0,pitched_note,24.39975,25.966625,1.566875,38,D2,,109,33,False,bass.mid,within_audio
+30,vocal,0,pitched_note,24.8935,25.1635,0.27,65,F4,,100,65,False,vocal.mid,within_audio
+31,vocal,0,pitched_note,25.1635,25.4425,0.279,67,G4,,100,65,False,vocal.mid,within_audio
+32,vocal,0,pitched_note,25.4425,25.7125,0.27,69,A4,,100,65,False,vocal.mid,within_audio
+33,drums,0,drum_hit,25.963312,25.97325,0.009937,47,,Low-Mid Tom,81,0,True,drums.mid,within_audio
+34,bass,0,pitched_note,25.982083,27.074,1.091917,46,A#2,,104,33,False,bass.mid,within_audio
+35,bass,0,pitched_note,25.984292,27.05375,1.069458,34,A#1,,107,33,False,bass.mid,within_audio
+36,vocal,0,pitched_note,26.001958,26.191875,0.189917,62,D4,,100,65,False,vocal.mid,within_audio
+37,vocal,0,pitched_note,26.191875,28.671958,2.480083,62,D4,,100,65,False,vocal.mid,within_audio
+38,drums,0,drum_hit,27.04025,27.050375,0.010125,47,,Low-Mid Tom,96,0,True,drums.mid,within_audio
+39,bass,0,pitched_note,27.08075,28.09325,1.0125,46,A#2,,98,33,False,bass.mid,within_audio
+40,bass,0,pitched_note,28.09775,28.612333,0.514583,36,C2,,104,33,False,bass.mid,within_audio
+41,drums,0,drum_hit,28.1,28.109937,0.009937,47,,Low-Mid Tom,122,0,True,drums.mid,within_audio
+42,drums,0,drum_hit,28.600187,28.610125,0.009937,47,,Low-Mid Tom,90,0,True,drums.mid,within_audio
+43,bass,0,pitched_note,28.623375,30.213,1.589625,36,C2,,99,33,False,bass.mid,within_audio
+44,vocal,0,pitched_note,28.88175,29.131292,0.249542,65,F4,,100,65,False,vocal.mid,within_audio
+45,vocal,0,pitched_note,29.131292,29.39,0.258708,64,E4,,100,65,False,vocal.mid,within_audio
+46,drums,0,drum_hit,29.153375,29.163,0.009625,47,,Low-Mid Tom,89,0,True,drums.mid,within_audio
+47,vocal,0,pitched_note,29.39,29.65,0.26,62,D4,,100,65,False,vocal.mid,within_audio
+48,vocal,0,pitched_note,29.65,29.9,0.25,60,C4,,100,65,False,vocal.mid,within_audio
+49,vocal,0,pitched_note,29.9,30.160042,0.260042,64,E4,,100,65,False,vocal.mid,within_audio
+50,vocal,0,pitched_note,30.160042,32.766375,2.606333,62,D4,,100,65,False,vocal.mid,within_audio
+51,drums,0,drum_hit,30.227208,30.236896,0.009688,47,,Low-Mid Tom,112,0,True,drums.mid,within_audio
+52,bass,0,pitched_note,30.240125,32.35575,2.115625,38,D2,,110,33,False,bass.mid,within_audio
+53,drums,0,drum_hit,30.7535,30.763625,0.010125,47,,Low-Mid Tom,119,0,True,drums.mid,within_audio
+54,drums,0,drum_hit,31.268187,31.278312,0.010125,47,,Low-Mid Tom,92,0,True,drums.mid,within_audio
+55,drums,0,drum_hit,32.350687,32.360812,0.010125,47,,Low-Mid Tom,119,0,True,drums.mid,within_audio
+56,bass,0,pitched_note,32.36925,37.3665,4.99725,38,D2,,108,33,False,bass.mid,within_audio
+57,drums,0,drum_hit,32.871,32.881083,0.010083,47,,Low-Mid Tom,98,0,True,drums.mid,within_audio
+58,other,0,pitched_note,35.789167,36.039417,0.25025,77,F5,,100,8,False,other.mid,within_audio
+59,other,0,pitched_note,36.06,36.289667,0.229667,72,C5,,100,8,False,other.mid,within_audio
+60,other,0,pitched_note,36.32,36.5605,0.2405,69,A4,,100,8,False,other.mid,within_audio
+61,other,0,pitched_note,36.58,36.86275,0.28275,74,D5,,100,8,False,other.mid,within_audio
+62,bass,0,pitched_note,38.752875,40.8465,2.093625,38,D2,,110,33,False,bass.mid,within_audio
+63,flutes,0,pitched_note,39.26925,39.489167,0.219917,69,A4,,100,73,False,flutes.mid,within_audio
+64,flutes,0,pitched_note,39.718833,40.05925,0.340417,69,A4,,100,73,False,flutes.mid,within_audio
+65,flutes,0,pitched_note,40.05925,40.278625,0.219375,72,C5,,100,73,False,flutes.mid,within_audio
+66,flutes,0,pitched_note,40.278625,40.609375,0.33075,69,A4,,100,73,False,flutes.mid,within_audio
+67,flutes,0,pitched_note,40.609375,40.838875,0.2295,67,G4,,100,73,False,flutes.mid,within_audio
+68,flutes,0,pitched_note,40.838875,41.318833,0.479958,69,A4,,100,73,False,flutes.mid,within_audio
+69,bass,0,pitched_note,40.858417,42.96325,2.104833,38,D2,,111,33,False,bass.mid,within_audio
+70,flutes,0,pitched_note,41.03825,41.318833,0.280583,69,A4,,100,73,False,flutes.mid,within_audio
+71,flutes,0,pitched_note,41.318833,41.838833,0.52,69,A4,,100,73,False,flutes.mid,within_audio
+72,flutes,0,pitched_note,41.838833,42.17925,0.340417,69,A4,,100,73,False,flutes.mid,within_audio
+73,drums,0,drum_hit,41.910937,41.921062,0.010125,47,,Low-Mid Tom,96,0,True,drums.mid,within_audio
+74,flutes,0,pitched_note,42.17925,42.409875,0.230625,72,C5,,100,73,False,flutes.mid,within_audio
+75,flutes,0,pitched_note,42.409875,42.7395,0.329625,69,A4,,100,73,False,flutes.mid,within_audio
+76,flutes,0,pitched_note,42.7395,43.006583,0.267083,67,G4,,100,73,False,flutes.mid,within_audio
+77,brass_and_winds,0,pitched_note,42.810375,43.006583,0.196208,36,C2,,100,61,False,brass_and_winds.mid,within_audio
+78,drums,0,drum_hit,42.96,42.970292,0.010292,47,,Low-Mid Tom,92,0,True,drums.mid,within_audio
+79,bass,0,pitched_note,42.980583,45.0955,2.114917,46,A#2,,108,33,False,bass.mid,within_audio
+80,flutes,0,pitched_note,43.539625,43.75,0.210375,65,F4,,100,73,False,flutes.mid,within_audio
+81,flutes,0,pitched_note,43.760125,43.969375,0.20925,65,F4,,100,73,False,flutes.mid,within_audio
+82,flutes,0,pitched_note,43.9795,44.259625,0.280125,65,F4,,100,73,False,flutes.mid,within_audio
+83,flutes,0,pitched_note,44.268625,44.569,0.300375,67,G4,,100,73,False,flutes.mid,within_audio
+84,flutes,0,pitched_note,44.579125,44.839,0.259875,69,A4,,100,73,False,flutes.mid,within_audio
+85,flutes,0,pitched_note,44.849125,45.05275,0.203625,65,F4,,100,73,False,flutes.mid,within_audio
+86,bass,0,pitched_note,45.102083,46.75475,1.652667,36,C2,,105,33,False,bass.mid,within_audio
+87,flutes,0,pitched_note,45.11875,45.648375,0.529625,64,E4,,100,73,False,flutes.mid,within_audio
+88,bass,0,pitched_note,45.618,47.34625,1.72825,55,G3,,97,33,False,bass.mid,within_audio
+89,flutes,0,pitched_note,45.6585,46.158,0.4995,64,E4,,100,73,False,flutes.mid,within_audio
+90,flutes,0,pitched_note,46.167,46.687583,0.520583,62,D4,,100,73,False,flutes.mid,within_audio
+91,flutes,0,pitched_note,46.698417,47.198917,0.5005,72,C5,,100,73,False,flutes.mid,within_audio
+92,flutes,0,pitched_note,47.20975,47.759375,0.549625,74,D5,,100,73,False,flutes.mid,within_audio
+93,bass,0,pitched_note,47.27475,47.285583,0.010833,50,D3,,102,33,False,bass.mid,within_audio
+94,flutes,0,pitched_note,47.768375,48.218375,0.45,69,A4,,100,73,False,flutes.mid,within_audio
+95,flutes,0,pitched_note,48.2285,48.548,0.3195,69,A4,,100,73,False,flutes.mid,within_audio
+96,flutes,0,pitched_note,48.558125,48.807875,0.24975,72,C5,,100,73,False,flutes.mid,within_audio
+97,flutes,0,pitched_note,48.816875,49.057625,0.24075,69,A4,,100,73,False,flutes.mid,within_audio
+98,flutes,0,pitched_note,49.066625,49.357333,0.290708,67,G4,,100,73,False,flutes.mid,within_audio
+99,bass,0,pitched_note,49.350833,51.44875,2.097917,38,D2,,111,33,False,bass.mid,within_audio
+100,flutes,0,pitched_note,49.357333,49.8665,0.509167,69,A4,,100,73,False,flutes.mid,within_audio
+101,flutes,0,pitched_note,49.8665,50.396875,0.530375,69,A4,,100,73,False,flutes.mid,within_audio
+102,flutes,0,pitched_note,50.396875,50.65675,0.259875,69,A4,,100,73,False,flutes.mid,within_audio
+103,flutes,0,pitched_note,50.65675,50.9065,0.24975,72,C5,,100,73,False,flutes.mid,within_audio
+104,flutes,0,pitched_note,50.9065,51.206875,0.300375,69,A4,,100,73,False,flutes.mid,within_audio
+105,flutes,0,pitched_note,51.215875,51.4665,0.250625,67,G4,,100,73,False,flutes.mid,within_audio
+106,bass,0,pitched_note,51.470833,53.58675,2.115917,46,A#2,,107,33,False,bass.mid,within_audio
+107,flutes,0,pitched_note,51.477333,51.71675,0.239417,65,F4,,100,73,False,flutes.mid,within_audio
+108,bass,0,pitched_note,51.994625,53.58675,1.592125,53,F3,,98,33,False,bass.mid,within_audio
+109,flutes,0,pitched_note,52.016,52.26575,0.24975,65,F4,,100,73,False,flutes.mid,within_audio
+110,flutes,0,pitched_note,52.546,52.77675,0.23075,65,F4,,100,73,False,flutes.mid,within_audio
+111,flutes,0,pitched_note,52.807083,53.065875,0.258792,67,G4,,100,73,False,flutes.mid,within_audio
+112,flutes,0,pitched_note,53.076,53.2425,0.1665,69,A4,,100,73,False,flutes.mid,within_audio
+113,flutes,0,pitched_note,53.59575,54.146,0.55025,64,E4,,100,73,False,flutes.mid,within_audio
+114,bass,0,pitched_note,53.6025,55.797875,2.195375,48,C3,,105,33,False,bass.mid,within_audio
+115,flutes,0,pitched_note,54.156833,54.677125,0.520292,64,E4,,100,73,False,flutes.mid,within_audio
+116,flutes,0,pitched_note,54.686125,55.1865,0.500375,60,C4,,100,73,False,flutes.mid,within_audio
+117,vocal,0,pitched_note,55.169875,55.294833,0.124958,64,E4,,100,65,False,vocal.mid,within_audio
+118,flutes,0,pitched_note,55.197333,55.627417,0.430083,64,E4,,100,73,False,flutes.mid,within_audio
+119,other,0,pitched_note,55.7,55.76075,0.06075,62,D4,,100,8,False,other.mid,within_audio
+120,other,0,pitched_note,55.7,55.76075,0.06075,74,D5,,100,8,False,other.mid,within_audio
+121,bass,0,pitched_note,55.72925,57.857125,2.127875,38,D2,,111,33,False,bass.mid,within_audio
+122,other,0,pitched_note,55.980125,56.03975,0.059625,62,D4,,100,8,False,other.mid,within_audio
+123,other,0,pitched_note,55.980125,56.03975,0.059625,74,D5,,100,8,False,other.mid,within_audio
+124,other,0,pitched_note,56.24,56.299583,0.059583,57,A3,,100,8,False,other.mid,within_audio
+125,other,0,pitched_note,56.24,56.299583,0.059583,69,A4,,100,8,False,other.mid,within_audio
+126,other,0,pitched_note,56.5,56.560667,0.060667,57,A3,,100,8,False,other.mid,within_audio
+127,other,0,pitched_note,56.5,56.560667,0.060667,69,A4,,100,8,False,other.mid,within_audio
+128,other,0,pitched_note,56.63975,56.700417,0.060667,57,A3,,100,8,False,other.mid,within_audio
+129,other,0,pitched_note,56.63975,56.700417,0.060667,69,A4,,100,8,False,other.mid,within_audio
+130,other,0,pitched_note,57.03,57.089625,0.059625,62,D4,,100,8,False,other.mid,within_audio
+131,other,0,pitched_note,57.03,57.089625,0.059625,74,D5,,100,8,False,other.mid,within_audio
+132,other,0,pitched_note,57.3,57.34225,0.04225,60,C4,,100,8,False,other.mid,within_audio
+133,other,0,pitched_note,57.3,57.34225,0.04225,72,C5,,100,8,False,other.mid,within_audio
+134,bass,0,pitched_note,57.583833,57.87625,0.292417,45,A2,,106,33,False,bass.mid,within_audio
+135,bass,0,pitched_note,57.8695,59.954875,2.085375,38,D2,,111,33,False,bass.mid,within_audio
+136,drums,0,drum_hit,58.370833,58.380583,0.00975,47,,Low-Mid Tom,98,0,True,drums.mid,within_audio
+137,drums,0,drum_hit,58.870792,58.880563,0.009771,47,,Low-Mid Tom,94,0,True,drums.mid,within_audio
+138,flutes,0,pitched_note,59.4065,59.62625,0.21975,84,C6,,100,73,False,flutes.mid,within_audio
+139,flutes,0,pitched_note,59.62625,59.946625,0.320375,81,A5,,100,73,False,flutes.mid,within_audio
+140,flutes,0,pitched_note,59.946625,60.2065,0.259875,86,D6,,100,73,False,flutes.mid,within_audio
+141,bass,0,pitched_note,59.960375,62.08,2.119625,38,D2,,113,33,False,bass.mid,within_audio
+142,flutes,0,pitched_note,60.2065,60.32725,0.12075,81,A5,,100,73,False,flutes.mid,within_audio
+143,flutes,0,pitched_note,60.296583,60.457583,0.161,84,C6,,100,73,False,flutes.mid,within_audio
+144,flutes,0,pitched_note,60.457583,60.747,0.289417,86,D6,,100,73,False,flutes.mid,within_audio
+145,flutes,0,pitched_note,60.747,60.846667,0.099667,81,A5,,100,73,False,flutes.mid,within_audio
+146,flutes,0,pitched_note,61.00675,61.2565,0.24975,74,D5,,100,73,False,flutes.mid,within_audio
+147,drums,0,drum_hit,61.02025,61.030375,0.010125,47,,Low-Mid Tom,113,0,True,drums.mid,within_audio
+148,flutes,0,pitched_note,61.2565,61.3555,0.099,74,D5,,100,73,False,flutes.mid,within_audio
+149,flutes,0,pitched_note,61.3555,61.51525,0.15975,77,F5,,100,73,False,flutes.mid,within_audio
+150,flutes,0,pitched_note,61.51525,61.61425,0.099,79,G5,,100,73,False,flutes.mid,within_audio
+151,flutes,0,pitched_note,61.61425,61.8055,0.19125,77,F5,,100,73,False,flutes.mid,within_audio
+152,flutes,0,pitched_note,61.8055,61.9045,0.099,77,F5,,100,73,False,flutes.mid,within_audio
+153,bass,0,pitched_note,61.81225,62.05975,0.2475,45,A2,,104,33,False,bass.mid,within_audio
+154,flutes,0,pitched_note,61.9045,62.06425,0.15975,74,D5,,100,73,False,flutes.mid,within_audio
+155,flutes,0,pitched_note,62.06425,62.576875,0.512625,74,D5,,100,73,False,flutes.mid,within_audio
+156,drums,0,drum_hit,62.0755,62.085521,0.010021,47,,Low-Mid Tom,106,0,True,drums.mid,within_audio
+157,bass,0,pitched_note,62.095458,62.170542,0.075083,38,D2,,111,33,False,bass.mid,within_audio
+158,bass,0,pitched_note,62.177167,62.629875,0.452708,38,D2,,109,33,False,bass.mid,within_audio
+159,flutes,0,pitched_note,62.576875,63.115708,0.538833,81,A5,,100,73,False,flutes.mid,within_audio
+160,bass,0,pitched_note,62.638708,64.18675,1.548042,38,D2,,108,33,False,bass.mid,within_audio
+161,flutes,0,pitched_note,63.115708,63.482292,0.366583,74,D5,,100,73,False,flutes.mid,within_audio
+162,drums,0,drum_hit,63.138896,63.148833,0.009937,47,,Low-Mid Tom,102,0,True,drums.mid,within_audio
+163,drums,0,drum_hit,64.202208,64.212146,0.009938,47,,Low-Mid Tom,68,0,True,drums.mid,within_audio
+164,bass,0,pitched_note,64.21325,66.328833,2.115583,46,A#2,,108,33,False,bass.mid,within_audio
+165,drums,0,drum_hit,65.264417,65.274354,0.009938,47,,Low-Mid Tom,80,0,True,drums.mid,within_audio
+166,flutes,0,pitched_note,65.606708,65.765708,0.159,77,F5,,100,73,False,flutes.mid,within_audio
+167,flutes,0,pitched_note,65.765708,65.85625,0.090542,79,G5,,100,73,False,flutes.mid,within_audio
+168,flutes,0,pitched_note,65.85625,65.926917,0.070667,77,F5,,100,73,False,flutes.mid,within_audio
+169,flutes,0,pitched_note,65.926917,66.017458,0.090542,77,F5,,100,73,False,flutes.mid,within_audio
+170,flutes,0,pitched_note,66.017458,66.14775,0.130292,77,F5,,100,73,False,flutes.mid,within_audio
+171,flutes,0,pitched_note,66.14775,66.308958,0.161208,79,G5,,100,73,False,flutes.mid,within_audio
+172,flutes,0,pitched_note,66.308958,66.819083,0.510125,74,D5,,100,73,False,flutes.mid,within_audio
+173,bass,0,pitched_note,66.339875,68.47975,2.139875,46,A#2,,106,33,False,bass.mid,within_audio
+174,flutes,0,pitched_note,66.819083,66.918458,0.099375,81,A5,,100,73,False,flutes.mid,within_audio
+175,guitar,0,pitched_note,66.85,67.377792,0.527792,46,A#2,,99,25,False,guitar.mid,within_audio
+176,guitar,0,pitched_note,66.852208,66.978083,0.125875,53,F3,,99,25,False,guitar.mid,within_audio
+177,flutes,0,pitched_note,66.918458,67.397667,0.479208,81,A5,,100,73,False,flutes.mid,within_audio
+178,drums,0,drum_hit,67.385521,67.395458,0.009938,47,,Low-Mid Tom,85,0,True,drums.mid,within_audio
+179,flutes,0,pitched_note,67.397667,67.580958,0.183292,74,D5,,100,73,False,flutes.mid,within_audio
+180,bass,0,pitched_note,68.444417,69.219542,0.775125,43,G2,,104,33,False,bass.mid,within_audio
+181,drums,0,drum_hit,68.451042,68.460979,0.009937,47,,Low-Mid Tom,86,0,True,drums.mid,within_audio
+182,bass,0,pitched_note,69.230583,70.562,1.331417,43,G2,,101,33,False,bass.mid,within_audio
+183,drums,0,drum_hit,69.509,69.519125,0.010125,47,,Low-Mid Tom,98,0,True,drums.mid,within_audio
+184,flutes,0,pitched_note,69.7475,69.8465,0.099,74,D5,,100,73,False,flutes.mid,within_audio
+185,flutes,0,pitched_note,69.8465,69.87575,0.02925,76,E5,,100,73,False,flutes.mid,within_audio
+186,flutes,0,pitched_note,69.87575,70.00625,0.1305,74,D5,,100,73,False,flutes.mid,within_audio
+187,flutes,0,pitched_note,70.00625,70.256,0.24975,72,C5,,100,73,False,flutes.mid,within_audio
+188,flutes,0,pitched_note,70.256,70.54625,0.29025,69,A4,,100,73,False,flutes.mid,within_audio
+189,bass,0,pitched_note,70.29425,70.562,0.26775,50,D3,,99,33,False,bass.mid,within_audio
+190,flutes,0,pitched_note,70.54625,71.085708,0.539458,72,C5,,100,73,False,flutes.mid,within_audio
+191,drums,0,drum_hit,70.5665,70.576625,0.010125,47,,Low-Mid Tom,82,0,True,drums.mid,within_audio
+192,bass,0,pitched_note,70.5755,72.883292,2.307792,43,G2,,102,33,False,bass.mid,within_audio
+193,flutes,0,pitched_note,71.085708,71.635583,0.549875,74,D5,,100,73,False,flutes.mid,within_audio
+194,flutes,0,pitched_note,71.635583,71.673125,0.037542,76,E5,,100,73,False,flutes.mid,within_audio
+195,drums,0,drum_hit,71.642208,71.652146,0.009938,47,,Low-Mid Tom,103,0,True,drums.mid,within_audio
+196,flutes,0,pitched_note,71.913833,72.134667,0.220833,67,G4,,100,73,False,flutes.mid,within_audio
+197,flutes,0,pitched_note,72.145708,72.384208,0.2385,69,A4,,100,73,False,flutes.mid,within_audio
+198,flutes,0,pitched_note,72.39525,72.744167,0.348917,72,C5,,100,73,False,flutes.mid,within_audio
+199,drums,0,drum_hit,72.706625,72.716562,0.009937,35,,Acoustic Bass Drum,110,0,True,drums.mid,within_audio
+200,drums,0,drum_hit,72.707729,72.717667,0.009937,47,,Low-Mid Tom,111,0,True,drums.mid,within_audio
+201,bass,0,pitched_note,72.735333,74.831,2.095667,38,D2,,111,33,False,bass.mid,within_audio
+202,flutes,0,pitched_note,72.755208,75.7695,3.014292,74,D5,,100,73,False,flutes.mid,within_audio
+203,drums,0,drum_hit,73.7645,73.774625,0.010125,47,,Low-Mid Tom,117,0,True,drums.mid,within_audio
+204,bass,0,pitched_note,74.5655,74.8175,0.252,45,A2,,101,33,False,bass.mid,within_audio
+205,drums,0,drum_hit,74.818625,74.82875,0.010125,47,,Low-Mid Tom,100,0,True,drums.mid,within_audio
+206,drums,0,drum_hit,74.823125,74.83325,0.010125,35,,Acoustic Bass Drum,114,0,True,drums.mid,within_audio
+207,bass,0,pitched_note,74.8355,75.88,1.0445,38,D2,,109,33,False,bass.mid,within_audio
+208,drums,0,drum_hit,75.357833,75.367583,0.00975,47,,Low-Mid Tom,113,0,True,drums.mid,within_audio
+209,bass,0,pitched_note,75.886625,77.489,1.602375,38,D2,,107,33,False,bass.mid,within_audio
+210,vocal,0,pitched_note,75.888833,76.138375,0.249542,65,F4,,100,65,False,vocal.mid,within_audio
+211,drums,0,drum_hit,75.89325,75.903188,0.009938,47,,Low-Mid Tom,107,0,True,drums.mid,within_audio
+212,vocal,0,pitched_note,76.149417,76.96925,0.819833,69,A4,,100,65,False,vocal.mid,within_audio
+213,bass,0,pitched_note,76.937792,79.149333,2.211542,46,A#2,,101,33,False,bass.mid,within_audio
+214,vocal,0,pitched_note,76.9805,78.039875,1.059375,62,D4,,100,65,False,vocal.mid,within_audio
+215,drums,0,drum_hit,77.982875,77.993,0.010125,47,,Low-Mid Tom,102,0,True,drums.mid,within_audio
+216,vocal,0,pitched_note,78.039875,78.538958,0.499083,62,D4,,100,65,False,vocal.mid,within_audio
+217,vocal,0,pitched_note,78.538958,79.038042,0.499083,69,A4,,100,65,False,vocal.mid,within_audio
+218,vocal,0,pitched_note,79.038042,79.888167,0.850125,67,G4,,100,65,False,vocal.mid,within_audio
+219,drums,0,drum_hit,79.067854,79.077792,0.009938,47,,Low-Mid Tom,81,0,True,drums.mid,within_audio
+220,bass,0,pitched_note,79.084333,81.198,2.113667,48,C3,,107,33,False,bass.mid,within_audio
+221,vocal,0,pitched_note,79.888167,80.109167,0.221,65,F4,,100,65,False,vocal.mid,within_audio
+222,vocal,0,pitched_note,80.109167,80.347458,0.238292,64,E4,,100,65,False,vocal.mid,within_audio
+223,drums,0,drum_hit,80.134354,80.144292,0.009938,47,,Low-Mid Tom,84,0,True,drums.mid,within_audio
+224,vocal,0,pitched_note,80.347458,80.577125,0.229667,62,D4,,100,65,False,vocal.mid,within_audio
+225,vocal,0,pitched_note,80.577125,80.806792,0.229667,60,C4,,100,65,False,vocal.mid,within_audio
+226,vocal,0,pitched_note,80.806792,80.926042,0.11925,62,D4,,100,65,False,vocal.mid,within_audio
+227,vocal,0,pitched_note,80.926042,81.155708,0.229667,64,E4,,100,65,False,vocal.mid,within_audio
+228,vocal,0,pitched_note,81.155708,83.961333,2.805625,62,D4,,100,65,False,vocal.mid,within_audio
+229,bass,0,pitched_note,81.2025,83.308958,2.106458,38,D2,,112,33,False,bass.mid,within_audio
+230,drums,0,drum_hit,82.23075,82.240875,0.010125,47,,Low-Mid Tom,85,0,True,drums.mid,within_audio
+231,drums,0,drum_hit,83.2935,83.303438,0.009937,47,,Low-Mid Tom,101,0,True,drums.mid,within_audio
+232,bass,0,pitched_note,83.322167,83.848667,0.5265,38,D2,,111,33,False,bass.mid,within_audio
+233,bass,0,pitched_note,83.853,85.40175,1.54875,38,D2,,108,33,False,bass.mid,within_audio
+234,drums,0,drum_hit,83.853,83.86275,0.00975,47,,Low-Mid Tom,119,0,True,drums.mid,within_audio
+235,drums,0,drum_hit,84.0805,84.09025,0.00975,47,,Low-Mid Tom,104,0,True,drums.mid,within_audio
+236,drums,0,drum_hit,84.36225,84.372375,0.010125,47,,Low-Mid Tom,89,0,True,drums.mid,within_audio
+237,vocal,0,pitched_note,84.38475,84.65475,0.27,65,F4,,100,65,False,vocal.mid,within_audio
+238,vocal,0,pitched_note,84.65475,84.945,0.29025,67,G4,,100,65,False,vocal.mid,within_audio
+239,vocal,0,pitched_note,84.945,85.484167,0.539167,69,A4,,100,65,False,vocal.mid,within_audio
+240,bass,0,pitched_note,85.43325,87.577542,2.144292,46,A#2,,104,33,False,bass.mid,within_audio
+241,drums,0,drum_hit,85.436625,85.446625,0.01,47,,Low-Mid Tom,70,0,True,drums.mid,within_audio
+242,vocal,0,pitched_note,85.484167,87.095833,1.611667,62,D4,,100,65,False,vocal.mid,within_audio
+243,drums,0,drum_hit,85.982146,85.992083,0.009937,47,,Low-Mid Tom,105,0,True,drums.mid,within_audio
+244,drums,0,drum_hit,86.510833,86.520583,0.00975,47,,Low-Mid Tom,89,0,True,drums.mid,within_audio
+245,vocal,0,pitched_note,87.095833,88.05675,0.960917,69,A4,,100,65,False,vocal.mid,within_audio
+246,bass,0,pitched_note,87.562083,88.6,1.037917,48,C3,,108,33,False,bass.mid,within_audio
+247,vocal,0,pitched_note,88.385792,88.60625,0.220458,65,F4,,100,65,False,vocal.mid,within_audio
+248,vocal,0,pitched_note,88.60625,88.835417,0.229167,64,E4,,100,65,False,vocal.mid,within_audio
+249,vocal,0,pitched_note,88.835417,89.075,0.239583,62,D4,,100,65,False,vocal.mid,within_audio
+250,vocal,0,pitched_note,89.075,89.314583,0.239583,60,C4,,100,65,False,vocal.mid,within_audio
+251,vocal,0,pitched_note,89.314583,89.55625,0.241667,64,E4,,100,65,False,vocal.mid,within_audio
+252,vocal,0,pitched_note,89.55625,92.155333,2.599083,62,D4,,100,65,False,vocal.mid,within_audio
+253,bass,0,pitched_note,89.705917,91.814083,2.108167,38,D2,,112,33,False,bass.mid,within_audio
+254,bass,0,pitched_note,91.550833,91.80975,0.258917,45,A2,,104,33,False,bass.mid,within_audio
+255,bass,0,pitched_note,91.821667,92.30375,0.482083,38,D2,,108,33,False,bass.mid,within_audio
+256,bass,0,pitched_note,92.31675,93.9335,1.61675,38,D2,,105,33,False,bass.mid,within_audio
+257,vocal,0,pitched_note,92.359,92.90975,0.55075,74,D5,,100,65,False,vocal.mid,within_audio
+258,vocal,0,pitched_note,92.90975,93.40925,0.4995,74,D5,,100,65,False,vocal.mid,within_audio
+259,vocal,0,pitched_note,93.40925,93.86825,0.459,72,C5,,100,65,False,vocal.mid,within_audio
+260,vocal,0,pitched_note,93.86825,94.258625,0.390375,74,D5,,100,65,False,vocal.mid,within_audio
+261,bass,0,pitched_note,93.939125,96.054583,2.115458,38,D2,,113,33,False,bass.mid,within_audio
+262,drums,0,drum_hit,95.0045,95.014625,0.010125,47,,Low-Mid Tom,84,0,True,drums.mid,within_audio
+263,guitar,0,pitched_note,95.034875,98.1485,3.113625,50,D3,,99,25,False,guitar.mid,within_audio
+264,drums,0,drum_hit,95.275063,95.285188,0.010125,47,,Low-Mid Tom,108,0,True,drums.mid,within_audio
+265,drums,0,drum_hit,95.551375,95.561125,0.00975,47,,Low-Mid Tom,114,0,True,drums.mid,within_audio
+266,bass,0,pitched_note,95.801083,96.06325,0.262167,45,A2,,107,33,False,bass.mid,within_audio
+267,bass,0,pitched_note,96.062167,96.595167,0.533,38,D2,,109,33,False,bass.mid,within_audio
+268,drums,0,drum_hit,96.064875,96.074625,0.00975,47,,Low-Mid Tom,111,0,True,drums.mid,within_audio
+269,drums,0,drum_hit,96.595167,96.604917,0.00975,47,,Low-Mid Tom,117,0,True,drums.mid,within_audio
+270,bass,0,pitched_note,96.603833,96.685083,0.08125,38,D2,,105,33,False,bass.mid,within_audio
+271,bass,0,pitched_note,96.691583,98.174375,1.482792,38,D2,,105,33,False,bass.mid,within_audio
+272,drums,0,drum_hit,97.090792,97.100563,0.009771,47,,Low-Mid Tom,91,0,True,drums.mid,within_audio
+273,vocal,0,pitched_note,97.658,98.108,0.45,72,C5,,100,65,False,vocal.mid,within_audio
+274,vocal,0,pitched_note,98.108,98.386917,0.278917,72,C5,,100,65,False,vocal.mid,within_audio
+275,guitar,0,pitched_note,98.156375,101.249375,3.093,46,A#2,,99,25,False,guitar.mid,within_audio
+276,guitar,0,pitched_note,98.163125,99.5685,1.405375,65,F4,,99,25,False,guitar.mid,within_audio
+277,bass,0,pitched_note,98.18975,100.3045,2.11475,46,A#2,,104,33,False,bass.mid,within_audio
+278,drums,0,drum_hit,98.960438,98.970563,0.010125,47,,Low-Mid Tom,96,0,True,drums.mid,within_audio
+279,drums,0,drum_hit,99.250688,99.260813,0.010125,47,,Low-Mid Tom,95,0,True,drums.mid,within_audio
+280,drums,0,drum_hit,99.515063,99.525188,0.010125,47,,Low-Mid Tom,72,0,True,drums.mid,within_audio
+281,drums,0,drum_hit,99.789208,99.798958,0.00975,47,,Low-Mid Tom,86,0,True,drums.mid,within_audio
+282,drums,0,drum_hit,100.045417,100.055167,0.00975,47,,Low-Mid Tom,96,0,True,drums.mid,within_audio
+283,drums,0,drum_hit,100.303375,100.3135,0.010125,47,,Low-Mid Tom,83,0,True,drums.mid,within_audio
+284,bass,0,pitched_note,100.3135,102.2445,1.931,46,A#2,,105,33,False,bass.mid,within_audio
+285,drums,0,drum_hit,100.850417,100.860313,0.009896,47,,Low-Mid Tom,97,0,True,drums.mid,within_audio
+286,flutes,0,pitched_note,100.887917,104.443,3.555083,74,D5,,100,73,False,flutes.mid,within_audio
+287,vocal,0,pitched_note,101.287917,101.877833,0.589917,72,C5,,100,65,False,vocal.mid,within_audio
+288,drums,0,drum_hit,101.375583,101.3855,0.009917,47,,Low-Mid Tom,79,0,True,drums.mid,within_audio
+289,vocal,0,pitched_note,101.877833,102.35825,0.480417,72,C5,,100,65,False,vocal.mid,within_audio
+290,drums,0,drum_hit,101.903792,101.913542,0.00975,47,,Low-Mid Tom,76,0,True,drums.mid,within_audio
+291,vocal,0,pitched_note,102.35825,102.448125,0.089875,72,C5,,100,65,False,vocal.mid,within_audio
+292,drums,0,drum_hit,102.4335,102.443063,0.009563,47,,Low-Mid Tom,73,0,True,drums.mid,within_audio
+293,drums,0,drum_hit,102.43575,102.445313,0.009563,35,,Acoustic Bass Drum,93,0,True,drums.mid,within_audio
+294,bass,0,pitched_note,102.439125,104.353,1.913875,43,G2,,103,33,False,bass.mid,within_audio
+295,drums,0,drum_hit,103.22775,103.237875,0.010125,47,,Low-Mid Tom,96,0,True,drums.mid,within_audio
+296,drums,0,drum_hit,103.492125,103.501625,0.0095,47,,Low-Mid Tom,88,0,True,drums.mid,within_audio
+297,drums,0,drum_hit,103.761625,103.771375,0.00975,47,,Low-Mid Tom,77,0,True,drums.mid,within_audio
+298,bass,0,pitched_note,104.28775,104.56325,0.2755,50,D3,,101,33,False,bass.mid,within_audio
+299,flutes,0,pitched_note,104.5375,105.087583,0.550083,77,F5,,100,73,False,flutes.mid,within_audio
+300,drums,0,drum_hit,104.553813,104.563792,0.009979,47,,Low-Mid Tom,84,0,True,drums.mid,within_audio
+301,bass,0,pitched_note,104.55775,105.853125,1.295375,43,G2,,105,33,False,bass.mid,within_audio
+302,drums,0,drum_hit,104.56,104.570292,0.010292,35,,Acoustic Bass Drum,87,0,True,drums.mid,within_audio
+303,bass,0,pitched_note,105.07675,106.68325,1.6065,50,D3,,95,33,False,bass.mid,within_audio
+304,flutes,0,pitched_note,105.087583,106.667625,1.580042,81,A5,,100,73,False,flutes.mid,within_audio
+305,drums,0,drum_hit,105.614625,105.624188,0.009563,38,,Acoustic Snare,115,0,True,drums.mid,within_audio
+306,drums,0,drum_hit,105.614625,105.624188,0.009563,47,,Low-Mid Tom,81,0,True,drums.mid,within_audio
+307,vocal,0,pitched_note,106.17825,106.6485,0.47025,72,C5,,100,65,False,vocal.mid,within_audio
+308,vocal,0,pitched_note,106.6485,108.54,1.8915,72,C5,,100,65,False,vocal.mid,within_audio
+309,flutes,0,pitched_note,106.67775,108.538917,1.861167,74,D5,,100,73,False,flutes.mid,within_audio
+310,drums,0,drum_hit,106.681625,106.691375,0.00975,47,,Low-Mid Tom,111,0,True,drums.mid,within_audio
+311,bass,0,pitched_note,106.697333,108.80225,2.104917,38,D2,,110,33,False,bass.mid,within_audio
+312,other,0,pitched_note,107.2,107.210125,0.010125,57,A3,,100,8,False,other.mid,within_audio
+313,other,0,pitched_note,107.47,107.480125,0.010125,79,G5,,100,8,False,other.mid,within_audio
+314,other,0,pitched_note,107.729875,107.738875,0.009,65,F4,,100,8,False,other.mid,within_audio
+315,drums,0,drum_hit,107.99875,108.008875,0.010125,47,,Low-Mid Tom,71,0,True,drums.mid,within_audio
+316,other,0,pitched_note,108.25975,108.26875,0.009,60,C4,,100,8,False,other.mid,within_audio
+317,bass,0,pitched_note,108.53675,108.805625,0.268875,45,A2,,107,33,False,bass.mid,within_audio
+318,bass,0,pitched_note,108.809,109.353,0.544,38,D2,,110,33,False,bass.mid,within_audio
+319,bass,0,pitched_note,109.3595,110.90625,1.54675,38,D2,,108,33,False,bass.mid,within_audio
+320,drums,0,drum_hit,109.865625,109.87575,0.010125,47,,Low-Mid Tom,88,0,True,drums.mid,within_audio
+321,flutes,0,pitched_note,110.12775,110.347125,0.219375,74,D5,,100,73,False,flutes.mid,within_audio
+322,flutes,0,pitched_note,110.347125,110.63625,0.289125,77,F5,,100,73,False,flutes.mid,within_audio
+323,flutes,0,pitched_note,110.63625,110.9265,0.29025,79,G5,,100,73,False,flutes.mid,within_audio
+324,bass,0,pitched_note,110.9175,113.0715,2.154,46,A#2,,104,33,False,bass.mid,within_audio
+325,flutes,0,pitched_note,110.9265,112.63375,1.70725,81,A5,,100,73,False,flutes.mid,within_audio
+326,drums,0,drum_hit,111.46,111.46975,0.00975,47,,Low-Mid Tom,86,0,True,drums.mid,within_audio
+327,drums,0,drum_hit,111.724333,111.734083,0.00975,47,,Low-Mid Tom,110,0,True,drums.mid,within_audio
+328,guitar,0,pitched_note,111.985625,113.07825,1.092625,46,A#2,,99,25,False,guitar.mid,within_audio
+329,drums,0,drum_hit,111.992375,112.0025,0.010125,47,,Low-Mid Tom,103,0,True,drums.mid,within_audio
+330,guitar,0,pitched_note,112.329875,114.078333,1.748458,53,F3,,99,25,False,guitar.mid,within_audio
+331,drums,0,drum_hit,112.757792,112.767542,0.00975,47,,Low-Mid Tom,97,0,True,drums.mid,within_audio
+332,bass,0,pitched_note,113.0445,115.3425,2.298,48,C3,,102,33,False,bass.mid,within_audio
+333,drums,0,drum_hit,113.057438,113.067563,0.010125,47,,Low-Mid Tom,115,0,True,drums.mid,within_audio
+334,guitar,0,pitched_note,113.090625,114.098917,1.008292,48,C3,,98,25,False,guitar.mid,within_audio
+335,guitar,0,pitched_note,114.110125,115.908125,1.798,48,C3,,98,25,False,guitar.mid,within_audio
+336,guitar,0,pitched_note,115.14625,117.679125,2.532875,69,A4,,98,25,False,guitar.mid,within_audio
+337,drums,0,drum_hit,115.17775,115.187583,0.009833,47,,Low-Mid Tom,105,0,True,drums.mid,within_audio
+338,drums,0,drum_hit,115.181625,115.191375,0.00975,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+339,bass,0,pitched_note,115.234167,117.312375,2.078208,38,D2,,110,33,False,bass.mid,within_audio
+340,drums,0,drum_hit,116.241688,116.251813,0.010125,47,,Low-Mid Tom,101,0,True,drums.mid,within_audio
+341,guitar,0,pitched_note,117.042167,122.21975,5.177583,50,D3,,98,25,False,guitar.mid,within_audio
+342,guitar,0,pitched_note,117.044333,118.358917,1.314583,66,F#4,,99,25,False,guitar.mid,within_audio
+343,drums,0,drum_hit,117.277792,117.287542,0.00975,47,,Low-Mid Tom,110,0,True,drums.mid,within_audio
+344,drums,0,drum_hit,117.297833,117.307875,0.010042,35,,Acoustic Bass Drum,120,0,True,drums.mid,within_audio
+345,bass,0,pitched_note,117.323625,120.771375,3.44775,38,D2,,108,33,False,bass.mid,within_audio
+346,drums,0,drum_hit,117.841083,117.850833,0.00975,47,,Low-Mid Tom,88,0,True,drums.mid,within_audio
+347,drums,0,drum_hit,118.066958,118.076708,0.00975,47,,Low-Mid Tom,100,0,True,drums.mid,within_audio
+348,drums,0,drum_hit,118.351333,118.361083,0.00975,47,,Low-Mid Tom,92,0,True,drums.mid,within_audio
+349,drums,0,drum_hit,118.856167,118.865917,0.00975,47,,Low-Mid Tom,81,0,True,drums.mid,within_audio
+350,drums,0,drum_hit,119.4155,119.425625,0.010125,47,,Low-Mid Tom,86,0,True,drums.mid,within_audio
+351,bass,0,pitched_note,119.425625,121.581625,2.156,46,A#2,,103,33,False,bass.mid,within_audio
+352,drums,0,drum_hit,119.9555,119.965417,0.009917,47,,Low-Mid Tom,112,0,True,drums.mid,within_audio
+353,drums,0,drum_hit,120.48225,120.492375,0.010125,47,,Low-Mid Tom,109,0,True,drums.mid,within_audio
+354,flutes,0,pitched_note,120.978375,122.8745,1.896125,81,A5,,100,73,False,flutes.mid,within_audio
+355,flutes,0,pitched_note,121.2475,122.4375,1.19,79,G5,,100,73,False,flutes.mid,within_audio
+356,drums,0,drum_hit,121.545625,121.55575,0.010125,47,,Low-Mid Tom,119,0,True,drums.mid,within_audio
+357,bass,0,pitched_note,121.586125,121.592875,0.00675,48,C3,,102,33,False,bass.mid,within_audio
+358,flutes,0,pitched_note,122.4375,122.8745,0.437,79,G5,,100,73,False,flutes.mid,within_audio
+359,flutes,0,pitched_note,122.558833,122.8745,0.315667,77,F5,,100,73,False,flutes.mid,within_audio
+360,flutes,0,pitched_note,123.098375,123.1985,0.100125,74,D5,,100,73,False,flutes.mid,within_audio
+361,flutes,0,pitched_note,123.098375,123.12875,0.030375,76,E5,,100,73,False,flutes.mid,within_audio
+362,flutes,0,pitched_note,123.1985,123.388625,0.190125,74,D5,,100,73,False,flutes.mid,within_audio
+363,flutes,0,pitched_note,123.388625,123.609125,0.2205,72,C5,,100,73,False,flutes.mid,within_audio
+364,drums,0,drum_hit,123.668188,123.67775,0.009563,47,,Low-Mid Tom,116,0,True,drums.mid,within_audio
+365,bass,0,pitched_note,123.854417,125.75275,1.898333,38,D2,,109,33,False,bass.mid,within_audio
+366,other,0,pitched_note,125.24875,125.51875,0.27,74,D5,,100,8,False,other.mid,within_audio
+367,other,0,pitched_note,125.258875,125.51875,0.259875,77,F5,,100,8,False,other.mid,within_audio
+368,other,0,pitched_note,125.51875,125.778625,0.259875,73,C#5,,100,8,False,other.mid,within_audio
+369,other,0,pitched_note,125.51875,125.778625,0.259875,76,E5,,100,8,False,other.mid,within_audio
+370,other,0,pitched_note,125.787625,126.969625,1.182,74,D5,,100,8,False,other.mid,within_audio
+371,other,0,pitched_note,125.79775,126.969625,1.171875,77,F5,,100,8,False,other.mid,within_audio
+372,bass,0,pitched_note,125.808333,127.093375,1.285042,38,D2,,109,33,False,bass.mid,within_audio
+373,vocal,0,pitched_note,127.318375,127.909,0.590625,72,C5,,100,65,False,vocal.mid,within_audio
+374,vocal,0,pitched_note,127.909,129.019,1.11,74,D5,,100,65,False,vocal.mid,within_audio
+375,bass,0,pitched_note,127.937125,130.04325,2.106125,38,D2,,110,33,False,bass.mid,within_audio
+376,other,0,pitched_note,129.237833,129.507875,0.270042,77,F5,,100,8,False,other.mid,within_audio
+377,other,0,pitched_note,129.507875,129.76775,0.259875,74,D5,,100,8,False,other.mid,within_audio
+378,other,0,pitched_note,129.76775,130.027625,0.259875,72,C5,,100,8,False,other.mid,within_audio
+379,bass,0,pitched_note,129.788,130.0725,0.2845,45,A2,,103,33,False,bass.mid,within_audio
+380,other,0,pitched_note,130.027625,131.065917,1.038292,74,D5,,100,8,False,other.mid,within_audio
+381,bass,0,pitched_note,130.048667,132.493,2.444333,38,D2,,107,33,False,bass.mid,within_audio
+382,vocal,0,pitched_note,131.048583,131.065917,0.017333,64,E4,,100,65,False,vocal.mid,within_audio
+383,vocal,0,pitched_note,131.087875,131.648125,0.56025,74,D5,,100,65,False,vocal.mid,within_audio
+384,vocal,0,pitched_note,131.648125,132.178,0.529875,72,C5,,100,65,False,vocal.mid,within_audio
+385,bass,0,pitched_note,132.176875,134.272417,2.095542,46,A#2,,97,33,False,bass.mid,within_audio
+386,vocal,0,pitched_note,132.178,133.113833,0.935833,74,D5,,100,65,False,vocal.mid,within_audio
+387,other,0,pitched_note,133.227875,133.48775,0.259875,74,D5,,100,8,False,other.mid,within_audio
+388,other,0,pitched_note,133.497875,133.747625,0.24975,77,F5,,100,8,False,other.mid,within_audio
+389,other,0,pitched_note,133.75775,134.008083,0.250333,74,D5,,100,8,False,other.mid,within_audio
+390,other,0,pitched_note,134.027583,134.277833,0.25025,72,C5,,100,8,False,other.mid,within_audio
+391,bass,0,pitched_note,134.283375,136.4135,2.130125,46,A#2,,103,33,False,bass.mid,within_audio
+392,other,0,pitched_note,134.28675,135.160625,0.873875,74,D5,,100,8,False,other.mid,within_audio
+393,vocal,0,pitched_note,135.317917,135.867167,0.54925,74,D5,,100,65,False,vocal.mid,within_audio
+394,vocal,0,pitched_note,135.867167,136.378333,0.511167,72,C5,,100,65,False,vocal.mid,within_audio
+395,vocal,0,pitched_note,136.378333,137.487583,1.10925,74,D5,,100,65,False,vocal.mid,within_audio
+396,bass,0,pitched_note,136.4315,138.014083,1.582583,43,G2,,102,33,False,bass.mid,within_audio
+397,vocal,0,pitched_note,137.487583,138.287083,0.7995,74,D5,,100,65,False,vocal.mid,within_audio
+398,vocal,0,pitched_note,138.287083,139.256875,0.969792,79,G5,,100,65,False,vocal.mid,within_audio
+399,bass,0,pitched_note,138.548125,140.744375,2.19625,48,C3,,108,33,False,bass.mid,within_audio
+400,bass,0,pitched_note,140.678,142.524333,1.846333,50,D3,,103,33,False,bass.mid,within_audio
+401,other,0,pitched_note,141.45675,141.585667,0.128917,79,G5,,100,8,False,other.mid,within_audio
+402,other,0,pitched_note,141.585667,141.715667,0.13,81,A5,,100,8,False,other.mid,within_audio
+403,other,0,pitched_note,141.715667,141.846,0.130333,79,G5,,100,8,False,other.mid,within_audio
+404,other,0,pitched_note,141.846,141.9765,0.1305,81,A5,,100,8,False,other.mid,within_audio
+405,other,0,pitched_note,141.9765,142.107,0.1305,81,A5,,100,8,False,other.mid,within_audio
+406,other,0,pitched_note,142.107,142.236375,0.129375,79,G5,,100,8,False,other.mid,within_audio
+407,other,0,pitched_note,142.236375,142.3575,0.121125,81,A5,,100,8,False,other.mid,within_audio
+408,bass,0,pitched_note,142.518917,142.791917,0.273,45,A2,,109,33,False,bass.mid,within_audio
+409,bass,0,pitched_note,142.819,143.145083,0.326083,38,D2,,110,33,False,bass.mid,within_audio
+410,bass,0,pitched_note,143.15375,144.905417,1.751667,38,D2,,105,33,False,bass.mid,within_audio
+411,vocal,0,pitched_note,143.77775,144.08775,0.31,74,D5,,100,65,False,vocal.mid,within_audio
+412,vocal,0,pitched_note,144.08775,144.378,0.29025,77,F5,,100,65,False,vocal.mid,within_audio
+413,vocal,0,pitched_note,144.378,144.608625,0.230625,72,C5,,100,65,False,vocal.mid,within_audio
+414,vocal,0,pitched_note,144.608625,144.917333,0.308708,69,A4,,100,65,False,vocal.mid,within_audio
+415,bass,0,pitched_note,144.913,145.43625,0.52325,38,D2,,112,33,False,bass.mid,within_audio
+416,vocal,0,pitched_note,144.917333,145.11775,0.200417,62,D4,,100,65,False,vocal.mid,within_audio
+417,bass,0,pitched_note,145.447083,146.738333,1.29125,38,D2,,106,33,False,bass.mid,within_audio
+418,vocal,0,pitched_note,145.457917,145.687583,0.229667,62,D4,,100,65,False,vocal.mid,within_audio
+419,vocal,0,pitched_note,145.937833,146.217667,0.279833,69,A4,,100,65,False,vocal.mid,within_audio
+420,vocal,0,pitched_note,146.217667,146.487167,0.2695,72,C5,,100,65,False,vocal.mid,within_audio
+421,vocal,0,pitched_note,146.487167,146.767583,0.280417,69,A4,,100,65,False,vocal.mid,within_audio
+422,bass,0,pitched_note,146.757833,147.009167,0.251333,45,A2,,106,33,False,bass.mid,within_audio
+423,vocal,0,pitched_note,146.767583,147.027875,0.260292,67,G4,,100,65,False,vocal.mid,within_audio
+424,bass,0,pitched_note,147.025625,147.5665,0.540875,38,D2,,109,33,False,bass.mid,within_audio
+425,vocal,0,pitched_note,147.027875,147.498125,0.47025,69,A4,,100,65,False,vocal.mid,within_audio
+426,vocal,0,pitched_note,147.498125,147.747417,0.249292,62,D4,,100,65,False,vocal.mid,within_audio
+427,bass,0,pitched_note,147.575167,149.175167,1.6,38,D2,,109,33,False,bass.mid,within_audio
+428,vocal,0,pitched_note,148.028,148.3275,0.2995,69,A4,,100,65,False,vocal.mid,within_audio
+429,vocal,0,pitched_note,148.3275,148.616625,0.289125,72,C5,,100,65,False,vocal.mid,within_audio
+430,vocal,0,pitched_note,148.616625,148.89675,0.280125,69,A4,,100,65,False,vocal.mid,within_audio
+431,vocal,0,pitched_note,148.89675,149.186,0.28925,67,G4,,100,65,False,vocal.mid,within_audio
+432,bass,0,pitched_note,149.15775,151.01675,1.859,46,A#2,,108,33,False,bass.mid,within_audio
+433,vocal,0,pitched_note,149.186,149.495833,0.309833,65,F4,,100,65,False,vocal.mid,within_audio
+434,bass,0,pitched_note,149.689,150.996167,1.307167,53,F3,,98,33,False,bass.mid,within_audio
+435,vocal,0,pitched_note,149.707,149.897125,0.190125,65,F4,,100,65,False,vocal.mid,within_audio
+436,vocal,0,pitched_note,150.1975,150.407875,0.210375,65,F4,,100,65,False,vocal.mid,within_audio
+437,vocal,0,pitched_note,150.497875,150.7285,0.230625,67,G4,,100,65,False,vocal.mid,within_audio
+438,vocal,0,pitched_note,150.74875,150.9485,0.19975,69,A4,,100,65,False,vocal.mid,within_audio
+439,bass,0,pitched_note,151.005917,151.275667,0.26975,53,F3,,99,33,False,bass.mid,within_audio
+440,vocal,0,pitched_note,151.038417,151.238833,0.200417,65,F4,,100,65,False,vocal.mid,within_audio
+441,bass,0,pitched_note,151.278917,153.39575,2.116833,48,C3,,107,33,False,bass.mid,within_audio
+442,vocal,0,pitched_note,151.329833,151.5465,0.216667,64,E4,,100,65,False,vocal.mid,within_audio
+443,bass,0,pitched_note,151.807583,153.5555,1.747917,55,G3,,94,33,False,bass.mid,within_audio
+444,vocal,0,pitched_note,151.830333,152.3005,0.470167,64,E4,,100,65,False,vocal.mid,within_audio
+445,vocal,0,pitched_note,152.3005,152.880583,0.580083,62,D4,,100,65,False,vocal.mid,within_audio
+446,vocal,0,pitched_note,152.880583,153.37025,0.489667,72,C5,,100,65,False,vocal.mid,within_audio
+447,vocal,0,pitched_note,153.37025,153.596,0.22575,74,D5,,100,65,False,vocal.mid,within_audio
+448,bass,0,pitched_note,153.394625,153.696125,0.3015,38,D2,,112,33,False,bass.mid,within_audio
+449,bass,0,pitched_note,153.700625,153.916625,0.216,38,D2,,108,33,False,bass.mid,within_audio
+450,bass,0,pitched_note,153.923375,154.95725,1.033875,38,D2,,109,33,False,bass.mid,within_audio
+451,bass,0,pitched_note,154.9685,155.241583,0.273083,38,D2,,110,33,False,bass.mid,within_audio
+452,bass,0,pitched_note,155.261083,155.509167,0.248083,45,A2,,108,33,False,bass.mid,within_audio
+453,bass,0,pitched_note,155.525417,155.596917,0.0715,38,D2,,111,33,False,bass.mid,within_audio
+454,bass,0,pitched_note,155.603417,156.05575,0.452333,38,D2,,110,33,False,bass.mid,within_audio
+455,bass,0,pitched_note,156.06475,157.6355,1.57075,38,D2,,109,33,False,bass.mid,within_audio
+456,bass,0,pitched_note,157.644333,158.165625,0.521292,38,D2,,112,33,False,bass.mid,within_audio
+457,bass,0,pitched_note,158.172375,158.685375,0.513,38,D2,,108,33,False,bass.mid,within_audio
+458,bass,0,pitched_note,158.694375,159.749625,1.05525,38,D2,,109,33,False,bass.mid,within_audio
+459,brass_and_winds,0,pitched_note,159.749625,160.01075,0.261125,77,F5,,100,61,False,brass_and_winds.mid,within_audio
+460,bass,0,pitched_note,159.765375,162.125,2.359625,48,C3,,106,33,False,bass.mid,within_audio
+461,brass_and_winds,0,pitched_note,160.01075,160.3,0.28925,76,E5,,100,61,False,brass_and_winds.mid,within_audio
+462,brass_and_winds,0,pitched_note,160.3,160.55025,0.25025,74,D5,,100,61,False,brass_and_winds.mid,within_audio
+463,brass_and_winds,0,pitched_note,160.55025,160.81025,0.26,72,C5,,100,61,False,brass_and_winds.mid,within_audio
+464,brass_and_winds,0,pitched_note,160.81025,161.06975,0.2595,69,A4,,100,61,False,brass_and_winds.mid,within_audio
+465,brass_and_winds,0,pitched_note,161.06975,161.289125,0.219375,67,G4,,100,61,False,brass_and_winds.mid,within_audio
+466,brass_and_winds,0,pitched_note,161.3195,161.60975,0.29025,69,A4,,100,61,False,brass_and_winds.mid,within_audio
+467,brass_and_winds,0,pitched_note,161.60975,161.786375,0.176625,72,C5,,100,61,False,brass_and_winds.mid,within_audio
+468,bass,0,pitched_note,161.907875,163.924667,2.016792,38,D2,,110,33,False,bass.mid,within_audio
+469,other,0,pitched_note,162.416375,162.54725,0.130875,81,A5,,100,8,False,other.mid,within_audio
+470,other,0,pitched_note,162.67725,162.80725,0.13,81,A5,,100,8,False,other.mid,within_audio
+471,other,0,pitched_note,162.817,162.93725,0.12025,82,A#5,,100,8,False,other.mid,within_audio
+472,other,0,pitched_note,162.948083,163.068,0.119917,84,C6,,100,8,False,other.mid,within_audio
+473,other,0,pitched_note,163.078125,163.18725,0.109125,81,A5,,100,8,False,other.mid,within_audio
+474,other,0,pitched_note,163.208625,163.327875,0.11925,74,D5,,100,8,False,other.mid,within_audio
+475,other,0,pitched_note,163.4775,163.833667,0.356167,72,C5,,100,8,False,other.mid,within_audio
+476,bass,0,pitched_note,163.755667,163.999417,0.24375,45,A2,,108,33,False,bass.mid,within_audio
+477,bass,0,pitched_note,164.0265,164.134833,0.108333,38,D2,,112,33,False,bass.mid,within_audio
+478,bass,0,pitched_note,164.145667,166.116375,1.970708,38,D2,,111,33,False,bass.mid,within_audio
+479,vocal,0,pitched_note,164.970208,165.8835,0.913292,48,C3,,100,65,False,vocal.mid,within_audio
+480,bass,0,pitched_note,166.13775,166.6755,0.53775,46,A#2,,106,33,False,bass.mid,within_audio
+481,vocal,0,pitched_note,166.16025,167.93175,1.7715,62,D4,,100,65,False,vocal.mid,within_audio
+482,bass,0,pitched_note,166.682167,168.255667,1.5735,46,A#2,,101,33,False,bass.mid,within_audio
+483,vocal,0,pitched_note,168.2405,169.051333,0.810833,67,G4,,100,65,False,vocal.mid,within_audio
+484,bass,0,pitched_note,168.255667,170.426125,2.170458,48,C3,,105,33,False,bass.mid,within_audio
+485,vocal,0,pitched_note,169.051333,169.281,0.229667,65,F4,,100,65,False,vocal.mid,within_audio
+486,vocal,0,pitched_note,169.281,169.521375,0.240375,64,E4,,100,65,False,vocal.mid,within_audio
+487,vocal,0,pitched_note,169.521375,169.762125,0.24075,62,D4,,100,65,False,vocal.mid,within_audio
+488,vocal,0,pitched_note,169.762125,170.1525,0.390375,60,C4,,100,65,False,vocal.mid,within_audio
+489,vocal,0,pitched_note,170.1525,170.38225,0.22975,64,E4,,100,65,False,vocal.mid,within_audio
+490,vocal,0,pitched_note,170.38225,172.432833,2.050583,62,D4,,100,65,False,vocal.mid,within_audio
+491,bass,0,pitched_note,170.407,176.40575,5.99875,38,D2,,108,33,False,bass.mid,within_audio
+492,bass,0,pitched_note,172.251917,176.835833,4.583917,45,A2,,104,33,False,bass.mid,within_audio
+493,other,0,pitched_note,173.30775,173.457375,0.149625,67,G4,,100,8,False,other.mid,within_audio
+494,other,0,pitched_note,173.44725,173.596875,0.149625,69,A4,,100,8,False,other.mid,within_audio
+495,other,0,pitched_note,173.5665,174.071625,0.505125,65,F4,,100,8,False,other.mid,within_audio
+496,vocal,0,pitched_note,173.6025,173.833125,0.230625,65,F4,,100,65,False,vocal.mid,within_audio
+497,vocal,0,pitched_note,173.833125,174.078375,0.24525,67,G4,,100,65,False,vocal.mid,within_audio
+498,vocal,0,pitched_note,174.6535,174.843625,0.190125,62,D4,,100,65,False,vocal.mid,within_audio
+499,vocal,0,pitched_note,174.843625,175.03375,0.190125,62,D4,,100,65,False,vocal.mid,within_audio
+500,vocal,0,pitched_note,175.03375,176.24325,1.2095,62,D4,,100,65,False,vocal.mid,within_audio
+501,vocal,0,pitched_note,179.842875,180.434167,0.591292,74,D5,,100,65,False,vocal.mid,within_audio
+502,vocal,0,pitched_note,180.434167,180.933875,0.499708,72,C5,,100,65,False,vocal.mid,within_audio
+503,vocal,0,pitched_note,180.933875,181.42325,0.489375,74,D5,,100,65,False,vocal.mid,within_audio
+504,bass,0,pitched_note,181.003625,181.516625,0.513,38,D2,,111,33,False,bass.mid,within_audio
+505,vocal,0,pitched_note,181.42325,182.270167,0.846917,74,D5,,100,65,False,vocal.mid,within_audio
+506,bass,0,pitched_note,181.525625,182.839875,1.31425,38,D2,,109,33,False,bass.mid,within_audio
+507,bass,0,pitched_note,182.853375,183.114375,0.261,45,A2,,108,33,False,bass.mid,within_audio
+508,bass,0,pitched_note,183.12,185.24325,2.12325,38,D2,,111,33,False,bass.mid,within_audio
+509,bass,0,pitched_note,183.6465,183.656625,0.010125,57,A3,,84,33,False,bass.mid,within_audio
+510,vocal,0,pitched_note,184.723625,185.18375,0.460125,72,C5,,100,65,False,vocal.mid,within_audio
+511,vocal,0,pitched_note,185.18375,185.6235,0.43975,74,D5,,100,65,False,vocal.mid,within_audio
+512,bass,0,pitched_note,185.2465,186.29775,1.05125,46,A#2,,106,33,False,bass.mid,within_audio
+513,vocal,0,pitched_note,185.6235,186.366375,0.742875,74,D5,,100,65,False,vocal.mid,within_audio
+514,bass,0,pitched_note,185.781375,186.337125,0.55575,53,F3,,94,33,False,bass.mid,within_audio
+515,bass,0,pitched_note,186.305625,187.317,1.011375,58,A#3,,99,33,False,bass.mid,within_audio
+516,bass,0,pitched_note,187.0965,187.3865,0.29,53,F3,,94,33,False,bass.mid,within_audio
+517,flutes,0,pitched_note,187.1685,187.329375,0.160875,79,G5,,100,73,False,flutes.mid,within_audio
+518,flutes,0,pitched_note,187.329375,187.709333,0.379958,77,F5,,100,73,False,flutes.mid,within_audio
+519,bass,0,pitched_note,187.36875,188.697,1.32825,46,A#2,,102,33,False,bass.mid,within_audio
+520,flutes,0,pitched_note,187.709333,187.868583,0.15925,76,E5,,100,73,False,flutes.mid,within_audio
+521,flutes,0,pitched_note,187.868583,188.129167,0.260583,74,D5,,100,73,False,flutes.mid,within_audio
+522,flutes,0,pitched_note,188.129167,188.348958,0.219792,72,C5,,100,73,False,flutes.mid,within_audio
+523,flutes,0,pitched_note,188.379167,188.409,0.029833,71,B4,,100,73,False,flutes.mid,within_audio
+524,flutes,0,pitched_note,188.418,188.677875,0.259875,69,A4,,100,73,False,flutes.mid,within_audio
+525,flutes,0,pitched_note,188.677875,188.89725,0.219375,67,G4,,100,73,False,flutes.mid,within_audio
+526,vocal,0,pitched_note,188.923125,189.442875,0.51975,72,C5,,100,65,False,vocal.mid,within_audio
+527,flutes,0,pitched_note,188.927625,189.1875,0.259875,69,A4,,100,73,False,flutes.mid,within_audio
+528,flutes,0,pitched_note,189.1875,190.4565,1.269,72,C5,,100,73,False,flutes.mid,within_audio
+529,vocal,0,pitched_note,189.442875,189.91425,0.471375,74,D5,,100,65,False,vocal.mid,within_audio
+530,bass,0,pitched_note,189.487875,190.000875,0.513,43,G2,,107,33,False,bass.mid,within_audio
+531,vocal,0,pitched_note,189.91425,190.462125,0.547875,72,C5,,100,65,False,vocal.mid,within_audio
+532,bass,0,pitched_note,190.02225,190.567583,0.545333,50,D3,,102,33,False,bass.mid,within_audio
+533,bass,0,pitched_note,190.545375,191.436417,0.891042,59,B3,,102,33,False,bass.mid,within_audio
+534,bass,0,pitched_note,191.341083,191.605625,0.264542,50,D3,,102,33,False,bass.mid,within_audio
+535,bass,0,pitched_note,191.6045,192.114125,0.509625,43,G2,,105,33,False,bass.mid,within_audio
+536,bass,0,pitched_note,192.134375,193.386333,1.251958,50,D3,,102,33,False,bass.mid,within_audio
+537,vocal,0,pitched_note,192.634,193.183125,0.549125,83,B5,,100,65,False,vocal.mid,within_audio
+538,bass,0,pitched_note,192.678,193.82575,1.14775,59,B3,,95,33,False,bass.mid,within_audio
+539,vocal,0,pitched_note,193.183125,194.557,1.373875,83,B5,,100,65,False,vocal.mid,within_audio
+540,drums,0,drum_hit,193.745313,193.755438,0.010125,35,,Acoustic Bass Drum,118,0,True,drums.mid,within_audio
+541,bass,0,pitched_note,193.74925,195.8755,2.12625,38,D2,,112,33,False,bass.mid,within_audio
+542,bass,0,pitched_note,195.620125,195.858625,0.2385,45,A2,,105,33,False,bass.mid,within_audio
+543,drums,0,drum_hit,195.860875,195.871,0.010125,47,,Low-Mid Tom,87,0,True,drums.mid,within_audio
+544,drums,0,drum_hit,195.862,195.872125,0.010125,35,,Acoustic Bass Drum,117,0,True,drums.mid,within_audio
+545,bass,0,pitched_note,195.88325,198.12625,2.243,38,D2,,107,33,False,bass.mid,within_audio
+546,vocal,0,pitched_note,196.403125,196.605208,0.202083,67,G4,,100,65,False,vocal.mid,within_audio
+547,bass,0,pitched_note,197.983375,200.08625,2.102875,50,D3,,104,33,False,bass.mid,within_audio
+548,other,0,pitched_note,198.7865,198.927333,0.140833,79,G5,,100,8,False,other.mid,within_audio
+549,other,0,pitched_note,198.9165,199.04675,0.13025,81,A5,,100,8,False,other.mid,within_audio
+550,other,0,pitched_note,199.03675,199.166,0.12925,79,G5,,100,8,False,other.mid,within_audio
+551,other,0,pitched_note,199.306625,199.436,0.129375,81,A5,,100,8,False,other.mid,within_audio
+552,other,0,pitched_note,199.5665,200.695208,1.128708,72,C5,,100,8,False,other.mid,within_audio
+553,other,0,pitched_note,199.5665,200.695208,1.128708,77,F5,,100,8,False,other.mid,within_audio
+554,flutes,0,pitched_note,199.857875,200.0975,0.239625,69,A4,,100,73,False,flutes.mid,within_audio
+555,bass,0,pitched_note,199.859,200.296583,0.437583,45,A2,,102,33,False,bass.mid,within_audio
+556,bass,0,pitched_note,200.098625,202.225375,2.12675,50,D3,,98,33,False,bass.mid,within_audio
+557,flutes,0,pitched_note,200.107625,200.918125,0.8105,67,G4,,100,73,False,flutes.mid,within_audio
+558,flutes,0,pitched_note,200.918125,202.74375,1.825625,65,F4,,100,73,False,flutes.mid,within_audio
+559,vocal,0,pitched_note,201.123333,201.242667,0.119333,62,D4,,100,65,False,vocal.mid,within_audio
+560,vocal,0,pitched_note,201.242667,201.373333,0.130667,64,E4,,100,65,False,vocal.mid,within_audio
+561,vocal,0,pitched_note,201.373333,201.504,0.130667,64,E4,,100,65,False,vocal.mid,within_audio
+562,vocal,0,pitched_note,201.504,201.752875,0.248875,62,D4,,100,65,False,vocal.mid,within_audio
+563,vocal,0,pitched_note,201.752875,202.002625,0.24975,60,C4,,100,65,False,vocal.mid,within_audio
+564,vocal,0,pitched_note,202.002625,202.251917,0.249292,64,E4,,100,65,False,vocal.mid,within_audio
+565,bass,0,pitched_note,202.24,204.10575,1.86575,50,D3,,103,33,False,bass.mid,within_audio
+566,vocal,0,pitched_note,202.251917,205.302,3.050083,62,D4,,100,65,False,vocal.mid,within_audio
+567,drums,0,drum_hit,202.760563,202.770688,0.010125,47,,Low-Mid Tom,122,0,True,drums.mid,within_audio
+568,other,0,pitched_note,202.76675,203.035625,0.268875,74,D5,,100,8,False,other.mid,within_audio
+569,other,0,pitched_note,203.026625,203.166125,0.1395,79,G5,,100,8,False,other.mid,within_audio
+570,other,0,pitched_note,203.166125,203.307583,0.141458,81,A5,,100,8,False,other.mid,within_audio
+571,other,0,pitched_note,203.296625,203.567583,0.270958,79,G5,,100,8,False,other.mid,within_audio
+572,other,0,pitched_note,203.557833,203.817833,0.26,74,D5,,100,8,False,other.mid,within_audio
+573,other,0,pitched_note,203.827875,204.077625,0.24975,72,C5,,100,8,False,other.mid,within_audio
+574,other,0,pitched_note,204.086625,204.217125,0.1305,69,A4,,100,8,False,other.mid,within_audio
+575,bass,0,pitched_note,204.08775,204.334125,0.246375,45,A2,,107,33,False,bass.mid,within_audio
+576,bass,0,pitched_note,204.349875,207.0155,2.665625,50,D3,,100,33,False,bass.mid,within_audio
+577,other,0,pitched_note,204.35775,204.79125,0.4335,69,A4,,100,8,False,other.mid,within_audio
+578,other,0,pitched_note,204.35775,204.79125,0.4335,74,D5,,100,8,False,other.mid,within_audio
+579,bass,0,pitched_note,206.48675,207.255083,0.768333,38,D2,,113,33,False,bass.mid,within_audio
+580,bass,0,pitched_note,207.261583,208.328167,1.066583,38,D2,,106,33,False,bass.mid,within_audio
+581,drums,0,drum_hit,207.535667,207.545729,0.010063,38,,Acoustic Snare,115,0,True,drums.mid,within_audio
+582,drums,0,drum_hit,207.537292,207.547292,0.01,42,,Closed Hi Hat,115,0,True,drums.mid,within_audio
+583,bass,0,pitched_note,208.3375,208.60325,0.26575,45,A2,,108,33,False,bass.mid,within_audio
+584,bass,0,pitched_note,208.611917,208.925,0.313083,38,D2,,108,33,False,bass.mid,within_audio
+585,bass,0,pitched_note,208.940167,209.1245,0.184333,38,D2,,106,33,False,bass.mid,within_audio
+586,bass,0,pitched_note,208.940167,209.1245,0.184333,38,D2,,105,33,False,bass.mid,within_audio
+587,vocal,0,pitched_note,209.091833,209.633,0.541167,69,A4,,100,65,False,vocal.mid,within_audio
+588,bass,0,pitched_note,209.1335,210.716375,1.582875,38,D2,,105,33,False,bass.mid,within_audio
+589,vocal,0,pitched_note,209.633,210.15275,0.51975,74,D5,,100,65,False,vocal.mid,within_audio
+590,drums,0,drum_hit,209.66,209.670125,0.010125,38,,Acoustic Snare,108,0,True,drums.mid,within_audio
+591,flutes,0,pitched_note,209.687,210.128,0.441,74,D5,,100,73,False,flutes.mid,within_audio
+592,vocal,0,pitched_note,210.15275,210.939333,0.786583,69,A4,,100,65,False,vocal.mid,within_audio
+593,bass,0,pitched_note,210.72875,212.494375,1.765625,46,A#2,,105,33,False,bass.mid,within_audio
+594,bass,0,pitched_note,211.258917,212.044375,0.785458,53,F3,,100,33,False,bass.mid,within_audio
+595,drums,0,drum_hit,211.525958,211.535708,0.00975,47,,Low-Mid Tom,114,0,True,drums.mid,within_audio
+596,drums,0,drum_hit,211.78,211.790125,0.010125,38,,Acoustic Snare,124,0,True,drums.mid,within_audio
+597,bass,0,pitched_note,212.568625,215.21425,2.645625,53,F3,,94,33,False,bass.mid,within_audio
+598,drums,0,drum_hit,213.914063,213.924188,0.010125,38,,Acoustic Snare,112,0,True,drums.mid,within_audio
+599,bass,0,pitched_note,214.96225,214.9735,0.01125,43,G2,,96,33,False,bass.mid,within_audio
+600,drums,0,drum_hit,214.970125,214.98025,0.010125,47,,Low-Mid Tom,121,0,True,drums.mid,within_audio
+601,drums,0,drum_hit,215.501125,215.51125,0.010125,47,,Low-Mid Tom,123,0,True,drums.mid,within_audio
+602,drums,0,drum_hit,215.734563,215.744688,0.010125,47,,Low-Mid Tom,107,0,True,drums.mid,within_audio
+603,drums,0,drum_hit,216.032125,216.042167,0.010042,38,,Acoustic Snare,126,0,True,drums.mid,within_audio
+604,drums,0,drum_hit,216.522625,216.532375,0.00975,47,,Low-Mid Tom,97,0,True,drums.mid,within_audio
+605,drums,0,drum_hit,216.821,216.831125,0.010125,47,,Low-Mid Tom,114,0,True,drums.mid,within_audio
+606,drums,0,drum_hit,217.08875,217.098875,0.010125,47,,Low-Mid Tom,122,0,True,drums.mid,within_audio
+607,flutes,0,pitched_note,217.108667,217.609167,0.5005,72,C5,,100,73,False,flutes.mid,within_audio
+608,flutes,0,pitched_note,217.618917,218.149,0.530083,74,D5,,100,73,False,flutes.mid,within_audio
+609,drums,0,drum_hit,217.619458,217.629208,0.00975,47,,Low-Mid Tom,120,0,True,drums.mid,within_audio
+610,drums,0,drum_hit,218.145625,218.15575,0.010125,38,,Acoustic Snare,125,0,True,drums.mid,within_audio
+611,flutes,0,pitched_note,218.159125,218.3785,0.219375,69,A4,,100,73,False,flutes.mid,within_audio
+612,flutes,0,pitched_note,218.3875,218.608,0.2205,67,G4,,100,73,False,flutes.mid,within_audio
+613,flutes,0,pitched_note,218.617,219.126625,0.509625,69,A4,,100,73,False,flutes.mid,within_audio
+614,drums,0,drum_hit,219.212688,219.222813,0.010125,47,,Low-Mid Tom,112,0,True,drums.mid,within_audio
+615,drums,0,drum_hit,219.216625,219.22675,0.010125,35,,Acoustic Bass Drum,119,0,True,drums.mid,within_audio
+616,drums,0,drum_hit,219.745938,219.756063,0.010125,47,,Low-Mid Tom,113,0,True,drums.mid,within_audio
+617,drums,0,drum_hit,220.270792,220.280563,0.009771,38,,Acoustic Snare,116,0,True,drums.mid,within_audio
+618,vocal,0,pitched_note,220.341875,220.582625,0.24075,74,D5,,100,65,False,vocal.mid,within_audio
+619,vocal,0,pitched_note,220.582625,220.831917,0.249292,73,C#5,,100,65,False,vocal.mid,within_audio
+620,vocal,0,pitched_note,220.831917,221.082167,0.25025,74,D5,,100,65,False,vocal.mid,within_audio
+621,drums,0,drum_hit,221.066458,221.076208,0.00975,47,,Low-Mid Tom,121,0,True,drums.mid,within_audio
+622,vocal,0,pitched_note,221.082167,221.178583,0.096417,73,C#5,,100,65,False,vocal.mid,within_audio

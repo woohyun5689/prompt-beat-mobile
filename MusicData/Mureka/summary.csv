@@ -1,0 +1,11 @@
+﻿name,chart_key,status,generation_prompt_instrument,note_count,pitched_notes,drum_hits,notes_extending_past_audio
+검은 파도,mureka_006,downloaded_and_converted,Electric Guitar,1309,798,511,2
+나쁜 예감,mureka_018,downloaded_and_converted,Analog Monophonic Synth,2412,1546,866,2
+네온 심장,mureka_022,downloaded_and_converted,Analog Monophonic Synth,2772,1769,1003,0
+눈꽃 왈츠,mureka_023,downloaded_and_converted,Grand Piano,3038,3035,3,0
+다도 명상,mureka_025,downloaded_and_converted,Gayageum,623,505,118,0
+달빛 탱고,mureka_026,downloaded_and_converted,Nylon Guitar,3280,2765,515,2
+달의 정원,mureka_027,downloaded_and_converted,Electric Guitar,2794,1976,818,0
+불협화음,mureka_042,downloaded_and_converted,Grand Piano,1624,1108,516,1
+안테나,mureka_060,downloaded_and_converted,Analog Monophonic Synthesizer,3753,2622,1131,0
+프롬프트 비트 메인곡,prompt_beat_main,downloaded_and_converted,Electric Guitar,3311,2312,999,0

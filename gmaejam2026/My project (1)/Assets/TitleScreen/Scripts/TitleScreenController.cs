@@ -9,7 +9,7 @@ using UnityEngine.UI;
 using UnityEngine.InputSystem;
 #endif
 
-public sealed class TitleScreenController : MonoBehaviour
+public sealed partial class TitleScreenController : MonoBehaviour
 {
     private const string StartSoundResourcePath = "TitleScreen/Audio/UI_WC_Score";
     private const string TitleMusicResourcePath = "TitleScreen/Audio/TitleTheme";
@@ -125,6 +125,7 @@ public sealed class TitleScreenController : MonoBehaviour
         }
 
         CacheLogoEffectState();
+        UpdateMobileTitleLayout();
         CreateStartReactionOverlay();
         CreateSkyStarParticles();
         CreateLogoBurstParticles();
@@ -150,6 +151,7 @@ public sealed class TitleScreenController : MonoBehaviour
 
     private void Update()
     {
+        UpdateMobileTitleLayout();
         AnimateTitle();
 
         if (!startRequested && WasStartPressed())
@@ -233,7 +235,7 @@ public sealed class TitleScreenController : MonoBehaviour
         AudioSource audioSource = soundObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         audioSource.spatialBlend = 0f;
-        audioSource.volume = 1f;
+        audioSource.volume = RhythmGameSettings.EffectsVolume;
         audioSource.PlayOneShot(clip);
 
         Destroy(soundObject, clip.length + 0.25f);
@@ -284,7 +286,7 @@ public sealed class TitleScreenController : MonoBehaviour
 
         GameObject flashObject = new GameObject("Start Reaction Flash", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         flashObject.layer = logo.gameObject.layer;
-        flashObject.transform.SetParent(logo.parent, false);
+        flashObject.transform.SetParent(logo.GetComponentInParent<Canvas>().transform, false);
         flashObject.transform.SetAsLastSibling();
 
         RectTransform rect = flashObject.GetComponent<RectTransform>();

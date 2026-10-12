@@ -27,6 +27,12 @@ public sealed class MurekaBackendBuildPostprocessor : IPostprocessBuildWithRepor
 
     public void OnPostprocessBuild(BuildReport report)
     {
+        if (report.summary.platform != BuildTarget.StandaloneWindows
+            && report.summary.platform != BuildTarget.StandaloneWindows64)
+        {
+            return;
+        }
+
         string projectRoot = Directory.GetParent(UnityEngine.Application.dataPath).FullName;
         string sourceRoot = Path.Combine(projectRoot, BackendFolderName);
         if (!Directory.Exists(sourceRoot))

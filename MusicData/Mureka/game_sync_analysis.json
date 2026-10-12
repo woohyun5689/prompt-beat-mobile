@@ -1,0 +1,582 @@
+{
+  "songs": [
+    {
+      "song": "검은 파도",
+      "chartKey": "mureka_006",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9961113333702087,
+      "inputEvents": 1309,
+      "candidateEvents": 1309,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 67,
+          "best_offset_ms": 0.0,
+          "score": 0.8151,
+          "zero_score": 0.8151
+        },
+        {
+          "stem": "drums",
+          "attacks": 487,
+          "best_offset_ms": -10.0,
+          "score": 0.7941,
+          "zero_score": 0.7307
+        },
+        {
+          "stem": "guitar",
+          "attacks": 391,
+          "best_offset_ms": 0.0,
+          "score": 0.5688,
+          "zero_score": 0.5688
+        },
+        {
+          "stem": "vocal",
+          "attacks": 248,
+          "best_offset_ms": -4.0,
+          "score": 0.7327,
+          "zero_score": 0.7263
+        }
+      ]
+    },
+    {
+      "song": "나쁜 예감",
+      "chartKey": "mureka_018",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9989765286445618,
+      "inputEvents": 2412,
+      "candidateEvents": 2412,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 186,
+          "best_offset_ms": 2.0,
+          "score": 0.9319,
+          "zero_score": 0.9219
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 46,
+          "best_offset_ms": 8.0,
+          "score": 1.2191,
+          "zero_score": 0.9634
+        },
+        {
+          "stem": "drums",
+          "attacks": 778,
+          "best_offset_ms": 68.0,
+          "score": 0.5783,
+          "zero_score": 0.3865
+        },
+        {
+          "stem": "guitar",
+          "attacks": 522,
+          "best_offset_ms": -16.0,
+          "score": 0.7083,
+          "zero_score": 0.4684
+        },
+        {
+          "stem": "synth",
+          "attacks": 34,
+          "best_offset_ms": 14.0,
+          "score": 1.0283,
+          "zero_score": 0.6117
+        },
+        {
+          "stem": "vocal",
+          "attacks": 331,
+          "best_offset_ms": 6.0,
+          "score": 0.5709,
+          "zero_score": 0.5361
+        }
+      ]
+    },
+    {
+      "song": "네온 심장",
+      "chartKey": "mureka_022",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9955851435661316,
+      "inputEvents": 2772,
+      "candidateEvents": 2772,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 226,
+          "best_offset_ms": 0.0,
+          "score": 0.9773,
+          "zero_score": 0.9773
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 92,
+          "best_offset_ms": 14.0,
+          "score": 0.6576,
+          "zero_score": 0.6387
+        },
+        {
+          "stem": "drums",
+          "attacks": 984,
+          "best_offset_ms": 82.0,
+          "score": 0.5182,
+          "zero_score": 0.387
+        },
+        {
+          "stem": "guitar",
+          "attacks": 160,
+          "best_offset_ms": -24.0,
+          "score": 0.5265,
+          "zero_score": 0.4278
+        },
+        {
+          "stem": "other",
+          "attacks": 2,
+          "best_offset_ms": 8.0,
+          "score": 0.958,
+          "zero_score": 0.7067
+        },
+        {
+          "stem": "synth",
+          "attacks": 258,
+          "best_offset_ms": 6.0,
+          "score": 0.5954,
+          "zero_score": 0.5818
+        },
+        {
+          "stem": "vocal",
+          "attacks": 484,
+          "best_offset_ms": -2.0,
+          "score": 0.6483,
+          "zero_score": 0.6479
+        }
+      ]
+    },
+    {
+      "song": "눈꽃 왈츠",
+      "chartKey": "mureka_023",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9995222091674805,
+      "inputEvents": 3038,
+      "candidateEvents": 3038,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 121,
+          "best_offset_ms": -4.0,
+          "score": 1.0306,
+          "zero_score": 0.9947
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 54,
+          "best_offset_ms": 2.0,
+          "score": 0.3629,
+          "zero_score": 0.361
+        },
+        {
+          "stem": "drums",
+          "attacks": 3,
+          "best_offset_ms": -6.0,
+          "score": 1.7534,
+          "zero_score": 1.633
+        },
+        {
+          "stem": "flutes",
+          "attacks": 272,
+          "best_offset_ms": 18.0,
+          "score": 0.607,
+          "zero_score": 0.5057
+        },
+        {
+          "stem": "guitar",
+          "attacks": 65,
+          "best_offset_ms": -22.0,
+          "score": 0.9406,
+          "zero_score": 0.7778
+        },
+        {
+          "stem": "other",
+          "attacks": 57,
+          "best_offset_ms": -2.0,
+          "score": 0.7237,
+          "zero_score": 0.7171
+        },
+        {
+          "stem": "piano",
+          "attacks": 349,
+          "best_offset_ms": 0.0,
+          "score": 1.0952,
+          "zero_score": 1.0952
+        },
+        {
+          "stem": "strings",
+          "attacks": 552,
+          "best_offset_ms": 30.0,
+          "score": 0.7227,
+          "zero_score": 0.5034
+        },
+        {
+          "stem": "synth",
+          "attacks": 10,
+          "best_offset_ms": 16.0,
+          "score": 0.9556,
+          "zero_score": 0.7403
+        }
+      ]
+    },
+    {
+      "song": "다도 명상",
+      "chartKey": "mureka_025",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9994776844978333,
+      "inputEvents": 623,
+      "candidateEvents": 623,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 155,
+          "best_offset_ms": -2.0,
+          "score": 1.4306,
+          "zero_score": 1.4279
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 9,
+          "best_offset_ms": 12.0,
+          "score": 0.7662,
+          "zero_score": 0.5565
+        },
+        {
+          "stem": "drums",
+          "attacks": 116,
+          "best_offset_ms": -6.0,
+          "score": 1.5161,
+          "zero_score": 1.3366
+        },
+        {
+          "stem": "flutes",
+          "attacks": 116,
+          "best_offset_ms": 6.0,
+          "score": 0.7181,
+          "zero_score": 0.711
+        },
+        {
+          "stem": "guitar",
+          "attacks": 10,
+          "best_offset_ms": -2.0,
+          "score": 1.0149,
+          "zero_score": 0.9664
+        },
+        {
+          "stem": "other",
+          "attacks": 59,
+          "best_offset_ms": 2.0,
+          "score": 1.377,
+          "zero_score": 1.3382
+        },
+        {
+          "stem": "vocal",
+          "attacks": 142,
+          "best_offset_ms": 2.0,
+          "score": 0.7446,
+          "zero_score": 0.7444
+        }
+      ]
+    },
+    {
+      "song": "달빛 탱고",
+      "chartKey": "mureka_026",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9969406723976135,
+      "inputEvents": 3280,
+      "candidateEvents": 3280,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 178,
+          "best_offset_ms": -18.0,
+          "score": 1.2582,
+          "zero_score": 1.0146
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 354,
+          "best_offset_ms": 8.0,
+          "score": 0.8291,
+          "zero_score": 0.773
+        },
+        {
+          "stem": "drums",
+          "attacks": 488,
+          "best_offset_ms": -2.0,
+          "score": 1.4306,
+          "zero_score": 1.4125
+        },
+        {
+          "stem": "guitar",
+          "attacks": 390,
+          "best_offset_ms": -52.0,
+          "score": 0.6114,
+          "zero_score": 0.4072
+        },
+        {
+          "stem": "piano",
+          "attacks": 165,
+          "best_offset_ms": 0.0,
+          "score": 0.8687,
+          "zero_score": 0.8687
+        },
+        {
+          "stem": "strings",
+          "attacks": 14,
+          "best_offset_ms": -34.0,
+          "score": 0.7036,
+          "zero_score": 0.4537
+        },
+        {
+          "stem": "synth",
+          "attacks": 129,
+          "best_offset_ms": 24.0,
+          "score": 0.5894,
+          "zero_score": 0.3048
+        },
+        {
+          "stem": "vocal",
+          "attacks": 191,
+          "best_offset_ms": 8.0,
+          "score": 0.6486,
+          "zero_score": 0.6078
+        }
+      ]
+    },
+    {
+      "song": "달의 정원",
+      "chartKey": "mureka_027",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9992729425430298,
+      "inputEvents": 2794,
+      "candidateEvents": 2794,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 259,
+          "best_offset_ms": -2.0,
+          "score": 0.8868,
+          "zero_score": 0.8844
+        },
+        {
+          "stem": "drums",
+          "attacks": 761,
+          "best_offset_ms": 0.0,
+          "score": 1.3236,
+          "zero_score": 1.3236
+        },
+        {
+          "stem": "guitar",
+          "attacks": 651,
+          "best_offset_ms": -100.0,
+          "score": 0.5734,
+          "zero_score": 0.3647
+        },
+        {
+          "stem": "synth",
+          "attacks": 210,
+          "best_offset_ms": 8.0,
+          "score": 1.0054,
+          "zero_score": 0.825
+        }
+      ]
+    },
+    {
+      "song": "불협화음",
+      "chartKey": "mureka_042",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.996827244758606,
+      "inputEvents": 1624,
+      "candidateEvents": 1624,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 192,
+          "best_offset_ms": 10.0,
+          "score": 0.8682,
+          "zero_score": 0.7423
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 23,
+          "best_offset_ms": 8.0,
+          "score": 0.8984,
+          "zero_score": 0.8209
+        },
+        {
+          "stem": "drums",
+          "attacks": 465,
+          "best_offset_ms": -2.0,
+          "score": 1.4285,
+          "zero_score": 1.4038
+        },
+        {
+          "stem": "guitar",
+          "attacks": 328,
+          "best_offset_ms": -8.0,
+          "score": 0.6445,
+          "zero_score": 0.6081
+        },
+        {
+          "stem": "other",
+          "attacks": 16,
+          "best_offset_ms": 10.0,
+          "score": 0.9262,
+          "zero_score": 0.6482
+        },
+        {
+          "stem": "synth",
+          "attacks": 23,
+          "best_offset_ms": -24.0,
+          "score": 0.6621,
+          "zero_score": 0.5692
+        },
+        {
+          "stem": "vocal",
+          "attacks": 259,
+          "best_offset_ms": 4.0,
+          "score": 0.7209,
+          "zero_score": 0.695
+        }
+      ]
+    },
+    {
+      "song": "안테나",
+      "chartKey": "mureka_060",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9975561499595642,
+      "inputEvents": 3753,
+      "candidateEvents": 3753,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 257,
+          "best_offset_ms": 8.0,
+          "score": 0.7441,
+          "zero_score": 0.6778
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 6,
+          "best_offset_ms": 2.0,
+          "score": 0.8036,
+          "zero_score": 0.7753
+        },
+        {
+          "stem": "drums",
+          "attacks": 1094,
+          "best_offset_ms": -6.0,
+          "score": 0.7327,
+          "zero_score": 0.6711
+        },
+        {
+          "stem": "guitar",
+          "attacks": 953,
+          "best_offset_ms": 6.0,
+          "score": 0.5014,
+          "zero_score": 0.4872
+        },
+        {
+          "stem": "synth",
+          "attacks": 171,
+          "best_offset_ms": 6.0,
+          "score": 0.5924,
+          "zero_score": 0.5562
+        },
+        {
+          "stem": "vocal",
+          "attacks": 138,
+          "best_offset_ms": 14.0,
+          "score": 0.6215,
+          "zero_score": 0.5331
+        }
+      ]
+    },
+    {
+      "song": "프롬프트 비트 메인곡",
+      "chartKey": "prompt_beat_main",
+      "pcmOffsetSamples": 2257,
+      "pcmOffsetMs": 51.1791,
+      "pcmCorrelationMin": 0.9964967966079712,
+      "inputEvents": 3311,
+      "candidateEvents": 3311,
+      "droppedOutsideAudioIds": [],
+      "timingPolicy": "Original variable-tempo MIDI seconds + measured PCM decoder offset; no per-note or per-stem snapping",
+      "stems": [
+        {
+          "stem": "bass",
+          "attacks": 355,
+          "best_offset_ms": 10.0,
+          "score": 0.8024,
+          "zero_score": 0.5897
+        },
+        {
+          "stem": "brass_and_winds",
+          "attacks": 37,
+          "best_offset_ms": 12.0,
+          "score": 0.937,
+          "zero_score": 0.9001
+        },
+        {
+          "stem": "drums",
+          "attacks": 950,
+          "best_offset_ms": 8.0,
+          "score": 0.7664,
+          "zero_score": 0.6891
+        },
+        {
+          "stem": "guitar",
+          "attacks": 110,
+          "best_offset_ms": -14.0,
+          "score": 0.6144,
+          "zero_score": 0.5614
+        },
+        {
+          "stem": "synth",
+          "attacks": 416,
+          "best_offset_ms": 18.0,
+          "score": 0.5862,
+          "zero_score": 0.438
+        },
+        {
+          "stem": "vocal",
+          "attacks": 414,
+          "best_offset_ms": 30.0,
+          "score": 0.5691,
+          "zero_score": 0.4602
+        }
+      ]
+    }
+  ]
+}

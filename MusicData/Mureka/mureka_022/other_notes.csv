@@ -1,0 +1,6 @@
+﻿id,stem,track_index,event_type,start_seconds,end_seconds,duration_seconds,midi_pitch,pitch_name,gm_drum_name,velocity,midi_program_zero_based,midi_is_drum,source_midi,audio_boundary_status
+1366,other,0,pitched_note,91.769667,92.157292,0.387625,73,C#5,,100,16,False,other.mid,within_audio
+1367,other,0,pitched_note,91.769667,92.157292,0.387625,78,F#5,,100,16,False,other.mid,within_audio
+1368,other,0,pitched_note,91.769667,92.157292,0.387625,82,A#5,,100,16,False,other.mid,within_audio
+2091,other,0,pitched_note,126.329792,126.972083,0.642292,83,B5,,100,16,False,other.mid,within_audio
+2092,other,0,pitched_note,126.329792,126.972083,0.642292,86,D6,,100,16,False,other.mid,within_audio

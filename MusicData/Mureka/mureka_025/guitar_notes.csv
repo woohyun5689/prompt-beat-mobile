@@ -1,0 +1,13 @@
+﻿id,stem,track_index,event_type,start_seconds,end_seconds,duration_seconds,midi_pitch,pitch_name,gm_drum_name,velocity,midi_program_zero_based,midi_is_drum,source_midi,audio_boundary_status
+175,guitar,0,pitched_note,66.85,67.377792,0.527792,46,A#2,,99,25,False,guitar.mid,within_audio
+176,guitar,0,pitched_note,66.852208,66.978083,0.125875,53,F3,,99,25,False,guitar.mid,within_audio
+263,guitar,0,pitched_note,95.034875,98.1485,3.113625,50,D3,,99,25,False,guitar.mid,within_audio
+275,guitar,0,pitched_note,98.156375,101.249375,3.093,46,A#2,,99,25,False,guitar.mid,within_audio
+276,guitar,0,pitched_note,98.163125,99.5685,1.405375,65,F4,,99,25,False,guitar.mid,within_audio
+328,guitar,0,pitched_note,111.985625,113.07825,1.092625,46,A#2,,99,25,False,guitar.mid,within_audio
+330,guitar,0,pitched_note,112.329875,114.078333,1.748458,53,F3,,99,25,False,guitar.mid,within_audio
+334,guitar,0,pitched_note,113.090625,114.098917,1.008292,48,C3,,98,25,False,guitar.mid,within_audio
+335,guitar,0,pitched_note,114.110125,115.908125,1.798,48,C3,,98,25,False,guitar.mid,within_audio
+336,guitar,0,pitched_note,115.14625,117.679125,2.532875,69,A4,,98,25,False,guitar.mid,within_audio
+341,guitar,0,pitched_note,117.042167,122.21975,5.177583,50,D3,,98,25,False,guitar.mid,within_audio
+342,guitar,0,pitched_note,117.044333,118.358917,1.314583,66,F#4,,99,25,False,guitar.mid,within_audio

@@ -11,8 +11,14 @@ using Spine;
 using Spine.Unity;
 
 [DefaultExecutionOrder(-100)]
-public sealed class RhythmGamePrototype : MonoBehaviour
+public sealed partial class RhythmGamePrototype : MonoBehaviour
 {
+    [Header("Gameplay Presentation")]
+    [Tooltip("Show the runner and its effects during gameplay.")]
+    [SerializeField] private bool showGameplayCharacter = true;
+    [Tooltip("Enable hit camera shake.")]
+    [SerializeField] private bool enableCameraShake = true;
+
     private enum JudgementKind
     {
         None,
@@ -54,6 +60,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         public readonly int SampleRate;
         public readonly NoteKind Kind;
         public readonly int LaneIndex;
+        public readonly int SourceEventId;
+        public readonly float SourceStrength;
 
         public NoteSpec(float time, NoteKind kind, int laneIndex)
         {
@@ -63,9 +71,14 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             SampleRate = 0;
             Kind = kind;
             LaneIndex = laneIndex;
+            SourceEventId = -1;
+            SourceStrength = -1f;
         }
 
         public NoteSpec(long hitSample, int sampleRate, NoteKind kind, int laneIndex)
+            : this(hitSample, sampleRate, kind, laneIndex, -1, -1f) { }
+
+        public NoteSpec(long hitSample, int sampleRate, NoteKind kind, int laneIndex, int sourceEventId, float sourceStrength)
         {
             HitSample = Math.Max(0L, hitSample);
             SampleRate = Math.Max(1, sampleRate);
@@ -73,6 +86,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             Time = (float)PreciseTime;
             Kind = kind;
             LaneIndex = laneIndex;
+            SourceEventId = sourceEventId;
+            SourceStrength = sourceStrength;
         }
     }
 
@@ -96,6 +111,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         public float EnvelopeRate;
         public float[] OnsetStrength;
         public float[] EnergyEnvelope;
+        public float[] BassEnvelope;
+        public float[] AttackEnvelope;
         public bool UsesTimingOverride;
         public readonly List<float> BeatTimes = new List<float>();
     }
@@ -121,70 +138,12 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         public string name;
         public float bpm;
         public float firstBeat;
-    }
-
-    [Serializable]
-    private sealed class JsonSongNoteChart
-    {
-        public int version;
-        public string songName;
-        public int sampleRate;
-        public long totalSamples;
-        public long audibleEndSample;
-        public long playableEndSample;
-        public float bpm;
-        public string beatGridMode;
-        public int beatGridSubdivision;
-        public string notePlacementMode;
-        public long firstBeatSample;
-        public long[] beatSamples;
-        public long[] gridSamples;
-        public JsonDifficultyNoteChart[] charts;
-    }
-
-    [Serializable]
-    private sealed class JsonDifficultyNoteChart
-    {
-        public string difficulty;
-        public JsonChartNote[] notes;
-    }
-
-    [Serializable]
-    private sealed class JsonChartNote
-    {
-        public long hitSample;
-        public string kind;
-        public int laneIndex;
+        public string chartKey;
     }
 
     private sealed class DifficultyPreset
     {
         public string Label;
-        public float AnalysisStrongBase;
-        public float AnalysisStrongOnset;
-        public float AnalysisStrongEnergy;
-        public float AnalysisWeakBase;
-        public float AnalysisWeakOnset;
-        public float AnalysisWeakEnergy;
-        public float AnalysisHighOnsetThreshold;
-        public float AnalysisHighOnsetMinChance;
-        public float AnalysisExtraNoteChance;
-        public float LongEnergyThreshold;
-        public float LongNoteChance;
-        public float FallbackStrongChance;
-        public float FallbackWeakChance;
-        public float FallbackLongChance;
-        public float FallbackExtraNoteChance;
-        public float TapGap;
-        public float LongGap;
-        public float LaneChangeChance;
-        public float WideLaneJumpChance;
-        public float ColorSwitchChance;
-        public float GoodNoteChance;
-        public float PeakSearchRadius;
-        public float PeakTimeInfluence;
-        public float PatternSlotsPerBar;
-        public bool PatternAllowsHalfBeats;
         public float PerfectWindow;
         public float GreatWindow;
         public float TapHitWindow;
@@ -240,9 +199,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private const float HitX = -3.75f;
     private const float SpawnX = 8.75f;
     private const float DespawnX = -8.5f;
-    private const float EasyNoteSpeed = 5.10f;
-    private const float NoteSpeed = 5.66f;
-    private const float HardNoteSpeed = 7.9375f;
+    // All difficulties share the former Hard scroll speed.
+    private const float NoteSpeed = 7.9375f;
     private const float HealthStart = 0.45f;
     private const float HealthMissDrain = 0.085f;
     private const float HealthPerfectGain = 0.022f;
@@ -250,12 +208,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private const float HealthGoodGain = 0.009f;
     private const float AutoFollowLookAhead = 1.85f;
     private const float AutoFollowSpeed = 12f;
-    private const float MinTapNoteGap = 0.38f;
-    private const float MinLongNoteGap = 0.95f;
-    // Minimum time from a tap to a following wheel note. Wheels only need
-    // LongGap of recovery AFTER them; requiring LongGap on both sides made
-    // charts whose patterns end bars near beat 4 reject every wheel.
-    private const float WheelLeadInGap = 0.34f;
     private const float MusicLeadIn = 2.1f;
     private const float MinimumLoadingScreenDuration = 2.5f;
     private const float GameplayCameraSize = 5f;
@@ -272,13 +224,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private const float CharacterAnimationMix = 0.045f;
     private const float BackgroundSourcePixelsPerUnit = 108f;
     private const float BackgroundSourceWidth = 3346f;
-    private const int BeatsPerBar = 4;
     private const float AnalysisTargetRate = 100f;
     private const float MinimumAnalyzedBpm = 80f;
     private const float MaximumAnalyzedBpm = 180f;
-    private const float SlowChartBps = 1.75f;
-    private const float ReferenceChartBps = 2.05f;
-    private const float FastChartBps = 2.18f;
     private const float SongPreviewVolume = 0.34f;
     private const float SongPreviewPeakSearchSeconds = 16f;
     private const int SourceUiSheetWidth = 3560;
@@ -290,8 +238,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private const float MurekaBackendStartupTimeout = 360f;
     private const string PromptControlName = "MurekaPromptField";
     private const string MusicResourcesPath = "Music";
+    // Temporary catalog limit while developing; set to 0 to show every song.
+    private const int DevelopmentSongLimit = 10;
     private const string SongTimingManifestResourcePath = "Music/bpm_manifest";
-    private const string JsonNoteChartResourcesPath = "NoteCharts";
     private const int MaxAlbumArtCacheEntries = 8;
     private const int MaxSongAnalysisCacheEntries = 8;
     private const double ResumeScheduleLeadSeconds = 0.08;
@@ -304,10 +253,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private static readonly bool EnableMurekaSongGeneration = false;
     private static readonly bool ShowMurekaControls = false;
-    private static readonly bool UseJsonNoteCharts = true;
-    private static readonly bool UseEqualizerDrivenChart = false;
-    private static readonly bool UseSingleLaneChart = true;
-    private static readonly bool UseBeatFeelChartTuning = true;
     private static readonly Color BadColor = new Color(1f, 0.12f, 0.12f, 1f);
     private static readonly Color BadDarkColor = new Color(0.55f, 0.02f, 0.04f, 1f);
     private static readonly Color GoodColor = new Color(0.08f, 0.42f, 1f, 1f);
@@ -318,31 +263,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private static readonly DifficultyPreset EasyDifficulty = new DifficultyPreset
     {
         Label = "EASY",
-        AnalysisStrongBase = 0.16f,
-        AnalysisStrongOnset = 0.50f,
-        AnalysisStrongEnergy = 0.08f,
-        AnalysisWeakBase = 0.02f,
-        AnalysisWeakOnset = 0.28f,
-        AnalysisWeakEnergy = 0.04f,
-        AnalysisHighOnsetThreshold = 0.86f,
-        AnalysisHighOnsetMinChance = 0.78f,
-        AnalysisExtraNoteChance = 0f,
-        LongEnergyThreshold = 0.30f,
-        LongNoteChance = 0.48f,
-        FallbackStrongChance = 0.78f,
-        FallbackWeakChance = 0.28f,
-        FallbackLongChance = 0.32f,
-        FallbackExtraNoteChance = 0.04f,
-        TapGap = 0.40f,
-        LongGap = 1.20f,
-        LaneChangeChance = 0.55f,
-        WideLaneJumpChance = 0.08f,
-        ColorSwitchChance = 0.30f,
-        GoodNoteChance = 0.58f,
-        PeakSearchRadius = 0.06f,
-        PeakTimeInfluence = 0.35f,
-        PatternSlotsPerBar = 2f,
-        PatternAllowsHalfBeats = false,
         PerfectWindow = 0.080f,
         GreatWindow = 0.160f,
         TapHitWindow = 0.250f,
@@ -354,31 +274,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private static readonly DifficultyPreset NormalDifficulty = new DifficultyPreset
     {
         Label = "NORMAL",
-        AnalysisStrongBase = 0.26f,
-        AnalysisStrongOnset = 0.62f,
-        AnalysisStrongEnergy = 0.12f,
-        AnalysisWeakBase = 0.08f,
-        AnalysisWeakOnset = 0.68f,
-        AnalysisWeakEnergy = 0.08f,
-        AnalysisHighOnsetThreshold = 0.78f,
-        AnalysisHighOnsetMinChance = 0.94f,
-        AnalysisExtraNoteChance = 0f,
-        LongEnergyThreshold = 0.22f,
-        LongNoteChance = 0.72f,
-        FallbackStrongChance = 0.95f,
-        FallbackWeakChance = 0.76f,
-        FallbackLongChance = 0.66f,
-        FallbackExtraNoteChance = 0.18f,
-        TapGap = 0.30f,
-        LongGap = MinLongNoteGap,
-        LaneChangeChance = 0.90f,
-        WideLaneJumpChance = 0.35f,
-        ColorSwitchChance = 0.50f,
-        GoodNoteChance = 0.55f,
-        PeakSearchRadius = 0.06f,
-        PeakTimeInfluence = 0.35f,
-        PatternSlotsPerBar = 3.2f,
-        PatternAllowsHalfBeats = false,
         PerfectWindow = 0.070f,
         GreatWindow = 0.130f,
         TapHitWindow = 0.200f,
@@ -390,31 +285,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private static readonly DifficultyPreset HardDifficulty = new DifficultyPreset
     {
         Label = "HARD",
-        AnalysisStrongBase = 0.44f,
-        AnalysisStrongOnset = 0.78f,
-        AnalysisStrongEnergy = 0.16f,
-        AnalysisWeakBase = 0.24f,
-        AnalysisWeakOnset = 0.86f,
-        AnalysisWeakEnergy = 0.12f,
-        AnalysisHighOnsetThreshold = 0.66f,
-        AnalysisHighOnsetMinChance = 0.98f,
-        AnalysisExtraNoteChance = 0.52f,
-        LongEnergyThreshold = 0.28f,
-        LongNoteChance = 0.55f,
-        FallbackStrongChance = 0.98f,
-        FallbackWeakChance = 0.96f,
-        FallbackLongChance = 0.40f,
-        FallbackExtraNoteChance = 0.58f,
-        TapGap = 0.24f,
-        LongGap = 0.78f,
-        LaneChangeChance = 1f,
-        WideLaneJumpChance = 0.70f,
-        ColorSwitchChance = 0.82f,
-        GoodNoteChance = 0.52f,
-        PeakSearchRadius = 0.055f,
-        PeakTimeInfluence = 0.35f,
-        PatternSlotsPerBar = 5f,
-        PatternAllowsHalfBeats = true,
         PerfectWindow = 0.055f,
         GreatWindow = 0.100f,
         TapHitWindow = 0.150f,
@@ -422,37 +292,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         TapMissInputWindow = 0.230f,
         WheelMissInputWindow = 0.280f,
         AutoMissWindow = 0.250f
-    };
-
-    private static readonly int[][] RhythmPatterns2 =
-    {
-        new int[] { 0, 4 },
-        new int[] { 0, 2 },
-        new int[] { 0, 6 }
-    };
-    private static readonly int[][] RhythmPatterns3 =
-    {
-        new int[] { 0, 2, 4 },
-        new int[] { 0, 4, 6 },
-        new int[] { 0, 2, 6 },
-        new int[] { 0, 3, 6 },
-        new int[] { 0, 4, 7 }
-    };
-    private static readonly int[][] RhythmPatterns4 =
-    {
-        new int[] { 0, 2, 4, 6 },
-        new int[] { 0, 2, 4, 7 },
-        new int[] { 0, 3, 4, 6 },
-        new int[] { 0, 2, 5, 6 },
-        new int[] { 0, 1, 4, 6 }
-    };
-    private static readonly int[][] RhythmPatterns5 =
-    {
-        new int[] { 0, 2, 4, 6, 7 },
-        new int[] { 0, 1, 2, 4, 6 },
-        new int[] { 0, 2, 3, 4, 6 },
-        new int[] { 0, 2, 4, 5, 6 },
-        new int[] { 0, 1, 4, 5, 6 }
     };
 
     private static Sprite badTapSprite;
@@ -505,7 +344,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private readonly Dictionary<string, SongAnalysis> songAnalysisCache = new Dictionary<string, SongAnalysis>();
     private readonly LinkedList<string> songAnalysisLru = new LinkedList<string>();
     private readonly Dictionary<string, SongTimingOverride> songTimingOverrides = new Dictionary<string, SongTimingOverride>();
-    private readonly Dictionary<string, JsonSongNoteChart> jsonNoteCharts = new Dictionary<string, JsonSongNoteChart>();
     private readonly HashSet<NoteKind> tutorialKindsShown = new HashSet<NoteKind>();
     private Coroutine previewSongAnalysisRoutine;
     private AudioClip previewSongAnalysisClip;
@@ -556,10 +394,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private const double AudioVisualLatency = 0d;
     private float chartDuration;
     private float generatedBpm = 128f;
-    private float generatedChartBeatDuration = 60f / 128f;
     private float generatedSongLength = 14f;
     private int generatedSongSeed;
-    private bool currentChartUsesJson;
     private string generatedSongLabel = "MUREKA SONG";
     private string generatedSongProvider = "MUREKA";
     private string generatedSongWarning = "";
@@ -686,18 +522,20 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void Awake()
     {
+        ConfigureMobileRuntime();
         EnsureSharedAssets();
         LoadUiSheetAssets();
         LoadJudgementTextures();
         LoadResultScoreTextures();
         SetupCamera();
+        UpdateMobileLayout();
         SetupStage();
         SetupCharacter();
         LoadHitFxAssets();
         SetupAudio();
         SetupTimedInputActions();
+        SetupMobileInputActions();
         LoadSongTimingManifest();
-        LoadJsonNoteCharts();
         LoadLocalSongs();
     }
 
@@ -711,6 +549,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void Update()
     {
+        UpdateMobileLayout();
         CompleteScheduledResumeIfReady();
         ReadInput();
         UpdateSongSelectWorldVisibility();
@@ -773,8 +612,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private void AdjustLatencyOffset(float deltaMs)
     {
         manualLatencyOffsetMs = Mathf.Clamp(manualLatencyOffsetMs + deltaMs, -250f, 250f);
-        PlayerPrefs.SetFloat("ManualLatencyOffsetMs", manualLatencyOffsetMs);
-        PlayerPrefs.Save();
+        RhythmGameSettings.LatencyMs = manualLatencyOffsetMs;
+        RhythmGameSettings.Save();
         murekaStatus = "Latency offset: " + manualLatencyOffsetMs.ToString("0") +
             " ms (F10 earlier / F11 later). Sound feels late? Press F11.";
     }
@@ -844,8 +683,10 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void OnDestroy()
     {
+        RhythmGameSettings.Save();
         StopSongPreview();
         DisposeTimedInputActions();
+        DisposeMobileInputActions();
         ReleaseResultCharacter();
 
         AudioClip previousSongClip = currentSongClip;
@@ -887,21 +728,27 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         ClearSongAlbumArtCache();
     }
 
-    private void OnGUI()
+    private void DrawGameGui()
     {
         EnsureGuiStyles();
 
-        float scale = Mathf.Clamp(Screen.height / 720f, 0.72f, 1.35f);
+        float scale = GuiScale;
         if (isLoadingScreenVisible)
         {
+            if (syncPracticeActive) DrawSyncPracticeControls();
             // The loading composition (character, crescent, "생각 중..." text) is part
-            // of the Spine Loading animation, so no IMGUI is drawn here.
+            // of the Spine Loading animation. Practice keeps its return control available.
             return;
         }
 
         if (songSelectionVisible)
         {
+            bool previousEnabled = GUI.enabled;
+            GUI.enabled = previousEnabled && !settingsVisible && !syncPracticeActive;
             DrawSongSelectScene(scale);
+            GUI.enabled = previousEnabled;
+            DrawSettingsEntry();
+            if (settingsVisible) DrawSettingsWindow();
             return;
         }
 
@@ -914,9 +761,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         float gameplayIntroTime = Mathf.Max(0f, Time.unscaledTime - gameplayIntroStartTime);
         float comboIntro = IntroProgress(gameplayIntroTime, 0f, 0.48f);
         float comboEase = EaseOutBackStrong(comboIntro);
-        Rect comboNumberRect = new Rect((Screen.width - 300f * scale) * 0.5f, 30f * scale, 300f * scale, 76f * scale);
+        Rect comboNumberRect = new Rect((GuiWidth - 300f * scale) * 0.5f, 30f * scale, 300f * scale, 76f * scale);
         Rect comboLabelRect = new Rect(comboNumberRect.x, 88f * scale, comboNumberRect.width, 32f * scale);
-        Vector2 comboPivot = new Vector2(Screen.width * 0.5f, 76f * scale);
+        Vector2 comboPivot = new Vector2(GuiWidth * 0.5f, 76f * scale);
         Matrix4x4 comboMatrix = GUI.matrix;
         Color comboColor = GUI.color;
         GUI.matrix = Matrix4x4.Translate(new Vector3(0f, (1f - EaseOutCubic(comboIntro)) * -150f * scale, 0f)) * GUI.matrix;
@@ -946,7 +793,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         DrawGameplayHud(scale, gameplayIntroTime);
         DrawAutoPlayIndicator(scale);
-        if (!isGamePaused)
+        if (syncPracticeActive)
+        {
+            DrawSyncPracticeControls();
+        }
+        else if (!isGamePaused)
         {
             DrawPauseButton(scale, IntroProgress(gameplayIntroTime, 0.38f, 0.42f));
         }
@@ -977,6 +828,19 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         uiSongExpPanel = Resources.Load<Texture2D>("UI/song_exp");
     }
 
+    private static float GetSongSelectFit(float width, float height, bool mobile)
+    {
+        float margin = mobile ? 16f : 0f;
+        return Mathf.Min(width / (1672f + margin * 2f), height / (941f + margin * 2f));
+    }
+
+    private static Rect FitSongSelectRect(Rect design, float fit, float horizontalScale, float offsetX, float offsetY)
+    {
+        float centerX = offsetX + design.center.x * horizontalScale;
+        return new Rect(centerX - design.width * fit * 0.5f,
+            offsetY + design.y * fit, design.width * fit, design.height * fit);
+    }
+
     private void DrawSongSelectScene(float scale)
     {
         EnsureSongSelectUiTextures();
@@ -990,17 +854,22 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         float referenceWidth = 1672f;
         float referenceHeight = 941f;
-        float fit = Mathf.Min(Screen.width / referenceWidth, Screen.height / referenceHeight);
-        // Horizontal positions stretch to the real screen width so the layout
-        // reaches the edges on wide views instead of leaving pillarbox margins.
-        float stretchX = Screen.width / referenceWidth;
-        float offsetY = (Screen.height - referenceHeight * fit) * 0.5f;
-        float uiScale = Mathf.Clamp(fit, 0.62f, 1.28f);
+        // Keep each artwork's proportions while distributing controls across wide phones.
+        float fit = GetSongSelectFit(GuiWidth, GuiHeight, UseMobileLayout);
+        float horizontalScale = UseMobileLayout ? GuiWidth / referenceWidth : fit;
+        float offsetX = UseMobileLayout ? 0f : (GuiWidth - referenceWidth * fit) * 0.5f;
+        float offsetY = (GuiHeight - referenceHeight * fit) * 0.5f;
+        float uiScale = UseMobileLayout ? fit : Mathf.Clamp(fit, 0.62f, 1.28f);
 
         Rect R(float x, float y, float width, float height)
         {
-            float centerX = (x + width * 0.5f) * stretchX;
-            return new Rect(centerX - width * fit * 0.5f, offsetY + y * fit, width * fit, height * fit);
+            return FitSongSelectRect(new Rect(x, y, width, height), fit, horizontalScale, offsetX, offsetY);
+        }
+
+        Rect DifficultyR(float x, float y, float width, float height)
+        {
+            float groupOffset = (GuiWidth - referenceWidth * fit) * 0.5f;
+            return FitSongSelectRect(new Rect(x, y, width, height), fit, fit, groupOffset, offsetY);
         }
 
         // Staggered entrance: each section eases in on its own delay after the
@@ -1024,50 +893,56 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             return rect;
         }
 
-        DrawSongSelectBackdrop(new Rect(0f, 0f, Screen.width, Screen.height));
+        if (!UseMobileLayout)
+        {
+            DrawSongSelectBackdrop(new Rect(0f, 0f, GuiWidth, GuiHeight));
+        }
 
         GUIStyle titleTextStyle = CreateSongSelectStyle(52f, uiScale, TextAnchor.MiddleLeft, FontStyle.Bold, new Color(1f, 0.93f, 0.16f, 1f));
         GUIStyle infoTitleStyle = CreateSongSelectStyle(32f, uiScale, TextAnchor.MiddleLeft, FontStyle.Bold, WhiteColor);
         GUIStyle promptTextStyle = CreateSongSelectStyle(17f, uiScale, TextAnchor.UpperLeft, FontStyle.Bold, new Color(0.88f, 0.95f, 1f, 0.94f));
         promptTextStyle.wordWrap = true;
 
-        Matrix4x4 introTitleMatrix = GUI.matrix;
-        float titleIntro = IntroP(0f);
-        float titleEase = EaseOutBackStrong(titleIntro);
-        GUI.matrix = Matrix4x4.Translate(new Vector3(0f, (1f - EaseOutCubic(titleIntro)) * -300f * fit, 0f)) * GUI.matrix;
-        GUIUtility.ScaleAroundPivot(Vector2.one * Mathf.LerpUnclamped(0.60f, 1f, titleEase), R(536f, 0f, 600f, 84f).center);
-        if (uiSelectMusicTitle != null)
+        if (!UseMobileLayout)
         {
-            GUI.DrawTexture(R(536f, 0f, 600f, 84f), uiSelectMusicTitle, ScaleMode.StretchToFill);
-        }
-        else
-        {
-            Rect titleRect = R(14f, 18f, 555f, 100f);
-            DrawNeonPanel(titleRect, new Color(0.02f, 0.07f, 0.34f, 0.96f), new Color(0.12f, 0.92f, 1f, 0.82f), fit);
-            DrawOutlinedLabel(new Rect(titleRect.x + 34f * fit, titleRect.y + 5f * fit, titleRect.width - 70f * fit, titleRect.height - 10f * fit), "SONG SELECT", titleTextStyle, new Color(0.04f, 0.1f, 0.5f, 1f), 3f * uiScale);
-            DrawFloatingNote(R(468f, 45f, 25f, 46f), new Color(1f, 0.27f, 0.88f, 1f));
-            DrawFloatingNote(R(520f, 14f, 26f, 48f), new Color(0.98f, 0.34f, 1f, 1f));
-        }
+            Matrix4x4 introTitleMatrix = GUI.matrix;
+            float titleIntro = IntroP(0f);
+            float titleEase = EaseOutBackStrong(titleIntro);
+            GUI.matrix = Matrix4x4.Translate(new Vector3(0f, (1f - EaseOutCubic(titleIntro)) * -300f * fit, 0f)) * GUI.matrix;
+            GUIUtility.ScaleAroundPivot(Vector2.one * Mathf.LerpUnclamped(0.60f, 1f, titleEase), R(536f, 0f, 600f, 84f).center);
+            if (uiSelectMusicTitle != null)
+            {
+                GUI.DrawTexture(R(536f, 0f, 600f, 84f), uiSelectMusicTitle, ScaleMode.StretchToFill);
+            }
+            else
+            {
+                Rect titleRect = R(14f, 18f, 555f, 100f);
+                DrawNeonPanel(titleRect, new Color(0.02f, 0.07f, 0.34f, 0.96f), new Color(0.12f, 0.92f, 1f, 0.82f), fit);
+                DrawOutlinedLabel(new Rect(titleRect.x + 34f * fit, titleRect.y + 5f * fit, titleRect.width - 70f * fit, titleRect.height - 10f * fit), "SONG SELECT", titleTextStyle, new Color(0.04f, 0.1f, 0.5f, 1f), 3f * uiScale);
+                DrawFloatingNote(R(468f, 45f, 25f, 46f), new Color(1f, 0.27f, 0.88f, 1f));
+                DrawFloatingNote(R(520f, 14f, 26f, 48f), new Color(0.98f, 0.34f, 1f, 1f));
+            }
 
-        GUI.matrix = introTitleMatrix;
+            GUI.matrix = introTitleMatrix;
+        }
 
         bool hasSongs = localSongs.Count > 0;
         string selectedSongRawName = GetLocalSongName(selectedLocalSongIndex);
         string selectedSongName = GetDisplaySongTitle(selectedSongRawName);
 
-        DrawSongCarousel(stretchX, offsetY, fit, hasSongs, uiScale, IntroP(0.08f), IntroP(0.16f));
+        DrawSongCarousel(offsetX, offsetY, fit, horizontalScale, hasSongs, uiScale, IntroP(0.08f), IntroP(0.16f));
 
         bool previousEnabled = GUI.enabled;
         GUI.enabled = previousEnabled && !isMurekaPromptWindowVisible && hasSongs && localSongs.Count > 1 && !isLoadingLocalSong;
         Color introArrowColor = GUI.color;
         GUI.color = new Color(1f, 1f, 1f, introArrowColor.a * Mathf.Clamp01(IntroP(0.16f) * 2f));
-        if (DrawCircleButton(R(54f, 394f, 102f, 102f), "<", uiScale, true))
+        if (DrawCircleButton(GetSongSelectArrowRect(-1, fit, horizontalScale, offsetX, offsetY, UseMobileLayout), "<", uiScale, true))
         {
             PlayUiClickSound();
             SelectSongOffset(-1);
         }
 
-        if (DrawCircleButton(R(1516f, 394f, 102f, 102f), ">", uiScale, false))
+        if (DrawCircleButton(GetSongSelectArrowRect(1, fit, horizontalScale, offsetX, offsetY, UseMobileLayout), ">", uiScale, false))
         {
             PlayUiClickSound();
             SelectSongOffset(1);
@@ -1080,16 +955,23 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         Matrix4x4 introInfoMatrix = GUI.matrix;
         Color introInfoColor = GUI.color;
         Rect infoRect = R(352f, 598f, 982f, 206f);
+        // Keep the album, copy and visualizer inside their parent panel. These
+        // are panel-local design coordinates, never screen-width positions.
+        Rect InfoR(float x, float y, float width, float height)
+        {
+            return new Rect(infoRect.x + x * fit, infoRect.y + y * fit, width * fit, height * fit);
+        }
+        Rect infoAlbumRect = InfoR(34f, 36f, 132f, 132f);
+        Rect infoTitleRect = InfoR(196f, 22f, 500f, 48f);
+        Rect infoDescriptionRect = InfoR(200f, 82f, 510f, 96f);
+        Rect infoEqualizerRect = InfoR(734f, 28f, 200f, 58f);
         GUI.matrix = Matrix4x4.Translate(new Vector3(0f, (1f - EaseOutCubic(introInfoP)) * 300f * fit, 0f)) * GUI.matrix;
         GUIUtility.ScaleAroundPivot(Vector2.one * Mathf.LerpUnclamped(0.74f, 1f, EaseOutBackStrong(introInfoP)), infoRect.center);
         GUI.color = new Color(1f, 1f, 1f, introInfoColor.a * Mathf.Clamp01(introInfoP * 2.2f));
 
         SongAnalysis previewAnalysis = GetSelectedSongPreviewAnalysis();
-        JsonSongNoteChart previewJsonChart = GetJsonNoteChart(selectedSongRawName);
         SongTimingOverride previewTiming = GetSongTimingOverride(selectedSongRawName);
-        string previewBpmText = previewJsonChart != null && previewJsonChart.bpm > 0f
-            ? FormatBpm(previewJsonChart.bpm)
-            : IsTimingOverrideUsable(previewTiming)
+        string previewBpmText = IsTimingOverrideUsable(previewTiming)
             ? FormatBpm(previewTiming.bpm)
             : IsAnalysisUsable(previewAnalysis)
             ? previewAnalysis.Bpm.ToString("0") + " BPM"
@@ -1103,12 +985,12 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             GUI.DrawTexture(infoRect, uiSongExpPanel, ScaleMode.StretchToFill);
             if (uiSongboxFrame != null)
             {
-                DrawAlbumArtFrame(R(386f, 634f, 132f, 132f), selectedAlbumArt, 1f, 1f);
+                DrawAlbumArtFrame(infoAlbumRect, selectedAlbumArt, 1f, 1f);
             }
 
-            DrawFittedLabel(R(548f, 620f, 500f, 48f), hasSongs ? selectedSongName : "노래 없음", infoTitleStyle);
-            GUI.Label(R(552f, 680f, 510f, 88f), infoDescription, promptTextStyle);
-            DrawEqualizer(R(986f, 620f, 288f, 58f), fit, previewAnalysis, GetPreviewWaveformCenterTime(previewAnalysis));
+            DrawFittedLabel(infoTitleRect, hasSongs ? selectedSongName : "노래 없음", infoTitleStyle);
+            GUI.Label(infoDescriptionRect, infoDescription, promptTextStyle);
+            DrawEqualizer(infoEqualizerRect, fit, previewAnalysis, GetPreviewWaveformCenterTime(previewAnalysis));
             // The dark pill baked into the panel art hosts the BPM readout;
             // anchoring to the panel rect keeps the label on the pill (which
             // sits at 86%, 71% of the art) at any aspect ratio.
@@ -1122,11 +1004,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         else
         {
             DrawNeonPanel(infoRect, new Color(0.015f, 0.035f, 0.14f, 0.96f), new Color(0.72f, 0.9f, 1f, 0.9f), fit);
-            DrawCircleIcon(R(398f, 642f, 112f, 112f), new Color(0.68f, 0.45f, 1f, 1f), fit);
-            DrawFittedLabel(R(538f, 618f, 380f, 48f), hasSongs ? selectedSongName : "노래 없음", infoTitleStyle);
-            DrawRect(R(538f, 680f, 730f, 3f), new Color(0.48f, 0.24f, 1f, 0.56f));
-            GUI.Label(R(540f, 692f, 535f, 82f), infoDescription, promptTextStyle);
-            DrawEqualizer(R(992f, 636f, 270f, 42f), fit, previewAnalysis, GetPreviewWaveformCenterTime(previewAnalysis));
+            DrawCircleIcon(infoAlbumRect, new Color(0.68f, 0.45f, 1f, 1f), fit);
+            DrawFittedLabel(infoTitleRect, hasSongs ? selectedSongName : "노래 없음", infoTitleStyle);
+            DrawRect(InfoR(196f, 76f, 514f, 3f), new Color(0.48f, 0.24f, 1f, 0.56f));
+            GUI.Label(infoDescriptionRect, infoDescription, promptTextStyle);
+            DrawEqualizer(infoEqualizerRect, fit, previewAnalysis, GetPreviewWaveformCenterTime(previewAnalysis));
             Rect bpmRect = new Rect(
                 infoRect.x + infoRect.width * 0.760f,
                 infoRect.y + infoRect.height * 0.568f,
@@ -1141,9 +1023,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         // Bottom row: difficulty centered and PLAY on the right; generation is
         // drawn only for internal builds that explicitly enable it.
-        DrawSongSelectDifficultyButton(IntroRise(R(504f, 812f, 212f, 112f), 0.36f), RhythmDifficulty.Easy, new Color(0.02f, 0.42f, 1f, 1f), uiScale);
-        DrawSongSelectDifficultyButton(IntroRise(R(730f, 812f, 212f, 112f), 0.40f), RhythmDifficulty.Normal, new Color(0.08f, 0.74f, 0.25f, 1f), uiScale);
-        DrawSongSelectDifficultyButton(IntroRise(R(956f, 812f, 212f, 112f), 0.44f), RhythmDifficulty.Hard, new Color(1f, 0.12f, 0.35f, 1f), uiScale);
+        DrawSongSelectDifficultyButton(IntroRise(DifficultyR(504f, 812f, 212f, 112f), 0.36f), RhythmDifficulty.Easy, new Color(0.02f, 0.42f, 1f, 1f), uiScale);
+        DrawSongSelectDifficultyButton(IntroRise(DifficultyR(730f, 812f, 212f, 112f), 0.40f), RhythmDifficulty.Normal, new Color(0.08f, 0.74f, 0.25f, 1f), uiScale);
+        DrawSongSelectDifficultyButton(IntroRise(DifficultyR(956f, 812f, 212f, 112f), 0.44f), RhythmDifficulty.Hard, new Color(1f, 0.12f, 0.35f, 1f), uiScale);
 
         if (EnableMurekaSongGeneration)
         {
@@ -1176,9 +1058,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     {
         GUIStyle style = new GUIStyle(GUI.skin.label)
         {
-            fontSize = Mathf.RoundToInt(size * scale),
-            fontStyle = fontStyle,
+            fontSize = Mathf.Max(1, Mathf.RoundToInt(size * scale)),
+            // The bundled face is already bold; synthetic bold closes small Korean counters.
+            fontStyle = fontStyle == FontStyle.Bold ? FontStyle.Normal : fontStyle,
             alignment = anchor,
+            wordWrap = false,
             clipping = TextClipping.Clip
         };
         style.normal.textColor = color;
@@ -1204,6 +1088,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private static void PlayUiClickSound()
     {
+        if (!Application.isPlaying) return;
         if (uiClickSoundClip == null)
         {
             uiClickSoundClip = Resources.Load<AudioClip>(UiClickSoundResourcePath);
@@ -1218,20 +1103,20 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         AudioSource audioSource = soundObject.AddComponent<AudioSource>();
         audioSource.playOnAwake = false;
         audioSource.spatialBlend = 0f;
-        audioSource.volume = 1f;
+        audioSource.volume = RhythmGameSettings.EffectsVolume;
         audioSource.PlayOneShot(uiClickSoundClip);
         Destroy(soundObject, uiClickSoundClip.length + 0.25f);
     }
 
     private void DrawMurekaPromptWindow(float scale)
     {
-        DrawRect(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0f, 0f, 0f, 0.58f));
+        DrawRect(new Rect(0f, 0f, GuiWidth, GuiHeight), new Color(0f, 0f, 0f, 0.58f));
 
-        float panelWidth = Mathf.Min(680f * scale, Screen.width - 56f * scale);
+        float panelWidth = Mathf.Min(680f * scale, GuiWidth - 56f * scale);
         float panelHeight = 360f * scale;
         Rect panelRect = new Rect(
-            (Screen.width - panelWidth) * 0.5f,
-            (Screen.height - panelHeight) * 0.5f,
+            (GuiWidth - panelWidth) * 0.5f,
+            (GuiHeight - panelHeight) * 0.5f,
             panelWidth,
             panelHeight);
         DrawRoundedNeonPanel(panelRect, new Color(0.025f, 0.025f, 0.18f, 0.98f), new Color(0.90f, 0.18f, 1f, 0.94f), scale);
@@ -1246,13 +1131,13 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         if (uiPauseReturn != null)
         {
             GUI.DrawTexture(closeRect, uiPauseReturn, ScaleMode.StretchToFill);
-            if (GUI.Button(closeRect, GUIContent.none, GUIStyle.none))
+            if (GameGuiButton(closeRect, GUIContent.none, GUIStyle.none))
             {
                 CloseMurekaPromptWindow();
                 return;
             }
         }
-        else if (GUI.Button(new Rect(panelRect.xMax - 58f * scale, panelRect.y + 22f * scale, 32f * scale, 32f * scale), "X"))
+        else if (GameGuiButton(new Rect(panelRect.xMax - 58f * scale, panelRect.y + 22f * scale, 32f * scale, 32f * scale), "X"))
         {
             CloseMurekaPromptWindow();
             return;
@@ -1424,6 +1309,14 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private static readonly float[] CarouselAnchorW = { 180f, 260f, 532f, 260f, 180f };
     private static readonly float[] CarouselAnchorH = { 152f, 224f, 468f, 224f, 152f };
 
+    // Seven visible mobile cards: three previews on each side of the selected song.
+    private static readonly float[] MobileCarouselAnchorX = { -14f, 106f, 266f, 570f, 1216f, 1418f, 1578f };
+    private static readonly float[] MobileCarouselAnchorY = { 354f, 334f, 310f, 116f, 310f, 334f, 354f };
+    private static readonly float[] MobileCarouselAnchorW = { 108f, 148f, 190f, 532f, 190f, 148f, 108f };
+    private static readonly float[] MobileCarouselAnchorH = { 94f, 128f, 164f, 468f, 164f, 128f, 94f };
+    private static readonly int[] CarouselSlots = { -2, -1, 0, 1, 2 };
+    private static readonly int[] MobileCarouselSlots = { -4, -3, -2, -1, 0, 1, 2, 3, 4 };
+
     private static readonly Color[] SongCardAccents =
     {
         new Color(0.46f, 0.12f, 0.96f, 1f),
@@ -1438,6 +1331,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         // Menu/result screens keep only the parallax backdrop visible:
         // the runner, hit line, ring and notes are gameplay-only.
         bool hideGameplayWorld = songSelectionVisible || resultScreenVisible;
+        if (characterAnimation != null)
+        {
+            characterAnimation.gameObject.SetActive(!hideGameplayWorld && showGameplayCharacter);
+        }
+
         if (worldHiddenForSongSelect == hideGameplayWorld)
         {
             return;
@@ -1445,11 +1343,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         worldHiddenForSongSelect = hideGameplayWorld;
         bool show = !hideGameplayWorld;
-        if (characterAnimation != null)
-        {
-            characterAnimation.gameObject.SetActive(show);
-        }
-
         if (judgeRing != null)
         {
             judgeRing.gameObject.SetActive(show);
@@ -1487,7 +1380,12 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         float target = songSelectionVisible && !isLoadingScreenVisible
             ? SongSelectCameraSize
             : GameplayCameraSize;
+        if (UseMobileLayout && !songSelectionVisible && !isLoadingScreenVisible)
+        {
+            target = MobileScreenLayout.GameplayCameraSize(new Vector2(Screen.width, Screen.height), MobileScreenLayout.SafeArea);
+        }
         float speed = isLoadingScreenVisible ? 4f : 2.6f;
+        if (UseMobileLayout) FitMobileCameraAfterResize(target);
         gameCamera.orthographicSize = Mathf.MoveTowards(
             gameCamera.orthographicSize,
             target,
@@ -1496,6 +1394,10 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void UpdateSongCarousel()
     {
+        if (UseMobileLayout && mobileSongSelectGesture != null && mobileSongSelectGesture.IsDragging)
+        {
+            return;
+        }
         if (songCarouselOffset == 0f && songCarouselVelocity == 0f)
         {
             return;
@@ -1516,10 +1418,83 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         }
     }
 
-    private void DrawSongCarousel(float stretchX, float offsetY, float fit, bool hasSongs, float uiScale, float introCenterP = 1f, float introSideP = 1f)
+    private static Rect GetSongCarouselRect(Rect design, float fit, float horizontalScale,
+        float offsetX, float offsetY, bool mobile)
+    {
+        if (mobile)
+        {
+            // Match the reference screenshot's 114-unit gap next to the selected
+            // card. Uniform spacing avoids stretching the gaps on wide phones.
+            float centeredOffset = offsetX + 836f * (horizontalScale - fit);
+            return FitSongSelectRect(design, fit, fit, centeredOffset, offsetY);
+        }
+        return FitSongSelectRect(design, fit, horizontalScale, offsetX, offsetY);
+    }
+
+    private static Rect GetSongSelectArrowRect(int direction, float fit, float horizontalScale,
+        float offsetX, float offsetY, bool mobile)
+    {
+        return FitSongSelectRect(new Rect(direction < 0 ? 54f : 1516f,
+            mobile ? 480f : 394f, 102f, 102f), fit, horizontalScale, offsetX, offsetY);
+    }
+
+    private static Rect GetSongCarouselDesignRect(float position, bool mobile)
+    {
+        float[] anchorX = mobile ? MobileCarouselAnchorX : CarouselAnchorX;
+        float[] anchorY = mobile ? MobileCarouselAnchorY : CarouselAnchorY;
+        float[] anchorW = mobile ? MobileCarouselAnchorW : CarouselAnchorW;
+        float[] anchorH = mobile ? MobileCarouselAnchorH : CarouselAnchorH;
+        int radius = mobile ? 3 : 2;
+        float clamped = Mathf.Clamp(position, -radius, radius);
+        int lower = Mathf.Clamp(Mathf.FloorToInt(clamped), -radius, radius - 1);
+        float frac = clamped - lower;
+        int a = lower + radius;
+        int b = a + 1;
+        Rect rect = new Rect(Mathf.Lerp(anchorX[a], anchorX[b], frac),
+            Mathf.Lerp(anchorY[a], anchorY[b], frac), Mathf.Lerp(anchorW[a], anchorW[b], frac),
+            Mathf.Lerp(anchorH[a], anchorH[b], frac));
+        if (mobile)
+        {
+            // Offscreen buffers slide in while the visible row remains seven cards at rest.
+            rect.x += Mathf.Sign(position) * Mathf.Max(0f, Mathf.Abs(position) - radius) * 170f;
+        }
+        return rect;
+    }
+
+    private static float GetSongCarouselAlpha(float distance, bool mobile)
+    {
+        return mobile
+            ? Mathf.Lerp(1f, 0.65f, Mathf.Clamp01(distance / 3f)) * Mathf.Clamp01(4f - distance)
+            : Mathf.Clamp01(2f - distance);
+    }
+
+    private static float GetSongCarouselStep(float width, float fit, bool mobile)
+    {
+        float horizontalScale = mobile ? width / 1672f : fit;
+        Rect center = GetSongCarouselRect(GetSongCarouselDesignRect(0f, mobile), fit, horizontalScale, 0f, 0f, mobile);
+        Rect next = GetSongCarouselRect(GetSongCarouselDesignRect(1f, mobile), fit, horizontalScale, 0f, 0f, mobile);
+        return next.center.x - center.center.x;
+    }
+
+    private static int[] GetSongCarouselSlots(bool mobile)
+    {
+        return mobile ? MobileCarouselSlots : CarouselSlots;
+    }
+
+    private void DrawSongCarousel(float offsetX, float offsetY, float fit, float horizontalScale, bool hasSongs, float uiScale, float introCenterP = 1f, float introSideP = 1f)
+    {
+        // Resolve all visible sizes before submitting text, so an atlas resize cannot
+        // invalidate glyph UVs for cards already drawn during this repaint.
+        if (UnityEngine.Event.current.type == EventType.Repaint)
+            DrawSongCarouselPass(offsetX, offsetY, fit, horizontalScale, hasSongs, uiScale, introCenterP, introSideP, true);
+        DrawSongCarouselPass(offsetX, offsetY, fit, horizontalScale, hasSongs, uiScale, introCenterP, introSideP, false);
+    }
+
+    private void DrawSongCarouselPass(float offsetX, float offsetY, float fit, float horizontalScale, bool hasSongs, float uiScale, float introCenterP, float introSideP, bool prepareTextOnly)
     {
         float animOffset = songCarouselOffset;
-        List<int> slots = new List<int> { -2, -1, 0, 1, 2 };
+        bool mobile = UseMobileLayout;
+        List<int> slots = new List<int>(GetSongCarouselSlots(mobile));
         // Cards closer to the center draw later so they sit on top mid-slide.
         slots.Sort((a, b) => Mathf.Abs(b - animOffset).CompareTo(Mathf.Abs(a - animOffset)));
 
@@ -1528,35 +1503,26 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             int slot = slots[i];
             float t = slot - animOffset;
             float distance = Mathf.Abs(t);
-            if (distance > 2.35f)
+            float alpha = GetSongCarouselAlpha(distance, mobile);
+            if (alpha <= 0.01f || (!mobile && distance > 2.35f))
             {
                 continue;
             }
 
-            float clamped = Mathf.Clamp(t, -2f, 2f);
-            int lower = Mathf.Clamp(Mathf.FloorToInt(clamped), -2, 1);
-            float frac = clamped - lower;
-            int anchorA = lower + 2;
-            int anchorB = anchorA + 1;
-            float x = Mathf.Lerp(CarouselAnchorX[anchorA], CarouselAnchorX[anchorB], frac);
-            float y = Mathf.Lerp(CarouselAnchorY[anchorA], CarouselAnchorY[anchorB], frac);
-            float width = Mathf.Lerp(CarouselAnchorW[anchorA], CarouselAnchorW[anchorB], frac);
-            float height = Mathf.Lerp(CarouselAnchorH[anchorA], CarouselAnchorH[anchorB], frac);
+            Rect design = GetSongCarouselDesignRect(t, mobile);
 
             int songIndex = hasSongs ? WrapSongIndex(selectedLocalSongIndex + slot) : -1;
             float selection = Mathf.Clamp01(1f - distance);
-            float alpha = Mathf.Clamp01(2f - distance);
 
             // Gentle idle bobbing, calmer for the focused card.
-            y += Mathf.Sin(Time.unscaledTime * 2.1f + (songIndex < 0 ? slot : songIndex) * 1.7f)
+            design.y += Mathf.Sin(Time.unscaledTime * 2.1f + (songIndex < 0 ? slot : songIndex) * 1.7f)
                 * Mathf.Lerp(7f, 3.5f, selection);
 
             string sourceSongName = hasSongs ? GetLocalSongName(songIndex) : string.Empty;
             string songName = hasSongs ? GetDisplaySongTitle(sourceSongName) : (slot == 0 ? "NO LOCAL SONG" : "NO SONG");
             Texture2D albumArt = hasSongs ? GetSongAlbumArt(sourceSongName) : null;
             Color accent = SongCardAccents[songIndex < 0 ? 0 : songIndex % SongCardAccents.Length];
-            float centerX = (x + width * 0.5f) * stretchX;
-            Rect rect = new Rect(centerX - width * fit * 0.5f, offsetY + y * fit, width * fit, height * fit);
+            Rect rect = GetSongCarouselRect(design, fit, horizontalScale, offsetX, offsetY, mobile);
             Matrix4x4 cardMatrix = GUI.matrix;
 
             // Entrance: the focused card launches up with a slight twist and
@@ -1568,7 +1534,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 rect.y += (1f - travel) * 470f * fit;
                 rect = ScaleRectAroundCenter(rect, pop);
                 float burst = Mathf.Sin(Mathf.Clamp01((introCenterP - 0.18f) / 0.82f) * Mathf.PI);
-                DrawCardEntranceBurst(rect, burst, fit);
+                if (!prepareTextOnly) DrawCardEntranceBurst(rect, burst, fit);
                 GUIUtility.RotateAroundPivot(-9f * (1f - travel), rect.center);
                 alpha *= Mathf.Clamp01(introCenterP * 3.2f);
             }
@@ -1582,15 +1548,24 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 alpha *= Mathf.Clamp01(introSideP * 2.8f);
             }
 
-            DrawSongCard(rect, songName, accent, selection, alpha, uiScale, albumArt);
+            DrawSongCard(rect, songName, accent, selection, alpha, uiScale, albumArt, prepareTextOnly);
             GUI.matrix = cardMatrix;
         }
     }
 
-    private void DrawSongCard(Rect rect, string songName, Color accent, float selection, float alpha, float scale, Texture2D albumArt)
+    private void DrawSongCard(Rect rect, string songName, Color accent, float selection, float alpha, float scale, Texture2D albumArt, bool prepareTextOnly = false)
     {
         if (alpha <= 0.01f)
         {
+            return;
+        }
+
+        Rect labelRect = GetSongCardLabelRect(rect);
+        GUIStyle style = CreateSongCardLabelStyle(labelRect, songName, selection, scale);
+        if (prepareTextOnly)
+        {
+            Font font = style.font != null ? style.font : GUI.skin.font;
+            if (font != null) font.RequestCharactersInTexture(songName, style.fontSize, style.fontStyle);
             return;
         }
 
@@ -1633,36 +1608,39 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             DrawCircleIcon(iconRect, new Color(0.95f, 0.74f, 1f, Mathf.Lerp(0.72f, 1f, selection)), scale, alpha);
         }
 
-        // Fixed font size + GUI.matrix scaling: animating the font size itself
-        // regenerates dynamic-font glyphs every frame, and the atlas rebuild makes
-        // every label on screen flicker with garbled overlaps mid-slide.
-        GUIStyle style = CreateSongSelectStyle(44f, scale, TextAnchor.MiddleCenter, FontStyle.Bold, WhiteColor);
-        // The title band baked into the card art sits below the star divider;
-        // fractions of the card rect keep the text centered in that band for
-        // every card size instead of drifting with the clamped ui scale.
-        Rect labelRect = new Rect(
-            rect.x + rect.width * 0.09f,
-            rect.y + rect.height * 0.615f,
-            rect.width * 0.82f,
-            rect.height * 0.18f);
-        float textScale = Mathf.Lerp(21f / 44f, 1f, selection);
-        float renderedTitleWidth = style.CalcSize(new GUIContent(songName)).x * textScale;
-        if (renderedTitleWidth > labelRect.width)
-        {
-            textScale *= labelRect.width / renderedTitleWidth;
-        }
-        Rect textRect = new Rect(
-            labelRect.center.x - labelRect.width / textScale * 0.5f,
-            labelRect.center.y - labelRect.height / textScale * 0.5f,
-            labelRect.width / textScale,
-            labelRect.height / textScale);
         Color previousGuiColor = GUI.color;
         GUI.color = new Color(previousGuiColor.r, previousGuiColor.g, previousGuiColor.b, previousGuiColor.a * alpha);
-        Matrix4x4 previousMatrix = GUI.matrix;
-        GUIUtility.ScaleAroundPivot(new Vector2(textScale, textScale), labelRect.center);
-        DrawOutlinedLabel(textRect, songName, style, new Color(0.16f, 0.04f, 0.34f, 1f), 2.4f * scale);
-        GUI.matrix = previousMatrix;
+        // Rasterize at the final pixel size instead of squeezing a large glyph bitmap.
+        float outline = Mathf.Max(1f, Mathf.Round(style.fontSize / 22f));
+        DrawOutlinedLabel(labelRect, songName, style, new Color(0.16f, 0.04f, 0.34f, 1f), outline);
         GUI.color = previousGuiColor;
+    }
+
+    private static Rect GetSongCardLabelRect(Rect card)
+    {
+        return new Rect(Mathf.Round(card.x + card.width * 0.09f),
+            Mathf.Round(card.y + card.height * 0.615f),
+            Mathf.Max(1f, Mathf.Floor(card.width * 0.82f)),
+            Mathf.Max(1f, Mathf.Floor(card.height * 0.18f)));
+    }
+
+    private static GUIStyle CreateSongCardLabelStyle(Rect rect, string title, float selection, float scale)
+    {
+        GUIStyle style = CreateSongSelectStyle(Mathf.Lerp(21f, 44f, selection), scale,
+            TextAnchor.MiddleCenter, FontStyle.Normal, WhiteColor);
+        style.padding = new RectOffset();
+        GUIContent content = new GUIContent(title);
+        Vector2 size = style.CalcSize(content);
+        float fit = Mathf.Min(1f, rect.width / Mathf.Max(1f, size.x), rect.height / Mathf.Max(1f, size.y));
+        style.fontSize = Mathf.Max(1, Mathf.FloorToInt(style.fontSize * fit));
+        // Hinting rounds individual glyph advances, so verify the actual final size.
+        while (style.fontSize > 1)
+        {
+            size = style.CalcSize(content);
+            if (size.x <= rect.width && size.y <= rect.height) break;
+            style.fontSize--;
+        }
+        return style;
     }
 
     private static void DrawAlbumArtFrame(Rect frameRect, Texture2D albumArt, float brightness, float alpha)
@@ -1803,7 +1781,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             GUI.Label(inner, text, style);
         }
 
-        return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        return GameGuiButton(rect, GUIContent.none, GUIStyle.none);
     }
 
     private bool DrawArcadeButton(Rect rect, string label, Color fill, Color highlight, float scale, Texture2D texture = null)
@@ -1824,7 +1802,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         GUIStyle style = CreateSongSelectStyle(label == "PLAY" ? 42f : 27f, scale, TextAnchor.MiddleCenter, FontStyle.Bold, WhiteColor);
         DrawOutlinedLabel(rect, label, style, new Color(0f, 0f, 0.12f, 0.82f), 2f * scale);
-        return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        return GameGuiButton(rect, GUIContent.none, GUIStyle.none);
     }
 
     private void DrawSongSelectDifficultyButton(Rect rect, RhythmDifficulty difficulty, Color fill, float scale)
@@ -1852,7 +1830,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         GUIStyle labelStyle = CreateSongSelectStyle(30f, scale, TextAnchor.MiddleCenter, FontStyle.Bold, textColor);
         GUI.Label(new Rect(rect.x, rect.y + 12f * scale, rect.width, 44f * scale), GetDifficultyPreset(difficulty).Label, labelStyle);
         GUI.Label(new Rect(rect.x, rect.y + 54f * scale, rect.width, 36f * scale), GetDifficultyStars(difficulty), CreateSongSelectStyle(23f, scale, TextAnchor.MiddleCenter, FontStyle.Bold, textColor));
-        if (GUI.Button(rect, GUIContent.none, GUIStyle.none))
+        if (GameGuiButton(rect, GUIContent.none, GUIStyle.none))
         {
             PlayUiClickSound();
             SetDifficulty(difficulty);
@@ -2059,7 +2037,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         }
 
         Rect rect = new Rect(
-            Screen.width - 176f * scale,
+            GuiWidth - 176f * scale,
             24f * scale,
             94f * scale,
             30f * scale);
@@ -2415,7 +2393,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         previewSongAnalysisClip = null;
         songPreviewSource.clip = clip;
         songPreviewSource.loop = true;
-        songPreviewSource.volume = SongPreviewVolume;
+        songPreviewSource.volume = SongPreviewVolume * RhythmGameSettings.MusicVolume;
         if (clip.length > 0.1f)
         {
             previewSongLoopStartTime = GetSongPreviewStartTime(clip, analysis);
@@ -2544,7 +2522,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     {
         float heartIntro = IntroProgress(introTime, 0.08f, 0.48f);
         float heartSize = 104f * scale;
-        Rect heartRect = new Rect(18f * scale, Screen.height - heartSize - 12f * scale, heartSize, heartSize);
+        Rect heartRect = new Rect(18f * scale, GuiHeight - heartSize - 12f * scale, heartSize, heartSize);
         heartRect.x -= (1f - EaseOutCubic(heartIntro)) * 170f * scale;
         heartRect = ScaleRectAroundCenter(heartRect, Mathf.LerpUnclamped(0.30f, 1f, EaseOutBackStrong(heartIntro)));
         Color hudColor = GUI.color;
@@ -2599,10 +2577,10 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         GUI.color = hudColor;
 
         float progressIntro = IntroProgress(introTime, 0.24f, 0.52f);
-        float progressWidth = Mathf.Min(520f * scale, Screen.width * 0.42f);
+        float progressWidth = Mathf.Min(520f * scale, GuiWidth * 0.42f);
         float progressHeight = 13f * scale;
-        float progressX = (Screen.width - progressWidth) * 0.5f;
-        float progressY = Screen.height - 27f * scale + (1f - EaseOutCubic(progressIntro)) * 105f * scale;
+        float progressX = (GuiWidth - progressWidth) * 0.5f;
+        float progressY = GuiHeight - 27f * scale + (1f - EaseOutCubic(progressIntro)) * 105f * scale;
         Rect progressRect = ScaleRectAroundCenter(
             new Rect(progressX, progressY, progressWidth, progressHeight),
             Mathf.LerpUnclamped(0.18f, 1f, EaseOutBackStrong(progressIntro)));
@@ -2617,7 +2595,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         DrawRect(new Rect(progressRect.x, progressRect.y, progressRect.width * progress, progressRect.height), new Color(1f, 0.25f, 0.82f, 1f));
 
         smallStyle.normal.textColor = new Color(1f, 1f, 1f, 0.82f * Mathf.Clamp01(heartIntro * 2.4f));
-        GUI.Label(new Rect(126f * scale - (1f - EaseOutCubic(heartIntro)) * 140f * scale, Screen.height - 56f * scale, 180f * scale, 26f * scale), "BEST " + bestCombo + "x", smallStyle);
+        GUI.Label(new Rect(126f * scale - (1f - EaseOutCubic(heartIntro)) * 140f * scale, GuiHeight - 56f * scale, 180f * scale, 26f * scale), "BEST " + bestCombo + "x", smallStyle);
 
         GUIStyle progressLabelStyle = CreateSongSelectStyle(15f, scale, TextAnchor.MiddleCenter, FontStyle.Bold, WhiteColor);
         Rect progressNameRect = new Rect(progressRect.x - 118f * scale, progressRect.center.y - 17f * scale, 104f * scale, 34f * scale);
@@ -2646,22 +2624,25 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         uiPauseGoing = Resources.Load<Texture2D>("UI/Pause/going");
     }
 
-    private void DrawPauseButton(float scale, float introProgress = 1f)
+    private Rect GetPauseButtonRect(float scale, float introProgress = 1f)
     {
         EnsurePauseUiTextures();
-        Rect rect;
+        Rect rect = uiPauseStop != null
+            ? new Rect(GuiWidth - 70f * scale, 13f * scale, 54f * scale, 54f * scale)
+            : new Rect(GuiWidth - 66f * scale, 15f * scale, 48f * scale, 44f * scale);
+        rect.x += (1f - EaseOutCubic(introProgress)) * 120f * scale;
+        return ScaleRectAroundCenter(rect, Mathf.LerpUnclamped(0.42f, 1f, EaseOutBackStrong(introProgress)));
+    }
+
+    private void DrawPauseButton(float scale, float introProgress = 1f)
+    {
+        Rect rect = GetPauseButtonRect(scale, introProgress);
         if (uiPauseStop != null)
         {
-            rect = new Rect(Screen.width - 70f * scale, 13f * scale, 54f * scale, 54f * scale);
-            rect.x += (1f - EaseOutCubic(introProgress)) * 120f * scale;
-            rect = ScaleRectAroundCenter(rect, Mathf.LerpUnclamped(0.42f, 1f, EaseOutBackStrong(introProgress)));
             GUI.DrawTexture(rect, uiPauseStop, ScaleMode.StretchToFill);
         }
         else
         {
-            rect = new Rect(Screen.width - 66f * scale, 15f * scale, 48f * scale, 44f * scale);
-            rect.x += (1f - EaseOutCubic(introProgress)) * 120f * scale;
-            rect = ScaleRectAroundCenter(rect, Mathf.LerpUnclamped(0.42f, 1f, EaseOutBackStrong(introProgress)));
             DrawNeonPanel(rect, new Color(0.02f, 0.05f, 0.22f, 0.82f), new Color(0.96f, 0.72f, 0.12f, 0.92f), scale);
 
             float barWidth = 8f * scale;
@@ -2673,7 +2654,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             DrawRect(new Rect(x + barWidth + gap, y, barWidth, barHeight), WhiteColor);
         }
 
-        if (GUI.Button(rect, GUIContent.none, GUIStyle.none))
+        if (GameGuiButton(rect, GUIContent.none, GUIStyle.none))
         {
             PauseGame();
         }
@@ -2682,15 +2663,15 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private void DrawPauseMenu(float scale)
     {
         EnsurePauseUiTextures();
-        DrawRect(new Rect(0f, 0f, Screen.width, Screen.height), new Color(0.30f, 0.05f, 0.27f, 0.62f));
+        if (!UseMobileLayout) DrawRect(new Rect(0f, 0f, GuiWidth, GuiHeight), new Color(0.30f, 0.05f, 0.27f, 0.62f));
 
         if (uiPauseBoard != null)
         {
-            float boardWidth = Mathf.Min(560f * scale, Screen.width - 80f * scale);
+            float boardWidth = Mathf.Min(560f * scale, GuiWidth - 80f * scale);
             float boardHeight = boardWidth * 191f / 629f;
             Rect boardRect = new Rect(
-                (Screen.width - boardWidth) * 0.5f,
-                Screen.height * 0.5f - boardHeight * 0.42f,
+                (GuiWidth - boardWidth) * 0.5f,
+                GuiHeight * 0.5f - boardHeight * 0.42f,
                 boardWidth,
                 boardHeight);
 
@@ -2699,7 +2680,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 float titleWidth = 300f * scale;
                 float titleHeight = titleWidth * 108f / 296f;
                 GUI.DrawTexture(
-                    new Rect((Screen.width - titleWidth) * 0.5f, boardRect.y - titleHeight - 16f * scale, titleWidth, titleHeight),
+                    new Rect((GuiWidth - titleWidth) * 0.5f, boardRect.y - titleHeight - 16f * scale, titleWidth, titleHeight),
                     uiPauseTitle,
                     ScaleMode.StretchToFill);
             }
@@ -2724,11 +2705,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             return;
         }
 
-        float panelWidth = Mathf.Min(520f * scale, Screen.width - 60f * scale);
+        float panelWidth = Mathf.Min(520f * scale, GuiWidth - 60f * scale);
         float panelHeight = 384f * scale;
         Rect panelRect = new Rect(
-            (Screen.width - panelWidth) * 0.5f,
-            (Screen.height - panelHeight) * 0.5f,
+            (GuiWidth - panelWidth) * 0.5f,
+            (GuiHeight - panelHeight) * 0.5f,
             panelWidth,
             panelHeight);
         DrawNeonPanel(panelRect, new Color(0.015f, 0.025f, 0.16f, 0.96f), new Color(0.7f, 0.9f, 1f, 0.9f), scale);
@@ -2783,7 +2764,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             rect.y - 20f * scale,
             rect.width + 40f * scale,
             rect.height + 40f * scale);
-        return GUI.Button(hitRect, GUIContent.none, GUIStyle.none);
+        return GameGuiButton(hitRect, GUIContent.none, GUIStyle.none);
     }
 
     private bool DrawPauseMenuButton(Rect rect, string label, Color fill, Color highlight, float scale)
@@ -2792,23 +2773,23 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         DrawRect(new Rect(rect.x + 12f * scale, rect.y + 9f * scale, rect.width - 24f * scale, rect.height * 0.22f), new Color(1f, 1f, 1f, 0.20f));
         GUIStyle style = CreateSongSelectStyle(26f, scale, TextAnchor.MiddleCenter, FontStyle.Bold, WhiteColor);
         DrawOutlinedLabel(rect, label, style, new Color(0f, 0f, 0.14f, 0.86f), 2f * scale);
-        return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        return GameGuiButton(rect, GUIContent.none, GUIStyle.none);
     }
 
     private void DrawResultScoreScene(float scale)
     {
         float referenceWidth = 1920f;
         float referenceHeight = 1080f;
-        float fit = Mathf.Min(Screen.width / referenceWidth, Screen.height / referenceHeight);
-        float offsetX = (Screen.width - referenceWidth * fit) * 0.5f;
-        float offsetY = (Screen.height - referenceHeight * fit) * 0.5f;
+        float fit = Mathf.Min(GuiWidth / referenceWidth, GuiHeight / referenceHeight);
+        float offsetX = (GuiWidth - referenceWidth * fit) * 0.5f;
+        float offsetY = (GuiHeight - referenceHeight * fit) * 0.5f;
 
         Rect R(float x, float y, float width, float height)
         {
             return new Rect(offsetX + x * fit, offsetY + y * fit, width * fit, height * fit);
         }
 
-        DrawResultScoreBackdrop(new Rect(0f, 0f, Screen.width, Screen.height), fit);
+        if (!UseMobileLayout) DrawResultScoreBackdrop(new Rect(0f, 0f, GuiWidth, GuiHeight), fit);
 
         if (resultCharacterTexture != null)
         {
@@ -2867,7 +2848,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         if (uiPauseReturn != null)
         {
             GUI.DrawTexture(songSelectRect, uiPauseReturn, ScaleMode.ScaleToFit);
-            if (GUI.Button(songSelectRect, GUIContent.none, GUIStyle.none))
+            if (GameGuiButton(songSelectRect, GUIContent.none, GUIStyle.none))
             {
                 PlayUiClickSound();
                 ReturnToSongSelectionFromResult();
@@ -2896,17 +2877,17 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         }
 
         GUI.color = previous;
-        return GUI.Button(rect, GUIContent.none, GUIStyle.none);
+        return GameGuiButton(rect, GUIContent.none, GUIStyle.none);
     }
 
     private void DrawResultScoreBackdrop(Rect rect, float scale)
     {
         if (resultBackgroundTexture != null)
         {
-            GUI.DrawTexture(rect, resultBackgroundTexture, ScaleMode.StretchToFill);
+            GUI.DrawTexture(rect, resultBackgroundTexture, UseMobileLayout ? ScaleMode.ScaleAndCrop : ScaleMode.StretchToFill);
             if (resultSpotlightTexture != null)
             {
-                GUI.DrawTexture(rect, resultSpotlightTexture, ScaleMode.StretchToFill);
+                GUI.DrawTexture(rect, resultSpotlightTexture, UseMobileLayout ? ScaleMode.ScaleAndCrop : ScaleMode.StretchToFill);
             }
 
             return;
@@ -2986,6 +2967,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void ShowResultScoreScene()
     {
+        if (syncPracticeActive)
+        {
+            RestartSyncPractice();
+            return;
+        }
         ResetPauseState();
         resultScreenVisible = true;
         SetupResultCharacter();
@@ -3269,6 +3255,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         }
 
         isGamePaused = true;
+        ResetMobileGestures();
         pauseStartedDspTime = AudioSettings.dspTime;
         pausedSongElapsed = Mathf.Max(0f, (float)(pauseStartedDspTime - songStartDspTime));
         pausedSongSample = 0;
@@ -3341,6 +3328,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void ResetPauseState()
     {
+        ResetMobileGestures();
         isGamePaused = false;
         isResumePending = false;
         resumeScheduledDspTime = 0d;
@@ -3393,9 +3381,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             return;
         }
 
-        float panelWidth = Mathf.Min(520f * scale, Screen.width - 36f * scale);
+        float panelWidth = Mathf.Min(520f * scale, GuiWidth - 36f * scale);
         float panelHeight = 124f * scale;
-        float panelX = Mathf.Max(18f * scale, Screen.width - panelWidth - 18f * scale);
+        float panelX = Mathf.Max(18f * scale, GuiWidth - panelWidth - 18f * scale);
         float panelY = 104f * scale;
         Rect panelRect = new Rect(panelX, panelY, panelWidth, panelHeight);
 
@@ -3427,14 +3415,14 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         bool previousEnabled = GUI.enabled;
         GUI.enabled = !isRequestingMurekaSong && !isStartingMurekaBackend;
-        if (GUI.Button(new Rect(panelX + 14f * scale, panelY + 88f * scale, 154f * scale, 26f * scale), "START BACKEND"))
+        if (GameGuiButton(new Rect(panelX + 14f * scale, panelY + 88f * scale, 154f * scale, 26f * scale), "START BACKEND"))
         {
             GUI.FocusControl(string.Empty);
             isEditingPrompt = false;
             StartMurekaBackendOnly();
         }
 
-        if (GUI.Button(new Rect(panelX + 178f * scale, panelY + 88f * scale, 154f * scale, 26f * scale), "GENERATE"))
+        if (GameGuiButton(new Rect(panelX + 178f * scale, panelY + 88f * scale, 154f * scale, 26f * scale), "GENERATE"))
         {
             GUI.FocusControl(string.Empty);
             isEditingPrompt = false;
@@ -3451,7 +3439,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         if (!songSelectionVisible)
         {
-            if (GUI.Button(new Rect(panelX, panelY, 118f * scale, 30f * scale), "SONGS"))
+            if (GameGuiButton(new Rect(panelX, panelY, 118f * scale, 30f * scale), "SONGS"))
             {
                 songSelectionVisible = true;
                 songSelectIntroStartTime = Time.unscaledTime;
@@ -3462,8 +3450,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             return;
         }
 
-        float panelWidth = Mathf.Min(390f * scale, Screen.width - 36f * scale);
-        float panelHeight = Mathf.Clamp(Screen.height - panelY - 124f * scale, 180f * scale, 416f * scale);
+        float panelWidth = Mathf.Min(390f * scale, GuiWidth - 36f * scale);
+        float panelHeight = Mathf.Clamp(GuiHeight - panelY - 124f * scale, 180f * scale, 416f * scale);
         Rect panelRect = new Rect(panelX, panelY, panelWidth, panelHeight);
         DrawPanel(panelRect, new Color(0.02f, 0.09f, 0.18f, 0.88f));
 
@@ -3485,7 +3473,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         songLabelStyle.normal.textColor = WhiteColor;
 
         GUI.Label(new Rect(panelX + 14f * scale, panelY + 8f * scale, 190f * scale, 24f * scale), "LOCAL SONGS", selectorTitleStyle);
-        if (GUI.Button(new Rect(panelX + panelWidth - 76f * scale, panelY + 10f * scale, 62f * scale, 24f * scale), "HIDE"))
+        if (GameGuiButton(new Rect(panelX + panelWidth - 76f * scale, panelY + 10f * scale, 62f * scale, 24f * scale), "HIDE"))
         {
             songSelectionVisible = false;
         }
@@ -3519,7 +3507,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             string buttonText = selected && musicSource != null && musicSource.isPlaying ? "PLAYING" : "PLAY";
             bool previousEnabled = GUI.enabled;
             GUI.enabled = !isLoadingLocalSong;
-            if (GUI.Button(new Rect(rowRect.x + rowRect.width - 74f * scale, rowRect.y + 3f * scale, 68f * scale, rowRect.height - 6f * scale), buttonText))
+            if (GameGuiButton(new Rect(rowRect.x + rowRect.width - 74f * scale, rowRect.y + 3f * scale, 68f * scale, rowRect.height - 6f * scale), buttonText))
             {
                 PlayLocalSong(i);
             }
@@ -3550,7 +3538,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             Rect rect = new Rect(x + i * (buttonWidth + gap), y, buttonWidth, height);
             bool selected = difficulty == selectedDifficulty;
             DrawRect(rect, selected ? new Color(0.08f, 0.42f, 1f, 0.62f) : new Color(0f, 0f, 0f, 0.18f));
-            if (GUI.Button(rect, GetDifficultyPreset(difficulty).Label))
+            if (GameGuiButton(rect, GetDifficultyPreset(difficulty).Label))
             {
                 SetDifficulty(difficulty);
             }
@@ -3642,6 +3630,19 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private void ReadInput()
     {
         Keyboard keyboard = Keyboard.current;
+        if (settingsVisible)
+        {
+            if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            {
+                CloseSettings();
+            }
+            return;
+        }
+        if (syncPracticeActive)
+        {
+            ReadSyncPracticeInput(keyboard);
+            return;
+        }
         if (keyboard != null && keyboard.f1Key.wasPressedThisFrame)
         {
             ToggleAutoPlay();
@@ -3852,6 +3853,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void ApplyHit(Note note, double inputSongTime)
     {
+        RecordSyncPracticeHit(inputSongTime - note.HitSongTime);
         float delta = (float)Math.Abs(inputSongTime - note.HitSongTime);
         DifficultyPreset difficulty = GetDifficultyPreset();
         JudgementKind judgement;
@@ -3898,7 +3900,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     private void ApplyMiss(Note note)
     {
         combo = 0;
-        currentHealth -= HealthMissDrain;
+        if (!syncPracticeActive) currentHealth -= HealthMissDrain;
         RegisterResultJudgement(JudgementKind.Miss);
         note.Judged = true;
         PlayCharacterMissReaction();
@@ -4036,17 +4038,19 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     {
         if (notes.Count == 0)
         {
+            if (currentSongClip != null && !chartFinished && !songSelectionVisible
+                && !isLoadingLocalSong && !isRequestingMurekaSong
+                && GetJudgeSongTime() > chartDuration + 1.1f)
+            {
+                chartFinished = true;
+                ShowResultScoreScene();
+            }
             return;
         }
 
         bool allJudged = true;
         double songTime = GetJudgeSongTime();
         float autoMissWindow = GetDifficultyPreset().AutoMissWindow;
-        float noteSpeed = selectedDifficulty == RhythmDifficulty.Easy
-            ? EasyNoteSpeed
-            : selectedDifficulty == RhythmDifficulty.Hard
-                ? HardNoteSpeed
-                : NoteSpeed;
 
         for (int i = 0; i < notes.Count; i++)
         {
@@ -4063,7 +4067,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 continue;
             }
 
-            float x = HitX + (float)((note.HitSongTime - songTime) * noteSpeed);
+            float x = HitX + (float)((note.HitSongTime - songTime) * NoteSpeed);
 
             if (note.Root != null)
             {
@@ -4354,7 +4358,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         displayedHeartFill = 0f;
         displayedColorRecovery = 0f;
         ApplyWorldColorRecovery(0f);
-        if (chart.Count == 0)
+        if (chart.Count == 0 && currentSongClip == null)
         {
             murekaStatus = isRequestingMurekaSong ? murekaStatus : "Select a local song to play.";
             return;
@@ -4362,10 +4366,12 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         gameplayIntroStartTime = Time.unscaledTime;
         songStartDspTime = AudioSettings.dspTime + MusicLeadIn;
-        chartDuration = Mathf.Max(generatedSongLength, (float)chart[chart.Count - 1].PreciseTime);
+        chartDuration = Mathf.Max(generatedSongLength, chart.Count == 0 ? 0 : (float)chart[chart.Count - 1].PreciseTime);
         chartFinished = false;
         resultScreenVisible = false;
 
+        // The chart already contains measured audio events. Replay it without
+        // adding, recoloring, snapping or thinning notes.
         for (int i = 0; i < chart.Count; i++)
         {
             NoteSpec spec = chart[i];
@@ -4405,7 +4411,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             Sprite headSprite = GetHeadSprite(kind);
             GameObject head = new GameObject("Head");
             head.transform.SetParent(root.transform, false);
-            head.transform.localScale = Vector3.one * 1.22f;
+            head.transform.localScale = Vector3.one * NoteHeadScale;
 
             SpriteRenderer headRenderer = head.AddComponent<SpriteRenderer>();
             headRenderer.sprite = headSprite;
@@ -4419,7 +4425,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             glitchLayers = CreateRedNoteGlitchLayers(root.transform, out glitchBars);
         }
 
-        if (showInputGuide)
+        if (showInputGuide && !UseMobileLayout)
         {
             CreateNoteInputGuide(root.transform, kind);
         }
@@ -4646,8 +4652,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         GameObject sheetVisual = new GameObject(bad ? "Red Long Note UI" : "Blue Long Note UI");
         sheetVisual.transform.SetParent(root, false);
-        sheetVisual.transform.localRotation = Quaternion.Euler(0f, 0f, bad ? -135f : -45f);
-        sheetVisual.transform.localScale = Vector3.one * 0.94f;
+        sheetVisual.transform.localRotation = LongBodyRotation(kind);
+        sheetVisual.transform.localScale = Vector3.one * LongBodyScale;
 
         SpriteRenderer sheetRenderer = sheetVisual.AddComponent<SpriteRenderer>();
         sheetRenderer.sprite = sheetSprite;
@@ -5110,6 +5116,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         {
             characterAnimation.AnimationState.SetAnimation(0, characterRunAnimation, true);
         }
+
+        characterAnimation.gameObject.SetActive(showGameplayCharacter && !songSelectionVisible && !resultScreenVisible);
     }
 
     private void ApplyCharacterSkinForHeart(float heartFill)
@@ -5275,7 +5283,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void SpawnCharacterMusicNotes()
     {
-        if (characterAnimation == null || musicNoteSprite == null)
+        if (!showGameplayCharacter || characterAnimation == null || !characterAnimation.gameObject.activeInHierarchy || musicNoteSprite == null)
         {
             return;
         }
@@ -5371,7 +5379,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void SpawnCharacterAfterimage(NoteKind kind)
     {
-        if (characterAnimation == null)
+        if (!showGameplayCharacter || characterAnimation == null || !characterAnimation.gameObject.activeInHierarchy)
         {
             return;
         }
@@ -5505,6 +5513,11 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void TriggerCameraShake(float duration = 0.11f, float strength = 0.065f)
     {
+        if (!enableCameraShake)
+        {
+            return;
+        }
+
         // Keep whichever shake is currently stronger so a small kick never
         // cuts a big impact short.
         float activeStrength = GetActiveShakeStrength();
@@ -5533,6 +5546,13 @@ public sealed class RhythmGamePrototype : MonoBehaviour
     {
         if (gameCamera == null)
         {
+            return;
+        }
+
+        if (!enableCameraShake)
+        {
+            cameraShakeUntil = 0f;
+            gameCamera.transform.position = cameraBasePosition;
             return;
         }
 
@@ -5666,12 +5686,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         metronomeSource.volume = 0.9f;
         metronomeTickClip = CreateMetronomeTickClip();
 
-        manualLatencyOffsetMs = 0f;
-        if (PlayerPrefs.HasKey("ManualLatencyOffsetMs"))
-        {
-            PlayerPrefs.DeleteKey("ManualLatencyOffsetMs");
-            PlayerPrefs.Save();
-        }
+        manualLatencyOffsetMs = RhythmGameSettings.LatencyMs;
+        ApplyAudioSettings();
     }
 
     private static AudioClip CreateHitSoundClip()
@@ -5832,18 +5848,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 null);
         }
 
-        foreach (JsonSongNoteChart jsonChart in jsonNoteCharts.Values)
-        {
-            if (jsonChart != null && !string.IsNullOrWhiteSpace(jsonChart.songName))
-            {
-                AddLocalSong(
-                    jsonChart.songName,
-                    string.Empty,
-                    MusicResourcesPath + "/" + jsonChart.songName,
-                    null);
-            }
-        }
-
         string musicFolder = Path.Combine(Application.dataPath, "Resources", MusicResourcesPath);
         if (Directory.Exists(musicFolder))
         {
@@ -5858,6 +5862,30 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                     MusicResourcesPath + "/" + songName,
                     null);
             }
+        }
+
+        if (DevelopmentSongLimit > 0 && localSongs.Count > DevelopmentSongLimit)
+        {
+            // Prefer short titles for the development catalog.
+            localSongs.Sort((left, right) =>
+            {
+                int lengthComparison = left.Name.Length.CompareTo(right.Name.Length);
+                return lengthComparison != 0
+                    ? lengthComparison
+                    : string.Compare(left.Name, right.Name, StringComparison.CurrentCultureIgnoreCase);
+            });
+
+            // Reserve one of the development slots for the main theme.
+            int mainThemeIndex = localSongs.FindIndex(song =>
+                string.Equals(song.Name, "프롬프트 비트 메인곡", StringComparison.Ordinal));
+            if (mainThemeIndex >= DevelopmentSongLimit)
+            {
+                LocalSongEntry mainTheme = localSongs[mainThemeIndex];
+                localSongs.RemoveAt(mainThemeIndex);
+                localSongs.Insert(DevelopmentSongLimit - 1, mainTheme);
+            }
+
+            localSongs.RemoveRange(DevelopmentSongLimit, localSongs.Count - DevelopmentSongLimit);
         }
 
         localSongs.Sort((left, right) =>
@@ -5926,267 +5954,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         }
     }
 
-    private void LoadJsonNoteCharts()
-    {
-        if (!UseJsonNoteCharts)
-        {
-            jsonNoteCharts.Clear();
-            return;
-        }
-
-        TextAsset[] chartAssets = Resources.LoadAll<TextAsset>(JsonNoteChartResourcesPath);
-        Array.Sort(chartAssets, (first, second) => string.CompareOrdinal(first.name, second.name));
-        Dictionary<string, JsonSongNoteChart> loadedCharts = new Dictionary<string, JsonSongNoteChart>();
-        for (int i = 0; i < chartAssets.Length; i++)
-        {
-            TextAsset chartAsset = chartAssets[i];
-            if (chartAsset == null || string.IsNullOrWhiteSpace(chartAsset.text))
-            {
-                if (chartAsset != null)
-                {
-                    Resources.UnloadAsset(chartAsset);
-                }
-                continue;
-            }
-
-            try
-            {
-                JsonSongNoteChart jsonChart = JsonUtility.FromJson<JsonSongNoteChart>(chartAsset.text);
-                if (jsonChart == null
-                    || jsonChart.version != 1
-                    || string.IsNullOrWhiteSpace(jsonChart.songName)
-                    || jsonChart.sampleRate <= 0
-                    || jsonChart.charts == null)
-                {
-                    Debug.LogWarning("Invalid JSON note chart: " + chartAsset.name);
-                    continue;
-                }
-
-                string key = NormalizeSongTimingKey(jsonChart.songName);
-                if (string.IsNullOrEmpty(key))
-                {
-                    continue;
-                }
-
-                loadedCharts[key] = jsonChart;
-            }
-            catch (ArgumentException ex)
-            {
-                Debug.LogWarning("Could not parse JSON note chart " + chartAsset.name + ": " + ex.Message);
-            }
-            finally
-            {
-                Resources.UnloadAsset(chartAsset);
-            }
-        }
-
-        jsonNoteCharts.Clear();
-        foreach (KeyValuePair<string, JsonSongNoteChart> pair in loadedCharts)
-        {
-            jsonNoteCharts[pair.Key] = pair.Value;
-        }
-        Debug.Log("[JSON Chart] Loaded " + jsonNoteCharts.Count + " song chart(s) once from Resources/" + JsonNoteChartResourcesPath + ".");
-    }
-
-    private bool TryBuildChartFromJson(string songName, AudioClip clip)
-    {
-        currentChartUsesJson = false;
-        if (!UseJsonNoteCharts || clip == null || string.IsNullOrWhiteSpace(songName))
-        {
-            return false;
-        }
-
-        if (!jsonNoteCharts.TryGetValue(NormalizeSongTimingKey(songName), out JsonSongNoteChart jsonChart))
-        {
-            return false;
-        }
-
-        JsonDifficultyNoteChart difficultyChart = null;
-        string difficultyLabel = GetDifficultyPreset().Label;
-        for (int i = 0; i < jsonChart.charts.Length; i++)
-        {
-            JsonDifficultyNoteChart candidate = jsonChart.charts[i];
-            if (candidate != null
-                && string.Equals(candidate.difficulty, difficultyLabel, StringComparison.OrdinalIgnoreCase))
-            {
-                difficultyChart = candidate;
-                break;
-            }
-        }
-
-        if (difficultyChart == null || difficultyChart.notes == null || difficultyChart.notes.Length == 0)
-        {
-            Debug.LogWarning("[JSON Chart] Missing " + difficultyLabel + " chart for " + songName + ".");
-            return false;
-        }
-
-        bool usesDirectOnsets = UsesDirectOnsetTiming(jsonChart);
-        HashSet<long> mainBeatSamples = jsonChart.beatSamples != null
-            ? new HashSet<long>(jsonChart.beatSamples)
-            : new HashSet<long>();
-        HashSet<long> validGridSamples = usesDirectOnsets
-            ? new HashSet<long>()
-            : jsonChart.gridSamples != null && jsonChart.gridSamples.Length > 0
-                ? new HashSet<long>(jsonChart.gridSamples)
-                : BuildJsonGridSampleSet(jsonChart.beatSamples);
-        int runtimeSampleRate = Mathf.Max(1, clip.frequency);
-        long previousRuntimeSample = -1;
-        List<NoteSpec> loadedNotes = new List<NoteSpec>(difficultyChart.notes.Length);
-        for (int i = 0; i < difficultyChart.notes.Length; i++)
-        {
-            JsonChartNote jsonNote = difficultyChart.notes[i];
-            if (jsonNote == null || jsonNote.hitSample < 0)
-            {
-                Debug.LogWarning("[JSON Chart] Invalid note at index " + i + " for " + songName + ".");
-                return false;
-            }
-
-            if (validGridSamples.Count > 0 && !validGridSamples.Contains(jsonNote.hitSample))
-            {
-                Debug.LogWarning("[JSON Chart] Off-grid note at sample " + jsonNote.hitSample + " for " + songName + ".");
-                return false;
-            }
-
-            if (jsonChart.playableEndSample > 0
-                && jsonNote.hitSample > jsonChart.playableEndSample)
-            {
-                Debug.LogWarning("[JSON Chart] Note past playable ending at sample " + jsonNote.hitSample + " for " + songName + ".");
-                return false;
-            }
-
-            if (jsonChart.beatGridSubdivision == 1
-                && !mainBeatSamples.Contains(jsonNote.hitSample))
-            {
-                Debug.LogWarning("[JSON Chart] Non-main-beat note at sample " + jsonNote.hitSample + " for " + songName + ".");
-                return false;
-            }
-
-            if (!Enum.TryParse(jsonNote.kind, true, out NoteKind kind))
-            {
-                Debug.LogWarning("[JSON Chart] Unknown note kind '" + jsonNote.kind + "' for " + songName + ".");
-                return false;
-            }
-
-            long runtimeSample = ConvertSampleRate(jsonNote.hitSample, jsonChart.sampleRate, runtimeSampleRate);
-            if (runtimeSample <= previousRuntimeSample || runtimeSample >= clip.samples)
-            {
-                Debug.LogWarning("[JSON Chart] Invalid note order/range at sample " + runtimeSample + " for " + songName + ".");
-                return false;
-            }
-
-            loadedNotes.Add(new NoteSpec(
-                runtimeSample,
-                runtimeSampleRate,
-                kind,
-                Mathf.Clamp(jsonNote.laneIndex, 0, NoteYs.Length - 1)));
-            previousRuntimeSample = runtimeSample;
-        }
-
-        if (jsonChart.totalSamples > 0)
-        {
-            long expectedRuntimeSamples = ConvertSampleRate(jsonChart.totalSamples, jsonChart.sampleRate, runtimeSampleRate);
-            long sampleDifference = Math.Abs(expectedRuntimeSamples - clip.samples);
-            if (sampleDifference > 2)
-            {
-                Debug.LogWarning(string.Format(
-                    "[JSON Chart] {0} imported length differs by {1} sample(s); note samples were rate-converted to the runtime clip.",
-                    songName,
-                    sampleDifference));
-            }
-        }
-
-        chart.Clear();
-        chart.AddRange(loadedNotes);
-        if (jsonChart.bpm > 0f)
-        {
-            generatedBpm = jsonChart.bpm;
-            generatedChartBeatDuration = 60f / generatedBpm;
-        }
-
-        ApplyJsonTimingToAnalysis(jsonChart, currentSongAnalysis, runtimeSampleRate);
-
-        currentChartUsesJson = true;
-        Debug.Log(string.Format(
-            "[JSON Chart] {0} - {1}: {2} notes, {3} Hz, {4}, sample-locked.",
-            songName,
-            difficultyLabel,
-            chart.Count,
-            runtimeSampleRate,
-            usesDirectOnsets ? "direct onset" : "beat grid"));
-        return true;
-    }
-
-    private static void ApplyJsonTimingToAnalysis(JsonSongNoteChart jsonChart, SongAnalysis analysis, int runtimeSampleRate)
-    {
-        if (jsonChart == null || analysis == null || runtimeSampleRate <= 0)
-        {
-            return;
-        }
-
-        if (jsonChart.bpm > 0f)
-        {
-            analysis.Bpm = jsonChart.bpm;
-            analysis.BeatDuration = 60f / jsonChart.bpm;
-        }
-
-        if (UsesDirectOnsetTiming(jsonChart))
-        {
-            return;
-        }
-
-        long firstBeat = ConvertSampleRate(jsonChart.firstBeatSample, jsonChart.sampleRate, runtimeSampleRate);
-        analysis.BeatOffset = firstBeat / (float)runtimeSampleRate;
-        analysis.UsesTimingOverride = true;
-        analysis.BeatTimes.Clear();
-        if (jsonChart.beatSamples == null)
-        {
-            return;
-        }
-
-        for (int i = 0; i < jsonChart.beatSamples.Length; i++)
-        {
-            long beatSample = ConvertSampleRate(jsonChart.beatSamples[i], jsonChart.sampleRate, runtimeSampleRate);
-            analysis.BeatTimes.Add(beatSample / (float)runtimeSampleRate);
-        }
-    }
-
-    private static HashSet<long> BuildJsonGridSampleSet(long[] beatSamples)
-    {
-        HashSet<long> gridSamples = new HashSet<long>();
-        if (beatSamples == null)
-        {
-            return gridSamples;
-        }
-
-        for (int i = 0; i < beatSamples.Length; i++)
-        {
-            gridSamples.Add(beatSamples[i]);
-            if (i + 1 < beatSamples.Length)
-            {
-                gridSamples.Add((long)Math.Round((beatSamples[i] + beatSamples[i + 1]) * 0.5, MidpointRounding.ToEven));
-            }
-        }
-
-        return gridSamples;
-    }
-
-    private static bool UsesDirectOnsetTiming(JsonSongNoteChart jsonChart)
-    {
-        return jsonChart != null
-            && string.Equals(jsonChart.beatGridMode, "none", StringComparison.OrdinalIgnoreCase)
-            && string.Equals(jsonChart.notePlacementMode, "direct_audio_onsets", StringComparison.OrdinalIgnoreCase);
-    }
-
-    private static long ConvertSampleRate(long sample, int sourceRate, int targetRate)
-    {
-        if (sourceRate <= 0 || targetRate <= 0 || sourceRate == targetRate)
-        {
-            return sample;
-        }
-
-        return (long)Math.Round(sample * targetRate / (double)sourceRate, MidpointRounding.AwayFromZero);
-    }
-
     private SongTimingOverride GetSongTimingOverride(string songName)
     {
         if (string.IsNullOrWhiteSpace(songName))
@@ -6196,17 +5963,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
         songTimingOverrides.TryGetValue(NormalizeSongTimingKey(songName), out SongTimingOverride timing);
         return timing;
-    }
-
-    private JsonSongNoteChart GetJsonNoteChart(string songName)
-    {
-        if (string.IsNullOrWhiteSpace(songName))
-        {
-            return null;
-        }
-
-        jsonNoteCharts.TryGetValue(NormalizeSongTimingKey(songName), out JsonSongNoteChart jsonChart);
-        return jsonChart;
     }
 
     private static bool IsTimingOverrideUsable(SongTimingOverride timing)
@@ -6629,30 +6385,14 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         generatedSongLength = Mathf.Max(4f, clip.length);
         currentSongAnalysis = analysis;
 
-        bool loadedJsonChart = TryBuildChartFromJson(song.Name, clip);
-        if (!loadedJsonChart && analysis != null)
-        {
-            generatedBpm = analysis.Bpm;
-            BuildChartFromAnalysis(analysis, CreateChartRandom());
-        }
-        else if (!loadedJsonChart)
-        {
-            generatedBpm = 128f;
-            BuildChartForMurekaSong(CreateChartRandom());
-            generatedSongWarning = "Beat analysis failed; using 128 BPM fallback.";
-        }
+        RebuildAudioOnlyChart();
 
         yield return WaitForMinimumLoadingScreen();
         RestartChart();
         songSelectionVisible = false;
         isLoadingLocalSong = false;
         HideLoadingScreenSmoothly();
-        string chartMode = currentChartUsesJson
-            ? "JSON sample chart"
-            : UseEqualizerDrivenChart && analysis != null
-                ? "EQ note chart"
-                : "detected " + generatedBpm.ToString("0.0") + " BPM";
-        murekaStatus = "Playing " + song.Name + " - " + GetDifficultyPreset().Label + " - " + chartMode;
+        murekaStatus = "Playing " + song.Name + " - " + GetDifficultyPreset().Label;
     }
 
     private void AddLocalSong(
@@ -6722,29 +6462,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
 
     private void RebuildCurrentChartForDifficulty()
     {
-        if (TryBuildChartFromJson(generatedSongLabel, currentSongClip))
-        {
-            // JSON contains a separate chart for every difficulty.
-        }
-        else if (currentSongAnalysis != null)
-        {
-            BuildChartFromAnalysis(currentSongAnalysis, CreateChartRandom());
-        }
-        else
-        {
-            BuildChartForMurekaSong(CreateChartRandom());
-        }
-
+        RebuildAudioOnlyChart();
         RestartChart();
-    }
-
-    private System.Random CreateChartRandom()
-    {
-        unchecked
-        {
-            int seed = generatedSongSeed ^ (((int)selectedDifficulty + 1) * 7919);
-            return new System.Random(seed == int.MinValue ? int.MaxValue : Mathf.Abs(seed));
-        }
     }
 
     private DifficultyPreset GetDifficultyPreset()
@@ -6906,7 +6625,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         currentSongClip = null;
         ReleaseAudioData(previousSongClip, preserveClip);
         currentSongAnalysis = null;
-        currentChartUsesJson = false;
         selectedLocalSongIndex = -1;
 
         if (generatedSongClip != null)
@@ -7087,17 +6805,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             yield return AnalyzeSongRoutine(generatedSongClip, value => analysis = value);
         }
 
-        if (analysis != null)
-        {
-            generatedBpm = analysis.Bpm;
-            currentSongAnalysis = analysis;
-            BuildChartFromAnalysis(analysis, CreateChartRandom());
-        }
-        else
-        {
-            currentSongAnalysis = null;
-            BuildChartForMurekaSong(CreateChartRandom());
-        }
+        currentSongAnalysis = analysis;
+        RebuildAudioOnlyChart();
 
         yield return WaitForMinimumLoadingScreen();
         RestartChart();
@@ -7180,6 +6889,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         float envelopeRate = clip.frequency / (float)hopFrames;
         float[] energy = new float[totalHops];
         float[] transientEnergy = new float[totalHops];
+        float[] bassEnergy = new float[totalHops];
+        float bassState = 0f;
+        float bassAlpha = 1f - Mathf.Exp(-2f * Mathf.PI * 180f / clip.frequency);
         const int hopsPerBatch = 128;
 
         for (int startHop = 0; startHop < totalHops; startHop += hopsPerBatch)
@@ -7198,6 +6910,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 int sampleStart = localHop * hopFrames * channels;
                 double sumSquares = 0.0;
                 double differenceSum = 0.0;
+                double bassSquares = 0.0;
                 float previousMono = 0f;
                 for (int frame = 0; frame < hopFrames; frame++)
                 {
@@ -7209,6 +6922,8 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                     }
 
                     mono /= channels;
+                    bassState += bassAlpha * (mono - bassState);
+                    bassSquares += bassState * bassState;
                     sumSquares += mono * mono;
                     if (frame > 0)
                     {
@@ -7219,6 +6934,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
                 }
 
                 energy[startHop + localHop] = Mathf.Sqrt((float)(sumSquares / hopFrames));
+                bassEnergy[startHop + localHop] = Mathf.Sqrt((float)(bassSquares / hopFrames));
                 transientEnergy[startHop + localHop] = (float)(differenceSum / Mathf.Max(1, hopFrames - 1));
             }
 
@@ -7308,7 +7024,9 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             BeatDuration = refinedLag / envelopeRate,
             EnvelopeRate = envelopeRate,
             OnsetStrength = onset,
-            EnergyEnvelope = normalizedEnergy
+            EnergyEnvelope = normalizedEnergy,
+            BassEnvelope = NormalizeEnvelope(bassEnergy, 0.92f),
+            AttackEnvelope = normalizedTransient
         };
 
         for (float time = analysis.BeatOffset; time < clip.length; time += analysis.BeatDuration)
@@ -7522,855 +7240,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         return denominator > 0.0000001 ? (float)(product / denominator) : 0f;
     }
 
-    private void BuildChartFromAnalysis(SongAnalysis analysis, System.Random rng)
-    {
-        currentChartUsesJson = false;
-        if (UseEqualizerDrivenChart)
-        {
-            BuildChartFromEqualizerPeaks(analysis, rng);
-            return;
-        }
-
-        chart.Clear();
-        DifficultyPreset difficulty = GetDifficultyPreset();
-        int laneCursor = 1;
-        bool lastIsGood = true;
-        int colorRunLength = 0;
-        int lastWheelBeatIndex = -100;
-        float chartBps = Mathf.Clamp(analysis.Bpm / 60f, 0.75f, 3.2f);
-        generatedChartBeatDuration = Mathf.Clamp(analysis.BeatDuration, 0.18f, 1.2f);
-        float firstPlayableTime = Mathf.Max(0.85f, analysis.BeatOffset);
-        // Clip length often includes a silent tail; end the chart where the
-        // music is last audible so no orphan note arrives after the song ends.
-        float audibleEndTime = FindLastAudibleTime(analysis.EnergyEnvelope, analysis.EnvelopeRate, generatedSongLength);
-        float finalPlayableTime = Mathf.Max(firstPlayableTime, Mathf.Min(generatedSongLength - 1.1f, audibleEndTime - 0.35f));
-        float songAverageEnergy = Mathf.Max(
-            0.05f,
-            AverageEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, firstPlayableTime, finalPlayableTime));
-        const int PhraseBeats = BeatsPerBar * 4;
-        int slotsPerBar = BeatsPerBar * 2;
-
-        // Rolling per-beat dice makes every bar different, which reads as
-        // random noise to the player. Instead, each 4-bar phrase gets ONE bar
-        // rhythm pattern chosen from where that phrase's onsets actually land,
-        // repeated across its bars — patterns become learnable and musical,
-        // and change when the song moves to a new section.
-        List<int> playableBeats = new List<int>();
-        for (int i = 0; i < analysis.BeatTimes.Count; i++)
-        {
-            if (analysis.BeatTimes[i] >= firstPlayableTime && analysis.BeatTimes[i] <= finalPlayableTime)
-            {
-                playableBeats.Add(i);
-            }
-        }
-
-        float searchRadius = Mathf.Min(difficulty.PeakSearchRadius, analysis.BeatDuration * 0.3f);
-        float[] slotStrength = new float[slotsPerBar];
-        float[] slotEnergy = new float[slotsPerBar];
-        float[] slotScores = new float[slotsPerBar];
-        int[] slotSamples = new int[slotsPerBar];
-        bool[] chosenSlots = new bool[slotsPerBar];
-
-        for (int phraseStart = 0; phraseStart < playableBeats.Count; phraseStart += PhraseBeats)
-        {
-            int phraseLength = Mathf.Min(PhraseBeats, playableBeats.Count - phraseStart);
-            float phraseStartTime = analysis.BeatTimes[playableBeats[phraseStart]];
-            float phraseEndTime = analysis.BeatTimes[playableBeats[phraseStart + phraseLength - 1]] + analysis.BeatDuration;
-
-            // Average onset strength per bar slot across this phrase's bars.
-            Array.Clear(slotStrength, 0, slotsPerBar);
-            Array.Clear(slotEnergy, 0, slotsPerBar);
-            Array.Clear(slotSamples, 0, slotsPerBar);
-            for (int b = 0; b < phraseLength; b++)
-            {
-                GetSlotTimes(analysis, playableBeats[phraseStart + b], out float beatTime, out float halfTime);
-                int slotBase = (b % BeatsPerBar) * 2;
-                float beatPeakTime = FindEnvelopePeakTime(analysis.OnsetStrength, analysis.EnvelopeRate, beatTime, searchRadius);
-                slotStrength[slotBase] += SampleEnvelope(analysis.OnsetStrength, analysis.EnvelopeRate, beatPeakTime);
-                slotEnergy[slotBase] += SampleEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, beatTime);
-                slotSamples[slotBase]++;
-                float halfPeakTime = FindEnvelopePeakTime(analysis.OnsetStrength, analysis.EnvelopeRate, halfTime, searchRadius);
-                slotStrength[slotBase + 1] += SampleEnvelope(analysis.OnsetStrength, analysis.EnvelopeRate, halfPeakTime);
-                slotEnergy[slotBase + 1] += SampleEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, halfTime);
-                slotSamples[slotBase + 1]++;
-            }
-
-            for (int s = 0; s < slotsPerBar; s++)
-            {
-                if (slotSamples[s] > 0)
-                {
-                    slotStrength[s] /= slotSamples[s];
-                    slotEnergy[s] /= slotSamples[s];
-                }
-                else
-                {
-                    slotStrength[s] = 0f;
-                    slotEnergy[s] = 0f;
-                }
-            }
-
-            // Loud sections (chorus) play dense, quiet sections breathe.
-            float sectionEnergy = AverageEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, phraseStartTime, phraseEndTime);
-            float densityScale = Mathf.Clamp(sectionEnergy / songAverageEnergy, 0.7f, 1.2f);
-            int targetSlots = Mathf.Clamp(
-                Mathf.RoundToInt(difficulty.PatternSlotsPerBar * densityScale),
-                1,
-                difficulty.PatternAllowsHalfBeats ? slotsPerBar - 1 : BeatsPerBar);
-            if (UseBeatFeelChartTuning && UseSingleLaneChart)
-            {
-                targetSlots = GetBeatFeelTargetSlots(densityScale, chartBps);
-            }
-
-            for (int s = 0; s < slotsPerBar; s++)
-            {
-                slotScores[s] = GetRhythmSlotScore(slotStrength[s], slotEnergy[s], s, densityScale, chartBps, difficulty.PatternAllowsHalfBeats);
-            }
-
-            // The downbeat always plays; the rest follows a human-readable
-            // rhythm pattern selected by the phrase's strongest audio slots.
-            Array.Clear(chosenSlots, 0, slotsPerBar);
-            SelectPhraseRhythmPattern(slotScores, targetSlots, difficulty.PatternAllowsHalfBeats, densityScale, chartBps, chosenSlots);
-            int fillSlot = -1;
-            // One extra slot only in the phrase's final bar: a small fill that
-            // builds into the next phrase's downbeat without making the whole
-            // chart noisy.
-            fillSlot = SelectPhraseFillSlot(slotScores, chosenSlots, difficulty.PatternAllowsHalfBeats, densityScale, chartBps);
-
-            for (int b = 0; b < phraseLength; b++)
-            {
-                int globalBeat = phraseStart + b;
-                bool fillBar = b >= phraseLength - BeatsPerBar && phraseLength == PhraseBeats;
-                GetSlotTimes(analysis, playableBeats[globalBeat], out float beatTime, out float halfTime);
-                int slotBase = (b % BeatsPerBar) * 2;
-
-                for (int half = 0; half < 2; half++)
-                {
-                    int slot = slotBase + half;
-                    bool fillNote = fillBar && slot == fillSlot;
-                    bool slotActive = chosenSlots[slot] || fillNote;
-                    if (!slotActive)
-                    {
-                        continue;
-                    }
-
-                    float slotCenter = half == 0 ? beatTime : halfTime;
-                    if (slotCenter > finalPlayableTime)
-                    {
-                        continue;
-                    }
-
-                    float peakTime = FindEnvelopePeakTime(analysis.OnsetStrength, analysis.EnvelopeRate, slotCenter, searchRadius);
-                    float noteTime = GetGridAnchoredNoteTime(analysis, difficulty, slotCenter, peakTime, searchRadius);
-                    float onsetStrength = SampleEnvelope(analysis.OnsetStrength, analysis.EnvelopeRate, peakTime);
-                    float energyStrength = SampleEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, slotCenter);
-                    float noteScore = GetRhythmSlotInstanceScore(onsetStrength, energyStrength, slot);
-
-                    // Pattern slots stay quiet through silent breaks and drops.
-                    if (energyStrength < 0.06f && onsetStrength < 0.05f)
-                    {
-                        continue;
-                    }
-
-                    if (fillNote && noteScore < GetFillNoteMinimumScore(densityScale, chartBps))
-                    {
-                        continue;
-                    }
-
-                    laneCursor = ChooseNextLaneIndex(laneCursor, rng, difficulty);
-                    bool isBlue = PickChartNoteColor(rng, difficulty, ref lastIsGood, ref colorRunLength);
-
-                    // Wheels anchor musical accents: strong beats (1 and 3),
-                    // most likely on the phrase downbeat, spaced at least half
-                    // a bar apart, and only over sustained sound.
-                    bool isLong = false;
-                    int beatInBar = b % BeatsPerBar;
-                    if (half == 0 && (beatInBar == 0 || beatInBar == 2) && globalBeat - lastWheelBeatIndex >= BeatsPerBar / 2)
-                    {
-                        float sustainedEnergy = AverageEnvelope(
-                            analysis.EnergyEnvelope,
-                            analysis.EnvelopeRate,
-                            noteTime,
-                            noteTime + analysis.BeatDuration * 1.5f);
-                        float wheelChance = difficulty.LongNoteChance;
-                        if (b == 0)
-                        {
-                            wheelChance *= 2.4f;
-                        }
-                        else if (beatInBar == 0)
-                        {
-                            wheelChance *= 1.5f;
-                        }
-                        else
-                        {
-                            wheelChance *= 0.8f;
-                        }
-
-                        if (UseBeatFeelChartTuning && UseSingleLaneChart)
-                        {
-                            wheelChance *= 0.24f;
-                        }
-
-                        isLong = sustainedEnergy >= difficulty.LongEnergyThreshold
-                            && rng.NextDouble() <= Mathf.Min(0.92f, wheelChance);
-                    }
-
-                    NoteKind kind = isLong
-                        ? (isBlue ? NoteKind.GoodWheelUp : NoteKind.BadWheelDown)
-                        : (isBlue ? NoteKind.GoodTap : NoteKind.BadTap);
-
-                    if (TryAddGeneratedNote(noteTime, kind, laneCursor))
-                    {
-                        if (isLong)
-                        {
-                            lastWheelBeatIndex = globalBeat;
-                        }
-                    }
-                    else if (isLong)
-                    {
-                        // Too close to the previous note for a wheel — keep
-                        // the beat as a tap instead of dropping it.
-                        TryAddGeneratedNote(noteTime, isBlue ? NoteKind.GoodTap : NoteKind.BadTap, laneCursor);
-                    }
-                }
-            }
-        }
-
-        if (chart.Count == 0)
-        {
-            chart.Add(new NoteSpec(firstPlayableTime, NoteKind.GoodTap, 1));
-        }
-
-        EnsureMinimumWheelNotes();
-        ValidateGeneratedChart(analysis, finalPlayableTime);
-    }
-
-    private void BuildChartFromEqualizerPeaks(SongAnalysis analysis, System.Random rng)
-    {
-        chart.Clear();
-        if (!IsAnalysisUsable(analysis))
-        {
-            return;
-        }
-
-        DifficultyPreset difficulty = GetDifficultyPreset();
-        int laneCursor = 1;
-        bool lastIsGood = true;
-        int colorRunLength = 0;
-        generatedChartBeatDuration = Mathf.Clamp(analysis.BeatDuration, 0.18f, 1.2f);
-        float firstAudibleTime = FindFirstAudibleTime(analysis.EnergyEnvelope, analysis.EnvelopeRate, 0f);
-        float firstPlayableTime = Mathf.Max(0.85f, firstAudibleTime + 0.08f);
-        float audibleEndTime = FindLastAudibleTime(analysis.EnergyEnvelope, analysis.EnvelopeRate, generatedSongLength);
-        float finalPlayableTime = Mathf.Max(firstPlayableTime, Mathf.Min(generatedSongLength - 1.1f, audibleEndTime - 0.25f));
-        float songAverageEnergy = Mathf.Max(
-            0.05f,
-            AverageEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, firstPlayableTime, finalPlayableTime));
-        float peakThreshold = GetEqualizerPeakThreshold();
-
-        if (analysis.OnsetStrength.Length < 3 || analysis.EnergyEnvelope.Length < 3)
-        {
-            chart.Add(new NoteSpec(firstPlayableTime, NoteKind.GoodTap, 1));
-            ValidateGeneratedChart(analysis, finalPlayableTime);
-            return;
-        }
-
-        int firstIndex = Mathf.Clamp(Mathf.CeilToInt(firstPlayableTime * analysis.EnvelopeRate), 1, analysis.OnsetStrength.Length - 2);
-        int lastIndex = Mathf.Clamp(Mathf.FloorToInt(finalPlayableTime * analysis.EnvelopeRate), firstIndex, analysis.OnsetStrength.Length - 2);
-        for (int i = firstIndex; i <= lastIndex; i++)
-        {
-            float score = GetEqualizerPeakScore(analysis, i, songAverageEnergy);
-            if (score < peakThreshold)
-            {
-                continue;
-            }
-
-            float previousScore = GetEqualizerPeakScore(analysis, i - 1, songAverageEnergy);
-            float nextScore = GetEqualizerPeakScore(analysis, i + 1, songAverageEnergy);
-            if (score < previousScore || score <= nextScore)
-            {
-                continue;
-            }
-
-            float onsetStrength = analysis.OnsetStrength[i];
-            float energyStrength = analysis.EnergyEnvelope[Mathf.Min(i, analysis.EnergyEnvelope.Length - 1)];
-            if (energyStrength < 0.05f && onsetStrength < peakThreshold + 0.16f)
-            {
-                continue;
-            }
-
-            float certainty = Mathf.InverseLerp(peakThreshold, 1f, score);
-            float noteChance = Mathf.Clamp01(
-                difficulty.AnalysisStrongBase
-                + score * difficulty.AnalysisStrongOnset
-                + energyStrength * difficulty.AnalysisStrongEnergy);
-            if (onsetStrength >= difficulty.AnalysisHighOnsetThreshold)
-            {
-                noteChance = Mathf.Max(noteChance, difficulty.AnalysisHighOnsetMinChance);
-            }
-
-            noteChance = Mathf.Lerp(noteChance, 1f, certainty * 0.45f);
-            if (rng.NextDouble() > noteChance)
-            {
-                continue;
-            }
-
-            float noteTime = i / analysis.EnvelopeRate;
-            laneCursor = ChooseNextLaneIndex(laneCursor, rng, difficulty);
-            bool isBlue = PickChartNoteColor(rng, difficulty, ref lastIsGood, ref colorRunLength);
-            float sustainedEnergy = AverageEnvelope(
-                analysis.EnergyEnvelope,
-                analysis.EnvelopeRate,
-                noteTime,
-                Mathf.Min(finalPlayableTime, noteTime + 0.72f));
-            bool isLong = sustainedEnergy >= difficulty.LongEnergyThreshold
-                && score >= peakThreshold + 0.10f
-                && rng.NextDouble() <= Mathf.Min(0.88f, difficulty.LongNoteChance * Mathf.Lerp(0.55f, 1.2f, certainty));
-
-            NoteKind kind = isLong
-                ? (isBlue ? NoteKind.GoodWheelUp : NoteKind.BadWheelDown)
-                : (isBlue ? NoteKind.GoodTap : NoteKind.BadTap);
-
-            if (!TryAddGeneratedNote(noteTime, kind, laneCursor) && isLong)
-            {
-                TryAddGeneratedNote(noteTime, isBlue ? NoteKind.GoodTap : NoteKind.BadTap, laneCursor);
-            }
-        }
-
-        if (chart.Count == 0)
-        {
-            float strongestTime = FindStrongestEqualizerPeakTime(analysis, firstPlayableTime, finalPlayableTime, songAverageEnergy);
-            chart.Add(new NoteSpec(strongestTime, NoteKind.GoodTap, 1));
-        }
-
-        EnsureMinimumWheelNotes();
-        ValidateGeneratedChart(analysis, finalPlayableTime);
-    }
-
-    private float GetEqualizerPeakThreshold()
-    {
-        switch (selectedDifficulty)
-        {
-            case RhythmDifficulty.Easy:
-                return 0.62f;
-            case RhythmDifficulty.Hard:
-                return 0.46f;
-            default:
-                return 0.46f;
-        }
-    }
-
-    private int GetBeatFeelTargetSlots(float densityScale, float chartBps)
-    {
-        switch (selectedDifficulty)
-        {
-            case RhythmDifficulty.Easy:
-                return chartBps >= FastChartBps && densityScale >= 1.05f ? 3 : densityScale >= 1.15f ? 3 : 2;
-            case RhythmDifficulty.Hard:
-                if (chartBps < SlowChartBps)
-                {
-                    return densityScale >= 1.08f ? 4 : 3;
-                }
-
-                if (chartBps >= FastChartBps)
-                {
-                    return densityScale >= 0.94f ? 5 : 4;
-                }
-
-                return 4;
-            default:
-                if (chartBps < SlowChartBps)
-                {
-                    return densityScale >= 1.1f ? 3 : 2;
-                }
-
-                if (chartBps >= FastChartBps)
-                {
-                    return densityScale >= 1f ? 4 : 3;
-                }
-
-                return densityScale >= 1.0f ? 3 : 2;
-        }
-    }
-
-    private static float GetRhythmSlotScore(float onsetStrength, float energyStrength, int slot, float densityScale, float chartBps, bool allowHalfBeats)
-    {
-        float score = onsetStrength * 0.62f
-            + energyStrength * 0.20f
-            + GetRhythmSlotAccent(slot) * 0.18f;
-
-        if (slot % 2 == 1)
-        {
-            float fastFeel = Mathf.InverseLerp(ReferenceChartBps, FastChartBps, chartBps);
-            float slowFeel = 1f - Mathf.InverseLerp(SlowChartBps, ReferenceChartBps, chartBps);
-            score += Mathf.Max(0f, densityScale - 1f) * 0.12f + fastFeel * 0.24f;
-            if (!allowHalfBeats)
-            {
-                score -= 0.28f;
-            }
-            else if (UseBeatFeelChartTuning && UseSingleLaneChart && densityScale < Mathf.Lerp(1.08f, 0.88f, fastFeel))
-            {
-                score -= Mathf.Lerp(0.24f, 0.04f, fastFeel);
-            }
-
-            score -= slowFeel * 0.14f;
-        }
-
-        return score;
-    }
-
-    private static float GetRhythmSlotInstanceScore(float onsetStrength, float energyStrength, int slot)
-    {
-        return onsetStrength * 0.68f
-            + energyStrength * 0.20f
-            + GetRhythmSlotAccent(slot) * 0.12f;
-    }
-
-    private static float GetRhythmSlotAccent(int slot)
-    {
-        switch (slot)
-        {
-            case 0:
-                return 1f;
-            case 4:
-                return 0.78f;
-            case 2:
-            case 6:
-                return 0.58f;
-            case 7:
-                return 0.34f;
-            case 3:
-            case 5:
-                return 0.26f;
-            default:
-                return 0.18f;
-        }
-    }
-
-    private static void SelectPhraseRhythmPattern(float[] slotScores, int targetSlots, bool allowHalfBeats, float densityScale, float chartBps, bool[] chosenSlots)
-    {
-        Array.Clear(chosenSlots, 0, chosenSlots.Length);
-        int clampedTarget = Mathf.Clamp(targetSlots, 1, chosenSlots.Length);
-        if (clampedTarget <= 1)
-        {
-            chosenSlots[0] = true;
-            return;
-        }
-
-        float fastFeel = Mathf.InverseLerp(ReferenceChartBps, FastChartBps, chartBps);
-        bool allowHalfBeatPattern = allowHalfBeats
-            && (!UseBeatFeelChartTuning || !UseSingleLaneChart || densityScale >= Mathf.Lerp(1.08f, 0.88f, fastFeel) || clampedTarget > BeatsPerBar);
-        int[][] library = GetRhythmPatternLibrary(clampedTarget);
-        int[] bestPattern = null;
-        float bestScore = float.MinValue;
-
-        for (int i = 0; i < library.Length; i++)
-        {
-            int[] pattern = library[i];
-            if (!IsRhythmPatternAllowed(pattern, chosenSlots.Length, allowHalfBeatPattern))
-            {
-                continue;
-            }
-
-            float score = ScoreRhythmPattern(pattern, slotScores, densityScale, chartBps);
-            if (score > bestScore)
-            {
-                bestScore = score;
-                bestPattern = pattern;
-            }
-        }
-
-        if (bestPattern == null)
-        {
-            chosenSlots[0] = true;
-            for (int count = 1; count < clampedTarget; count++)
-            {
-                int bestSlot = SelectBestUnchosenSlot(slotScores, chosenSlots, allowHalfBeatPattern, false, densityScale, chartBps);
-                if (bestSlot < 0)
-                {
-                    break;
-                }
-
-                chosenSlots[bestSlot] = true;
-            }
-
-            return;
-        }
-
-        for (int i = 0; i < bestPattern.Length; i++)
-        {
-            int slot = Mathf.Clamp(bestPattern[i], 0, chosenSlots.Length - 1);
-            chosenSlots[slot] = true;
-        }
-    }
-
-    private static int[][] GetRhythmPatternLibrary(int targetSlots)
-    {
-        if (targetSlots <= 2)
-        {
-            return RhythmPatterns2;
-        }
-
-        if (targetSlots == 3)
-        {
-            return RhythmPatterns3;
-        }
-
-        if (targetSlots == 4)
-        {
-            return RhythmPatterns4;
-        }
-
-        return RhythmPatterns5;
-    }
-
-    private static bool IsRhythmPatternAllowed(int[] pattern, int slotCount, bool allowHalfBeats)
-    {
-        for (int i = 0; i < pattern.Length; i++)
-        {
-            int slot = pattern[i];
-            if (slot < 0 || slot >= slotCount)
-            {
-                return false;
-            }
-
-            if (!allowHalfBeats && slot % 2 == 1)
-            {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static float ScoreRhythmPattern(int[] pattern, float[] slotScores, float densityScale, float chartBps)
-    {
-        float score = 0f;
-        int offbeatCount = 0;
-        for (int i = 0; i < pattern.Length; i++)
-        {
-            int slot = pattern[i];
-            score += slotScores[slot];
-            if (slot % 2 == 1)
-            {
-                offbeatCount++;
-            }
-        }
-
-        if (pattern.Length == BeatsPerBar && offbeatCount == 0)
-        {
-            score += 0.22f;
-        }
-
-        float fastFeel = Mathf.InverseLerp(ReferenceChartBps, FastChartBps, chartBps);
-        float offbeatPenalty = Mathf.Lerp(0.16f, 0.04f, Mathf.InverseLerp(0.95f, 1.2f, densityScale));
-        score -= offbeatCount * Mathf.Lerp(offbeatPenalty, 0.02f, fastFeel);
-        return score;
-    }
-
-    private static int SelectPhraseFillSlot(float[] slotScores, bool[] chosenSlots, bool allowHalfBeats, float densityScale, float chartBps)
-    {
-        float fastFeel = Mathf.InverseLerp(ReferenceChartBps, FastChartBps, chartBps);
-        bool allowHalfBeatFill = allowHalfBeats && densityScale >= Mathf.Lerp(0.92f, 0.76f, fastFeel);
-        return SelectBestUnchosenSlot(slotScores, chosenSlots, allowHalfBeatFill, true, densityScale, chartBps);
-    }
-
-    private static int SelectBestUnchosenSlot(float[] slotScores, bool[] chosenSlots, bool allowHalfBeats, bool fillBias, float densityScale, float chartBps)
-    {
-        int best = -1;
-        float bestScore = float.MinValue;
-        for (int slot = 1; slot < chosenSlots.Length; slot++)
-        {
-            if (chosenSlots[slot])
-            {
-                continue;
-            }
-
-            if (!allowHalfBeats && slot % 2 == 1)
-            {
-                continue;
-            }
-
-            float score = slotScores[slot];
-            if (fillBias)
-            {
-                score += GetFillSlotBias(slot, densityScale, chartBps);
-            }
-
-            if (score > bestScore)
-            {
-                bestScore = score;
-                best = slot;
-            }
-        }
-
-        return best;
-    }
-
-    private static float GetFillSlotBias(int slot, float densityScale, float chartBps)
-    {
-        float fastFeel = Mathf.InverseLerp(ReferenceChartBps, FastChartBps, chartBps);
-        switch (slot)
-        {
-            case 7:
-                return Mathf.Lerp(0.14f, 0.30f, Mathf.InverseLerp(0.9f, 1.2f, densityScale)) + fastFeel * 0.12f;
-            case 5:
-                return 0.13f + fastFeel * 0.08f;
-            case 3:
-                return 0.10f + fastFeel * 0.06f;
-            case 6:
-                return 0.08f;
-            default:
-                return 0.02f;
-        }
-    }
-
-    private static float GetGridAnchoredNoteTime(SongAnalysis analysis, DifficultyPreset difficulty, float slotCenter, float peakTime, float searchRadius)
-    {
-        if (!analysis.UsesTimingOverride)
-        {
-            return Mathf.Lerp(slotCenter, peakTime, difficulty.PeakTimeInfluence);
-        }
-
-        float maximumNudge = Mathf.Min(0.035f, Mathf.Max(0.001f, searchRadius * 0.65f));
-        float nudge = Mathf.Clamp(peakTime - slotCenter, -maximumNudge, maximumNudge);
-        return slotCenter + nudge * 0.55f;
-    }
-
-    private float GetFillNoteMinimumScore(float densityScale, float chartBps)
-    {
-        float fastFeel = Mathf.InverseLerp(ReferenceChartBps, FastChartBps, chartBps);
-        switch (selectedDifficulty)
-        {
-            case RhythmDifficulty.Easy:
-                return 0.42f;
-            case RhythmDifficulty.Hard:
-                return Mathf.Lerp(0.34f, 0.22f, Mathf.InverseLerp(0.85f, 1.2f, densityScale)) - fastFeel * 0.04f;
-            default:
-                return 0.34f - fastFeel * 0.04f;
-        }
-    }
-
-    private static float GetEqualizerPeakScore(SongAnalysis analysis, int index, float songAverageEnergy)
-    {
-        int energyIndex = Mathf.Min(index, analysis.EnergyEnvelope.Length - 1);
-        float onset = analysis.OnsetStrength[Mathf.Clamp(index, 0, analysis.OnsetStrength.Length - 1)];
-        float energy = analysis.EnergyEnvelope[Mathf.Clamp(energyIndex, 0, analysis.EnergyEnvelope.Length - 1)];
-        float energyLift = Mathf.Clamp01(energy / Mathf.Max(0.05f, songAverageEnergy));
-        return Mathf.Clamp01(onset * 0.72f + energy * 0.20f + Mathf.Max(0f, energyLift - 0.75f) * 0.12f);
-    }
-
-    private static float FindStrongestEqualizerPeakTime(SongAnalysis analysis, float startTime, float endTime, float songAverageEnergy)
-    {
-        int first = Mathf.Clamp(Mathf.CeilToInt(startTime * analysis.EnvelopeRate), 0, analysis.OnsetStrength.Length - 1);
-        int last = Mathf.Clamp(Mathf.FloorToInt(endTime * analysis.EnvelopeRate), first, analysis.OnsetStrength.Length - 1);
-        int bestIndex = first;
-        float bestScore = float.MinValue;
-        for (int i = first; i <= last; i++)
-        {
-            float score = GetEqualizerPeakScore(analysis, i, songAverageEnergy);
-            if (score > bestScore)
-            {
-                bestScore = score;
-                bestIndex = i;
-            }
-        }
-
-        return bestIndex / analysis.EnvelopeRate;
-    }
-
-    // Last line of defense: charts built from patterns that never leave room
-    // for wheels (or songs whose energy never clears the threshold) would
-    // otherwise ship with zero long notes. Promote well-spaced taps so every
-    // song keeps a scratch moment roughly every nine seconds.
-    private void EnsureMinimumWheelNotes()
-    {
-        if (chart.Count < 3)
-        {
-            return;
-        }
-
-        DifficultyPreset difficulty = GetDifficultyPreset();
-        float chartDuration = chart[chart.Count - 1].Time - chart[0].Time;
-        int desiredWheels = Mathf.Max(2, Mathf.FloorToInt(chartDuration / 9f));
-        int wheelCount = 0;
-        for (int i = 0; i < chart.Count; i++)
-        {
-            if (IsWheelNote(chart[i].Kind))
-            {
-                wheelCount++;
-            }
-        }
-
-        if (wheelCount >= desiredWheels)
-        {
-            return;
-        }
-
-        float lastWheelTime = float.MinValue;
-        float wheelLeadInGap = GetGeneratedWheelLeadInGap();
-        for (int i = 1; i < chart.Count - 1 && wheelCount < desiredWheels; i++)
-        {
-            NoteSpec note = chart[i];
-            if (IsWheelNote(note.Kind))
-            {
-                lastWheelTime = note.Time;
-                continue;
-            }
-
-            if (note.Time - lastWheelTime < 6f
-                || note.Time - chart[i - 1].Time < wheelLeadInGap
-                || chart[i + 1].Time - note.Time < difficulty.LongGap)
-            {
-                continue;
-            }
-
-            NoteKind wheelKind = note.Kind == NoteKind.GoodTap
-                ? NoteKind.GoodWheelUp
-                : NoteKind.BadWheelDown;
-            chart[i] = new NoteSpec(note.Time, wheelKind, note.LaneIndex);
-            lastWheelTime = note.Time;
-            wheelCount++;
-        }
-    }
-
-    private static void GetSlotTimes(SongAnalysis analysis, int beatIndex, out float beatTime, out float halfTime)
-    {
-        beatTime = analysis.BeatTimes[beatIndex];
-        halfTime = beatIndex + 1 < analysis.BeatTimes.Count
-            ? (beatTime + analysis.BeatTimes[beatIndex + 1]) * 0.5f
-            : beatTime + analysis.BeatDuration * 0.5f;
-    }
-
-    private void ValidateGeneratedChart(SongAnalysis analysis, float finalPlayableTime)
-    {
-        if (chart.Count == 0)
-        {
-            return;
-        }
-
-        int wheelCount = 0;
-        int silentNotes = 0;
-        int gapViolations = 0;
-        float minimumGap = float.MaxValue;
-        for (int i = 0; i < chart.Count; i++)
-        {
-            if (IsWheelNote(chart[i].Kind))
-            {
-                wheelCount++;
-            }
-
-            if (SampleEnvelope(analysis.EnergyEnvelope, analysis.EnvelopeRate, chart[i].Time) < 0.05f)
-            {
-                silentNotes++;
-            }
-
-            if (i > 0)
-            {
-                float gap = chart[i].Time - chart[i - 1].Time;
-                minimumGap = Mathf.Min(minimumGap, gap);
-                if (gap < 0.1f)
-                {
-                    gapViolations++;
-                }
-            }
-        }
-
-        float firstNoteTime = chart[0].Time;
-        float lastNoteTime = chart[chart.Count - 1].Time;
-        float duration = Mathf.Max(0.01f, lastNoteTime - firstNoteTime);
-        Debug.Log(string.Format(
-            "[ChartTiming] {0} - {1}: {2:F2} BPM / {3:F2} BPS / {4:F3}s beat",
-            generatedSongLabel,
-            GetDifficultyPreset().Label,
-            analysis.Bpm,
-            analysis.Bpm / 60f,
-            analysis.BeatDuration));
-        Debug.Log(string.Format(
-            "[Chart] {0} — {1}: {2} notes ({3} wheels), {4:F2} notes/s, min gap {5:F2}s, notes {6:F1}s→{7:F1}s (limit {8:F1}s)",
-            generatedSongLabel,
-            GetDifficultyPreset().Label,
-            chart.Count,
-            wheelCount,
-            chart.Count / duration,
-            minimumGap >= float.MaxValue ? 0f : minimumGap,
-            firstNoteTime,
-            lastNoteTime,
-            finalPlayableTime));
-
-        if (silentNotes > 0)
-        {
-            Debug.LogWarning("[Chart] " + silentNotes + " note(s) sit in near-silent audio — check breaks/outro.");
-        }
-
-        if (gapViolations > 0)
-        {
-            Debug.LogWarning("[Chart] " + gapViolations + " note pair(s) closer than 0.1s.");
-        }
-
-        if (lastNoteTime > finalPlayableTime + 0.01f)
-        {
-            Debug.LogWarning("[Chart] Last note exceeds the playable end limit.");
-        }
-    }
-
-    private static float FindLastAudibleTime(float[] energyEnvelope, float envelopeRate, float fallbackTime)
-    {
-        if (energyEnvelope == null || energyEnvelope.Length == 0 || envelopeRate <= 0f)
-        {
-            return fallbackTime;
-        }
-
-        for (int i = energyEnvelope.Length - 1; i >= 0; i--)
-        {
-            if (energyEnvelope[i] >= 0.05f)
-            {
-                return i / envelopeRate;
-            }
-        }
-
-        return fallbackTime;
-    }
-
-    private static float FindFirstAudibleTime(float[] energyEnvelope, float envelopeRate, float fallbackTime)
-    {
-        if (energyEnvelope == null || energyEnvelope.Length == 0 || envelopeRate <= 0f)
-        {
-            return fallbackTime;
-        }
-
-        for (int i = 0; i < energyEnvelope.Length; i++)
-        {
-            if (energyEnvelope[i] >= 0.05f)
-            {
-                return i / envelopeRate;
-            }
-        }
-
-        return fallbackTime;
-    }
-
-    private static bool PickChartNoteColor(System.Random rng, DifficultyPreset difficulty, ref bool lastIsGood, ref int runLength)
-    {
-        bool previous = lastIsGood;
-        bool isGood = PickGoodNote(rng, difficulty, ref lastIsGood);
-        if (isGood == previous)
-        {
-            runLength++;
-            // Cap same-color runs so one hand never idles for a whole bar.
-            if (runLength >= 3)
-            {
-                isGood = !isGood;
-                lastIsGood = isGood;
-                runLength = 0;
-            }
-        }
-        else
-        {
-            runLength = 0;
-        }
-
-        return isGood;
-    }
-
     private static float FindEnvelopePeakTime(float[] envelope, float rate, float centerTime, float radiusSeconds)
     {
         int center = Mathf.RoundToInt(centerTime * rate);
@@ -8466,174 +7335,6 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         float duration = Mathf.Max(0.001f, envelope.Length / rate);
         int index = Mathf.Clamp(Mathf.RoundToInt(Mathf.Repeat(time, duration) * rate), 0, envelope.Length - 1);
         return envelope[index];
-    }
-
-    private static float AverageEnvelope(float[] envelope, float rate, float startTime, float endTime)
-    {
-        int first = Mathf.Clamp(Mathf.FloorToInt(startTime * rate), 0, envelope.Length - 1);
-        int last = Mathf.Clamp(Mathf.CeilToInt(endTime * rate), first, envelope.Length - 1);
-        float total = 0f;
-        for (int i = first; i <= last; i++)
-        {
-            total += envelope[i];
-        }
-
-        return total / Mathf.Max(1, last - first + 1);
-    }
-
-    private void BuildChartForMurekaSong(System.Random rng)
-    {
-        currentChartUsesJson = false;
-        chart.Clear();
-        DifficultyPreset difficulty = GetDifficultyPreset();
-
-        float bpm = Mathf.Clamp(generatedBpm, 80f, 180f);
-        float beatDuration = 60f / bpm;
-        generatedChartBeatDuration = beatDuration;
-        float firstNoteTime = Mathf.Max(1.1f, beatDuration * 2f);
-        float finalNoteTime = Mathf.Max(firstNoteTime, generatedSongLength - 1.25f);
-        int laneCursor = 1;
-        int beatIndex = 0;
-        bool lastIsGood = true;
-
-        for (float noteTime = firstNoteTime; noteTime <= finalNoteTime; noteTime += beatDuration)
-        {
-            int beatInBar = beatIndex % BeatsPerBar;
-            bool strongBeat = beatInBar == 0 || beatInBar == 2;
-            double noteChance = strongBeat ? difficulty.FallbackStrongChance : difficulty.FallbackWeakChance;
-
-            if (rng.NextDouble() <= noteChance)
-            {
-                laneCursor = ChooseNextLaneIndex(laneCursor, rng, difficulty);
-                bool isGood = PickGoodNote(rng, difficulty, ref lastIsGood);
-                bool isWheel = strongBeat && rng.NextDouble() <= difficulty.FallbackLongChance;
-                NoteKind kind = isWheel
-                    ? (isGood ? NoteKind.GoodWheelUp : NoteKind.BadWheelDown)
-                    : (isGood ? NoteKind.GoodTap : NoteKind.BadTap);
-
-                if (!TryAddGeneratedNote(noteTime, kind, laneCursor) && isWheel)
-                {
-                    TryAddGeneratedNote(noteTime, isGood ? NoteKind.GoodTap : NoteKind.BadTap, laneCursor);
-                }
-            }
-
-            if (beatInBar < BeatsPerBar - 1 && rng.NextDouble() <= difficulty.FallbackExtraNoteChance)
-            {
-                float extraTime = noteTime + beatDuration * 0.5f;
-                laneCursor = ChooseNextLaneIndex(laneCursor, rng, difficulty);
-                bool isGood = PickGoodNote(rng, difficulty, ref lastIsGood);
-                TryAddGeneratedNote(extraTime, isGood ? NoteKind.GoodTap : NoteKind.BadTap, laneCursor);
-            }
-
-            beatIndex++;
-        }
-
-        if (chart.Count == 0)
-        {
-            chart.Add(new NoteSpec(firstNoteTime, NoteKind.GoodTap, 1));
-        }
-
-        EnsureMinimumWheelNotes();
-    }
-
-    private bool TryAddGeneratedNote(float noteTime, NoteKind kind, int laneIndex)
-    {
-        if (chart.Count > 0)
-        {
-            NoteSpec previous = chart[chart.Count - 1];
-            float gapAfterPrevious = GetGeneratedNoteGap(previous.Kind);
-            float leadInForNext = IsWheelNote(kind)
-                ? GetGeneratedWheelLeadInGap()
-                : GetGeneratedNoteGap(kind);
-            if (noteTime - previous.Time < Mathf.Max(gapAfterPrevious, leadInForNext))
-            {
-                return false;
-            }
-        }
-
-        int generatedLaneIndex = UseSingleLaneChart
-            ? SingleChartLaneIndex
-            : laneIndex;
-        chart.Add(new NoteSpec(noteTime, kind, Mathf.Clamp(generatedLaneIndex, 0, NoteYs.Length - 1)));
-        return true;
-    }
-
-    private static int ChooseNextLaneIndex(int currentLane, System.Random rng, DifficultyPreset difficulty)
-    {
-        if (UseSingleLaneChart)
-        {
-            return Mathf.Clamp(SingleChartLaneIndex, 0, NoteYs.Length - 1);
-        }
-
-        int clampedLane = Mathf.Clamp(currentLane, 0, NoteYs.Length - 1);
-        if (rng.NextDouble() > difficulty.LaneChangeChance)
-        {
-            return clampedLane;
-        }
-
-        bool wideJump = rng.NextDouble() <= difficulty.WideLaneJumpChance;
-        if (wideJump)
-        {
-            if (clampedLane == 0)
-            {
-                return NoteYs.Length - 1;
-            }
-
-            if (clampedLane == NoteYs.Length - 1)
-            {
-                return 0;
-            }
-        }
-
-        if (clampedLane == 0)
-        {
-            return 1;
-        }
-
-        if (clampedLane == NoteYs.Length - 1)
-        {
-            return NoteYs.Length - 2;
-        }
-
-        return clampedLane + (rng.Next(2) == 0 ? -1 : 1);
-    }
-
-    private static bool PickGoodNote(System.Random rng, DifficultyPreset difficulty, ref bool lastIsGood)
-    {
-        bool isGood = rng.NextDouble() <= difficulty.ColorSwitchChance
-            ? !lastIsGood
-            : lastIsGood;
-
-        if (rng.NextDouble() <= 0.14f)
-        {
-            isGood = rng.NextDouble() <= difficulty.GoodNoteChance;
-        }
-
-        lastIsGood = isGood;
-        return isGood;
-    }
-
-    private float GetGeneratedNoteGap(NoteKind kind)
-    {
-        DifficultyPreset difficulty = GetDifficultyPreset();
-        return IsWheelNote(kind) ? difficulty.LongGap : GetGeneratedTapGap();
-    }
-
-    private float GetGeneratedTapGap()
-    {
-        DifficultyPreset difficulty = GetDifficultyPreset();
-        float beatDuration = Mathf.Clamp(generatedChartBeatDuration, 0.18f, 1.2f);
-        float beatRelativeGap = difficulty.PatternAllowsHalfBeats
-            ? beatDuration * 0.46f
-            : beatDuration * 0.68f;
-        float minimumGap = difficulty.PatternAllowsHalfBeats ? 0.12f : 0.18f;
-        return Mathf.Max(minimumGap, Mathf.Min(difficulty.TapGap, beatRelativeGap));
-    }
-
-    private float GetGeneratedWheelLeadInGap()
-    {
-        float beatDuration = Mathf.Clamp(generatedChartBeatDuration, 0.18f, 1.2f);
-        return Mathf.Max(GetGeneratedTapGap(), Mathf.Min(WheelLeadInGap, beatDuration * 0.72f));
     }
 
     private void PlayCurrentSong()
@@ -8806,7 +7507,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             alpha = 1f;
         }
 
-        float width = Mathf.Min(Screen.width * 0.52f, 590f * scale) * pop;
+        float width = Mathf.Min(GuiWidth * 0.52f, 590f * scale) * pop;
         float height = width * texture.height / texture.width;
         float maxHeight = 165f * scale * pop;
         if (height > maxHeight)
@@ -8815,7 +7516,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
             width = height * texture.width / texture.height;
         }
 
-        Rect rect = new Rect((Screen.width - width) * 0.5f, Screen.height * 0.28f, width, height);
+        Rect rect = new Rect((GuiWidth - width) * 0.5f, GuiHeight * 0.28f, width, height);
         Color previous = GUI.color;
         GUI.color = new Color(1f, 1f, 1f, alpha);
         GUI.DrawTexture(rect, texture, ScaleMode.ScaleToFit, true);
@@ -8853,7 +7554,7 @@ public sealed class RhythmGamePrototype : MonoBehaviour
         }
 
         ApplyGameFontToSkin();
-        float scale = Mathf.Clamp(Screen.height / 720f, 0.72f, 1.35f);
+        float scale = GuiScale;
         if (titleStyle != null && Mathf.Abs(guiStyleScale - scale) < 0.001f)
         {
             return;
